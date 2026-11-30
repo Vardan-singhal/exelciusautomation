@@ -18,6 +18,24 @@ export default function Header() {
     setMega(false);
   }, [path]);
   useEffect(() => {
+    if (!mobile) return;
+    const header = ref.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const first = header?.querySelector<HTMLAnchorElement>(".main-nav > a");
+    first?.focus({ preventScroll: true });
+    const trapFocus = (event: KeyboardEvent) => {
+      if (event.key !== "Tab" || !header) return;
+      const items = [...header.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input,select')].filter(element => element.getClientRects().length && !element.closest('[hidden]'));
+      if (!items.length) return;
+      const firstItem = items[0], lastItem = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === firstItem) { event.preventDefault(); lastItem.focus(); }
+      else if (!event.shiftKey && document.activeElement === lastItem) { event.preventDefault(); firstItem.focus(); }
+    };
+    document.addEventListener("keydown", trapFocus);
+    return () => { document.body.style.overflow = previousOverflow; document.removeEventListener("keydown", trapFocus); mobileTrigger.current?.focus({ preventScroll: true }); };
+  }, [mobile]);
+  useEffect(() => {
     function dismiss(e: MouseEvent) {
       if (!ref.current?.contains(e.target as Node)) setMega(false);
     }

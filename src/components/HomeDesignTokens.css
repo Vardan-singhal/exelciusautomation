@@ -1,0 +1,63 @@
+/* Reusable brand tokens; application to existing interior layouts is opt-in. */
+:root {
+  --ex-brand: #0b192c;
+  --ex-accent: #54dbeb;
+  --ex-accent-hover: #8be6f0;
+  --ex-midnight: #060d18;
+  --ex-panel: #102339;
+  --ex-white: #f5f7fa;
+  --ex-paper: #ffffff;
+  --ex-ink: #142638;
+  --ex-muted: #526477;
+  --ex-silver: #b8c5d4;
+  --ex-link: #087787;
+  --ex-border-dark: #ffffff26;
+  --ex-border-light: #14263826;
+  --ex-font: Arial, Helvetica, sans-serif;
+  --ex-font-label: var(--ex-font);
+  --ex-weight-heading: 500;
+  --ex-weight-body: 400;
+  --ex-weight-label: 500;
+  --ex-size-hero: clamp(2.25rem, 4.3vw, 3.75rem);
+  --ex-size-heading: clamp(1.875rem, 3.5vw, 3rem);
+  --ex-size-subheading: clamp(1.5rem, 2.5vw, 2rem);
+  --ex-size-card: clamp(1.125rem, 1.7vw, 1.5rem);
+  --ex-size-body: 1rem;
+  --ex-size-support: .875rem;
+  --ex-size-label: .75rem;
+  --ex-leading-heading: 1.12;
+  --ex-leading-body: 1.65;
+  --ex-tracking-heading: -.035em;
+  --ex-tracking-label: .12em;
+  --ex-container: 1360px;
+  --ex-gutter: clamp(20px, 4vw, 64px);
+  --ex-section-space: clamp(48px, 5.5vw, 80px);
+  --ex-group-space: 32px;
+  --ex-gap: 24px;
+  --ex-space-1: 8px;
+  --ex-space-2: 16px;
+  --ex-space-3: 24px;
+  --ex-space-4: 32px;
+  --ex-space-5: 48px;
+  --ex-radius: 4px;
+  --ex-button-height: 48px;
+  --ex-button-padding: 24px;
+  --ex-shadow: 0 12px 32px #060d1814;
+  --ex-duration-micro: 200ms;
+  --ex-duration-standard: 350ms;
+  --ex-duration-reveal: 600ms;
+  --ex-duration-image: 800ms;
+  --ex-stagger: 70ms;
+  --ex-reveal-distance: 18px;
+  --ex-ease: cubic-bezier(.2,.7,.2,1);
+  --ex-layer-navigation: 80;
+  --ex-layer-progress: 100;
+}
+
+.home-experience,body:has(.home-experience) {
+  --ex-font:var(--font-roboto, Arial),Helvetica,sans-serif;
+  --ex-font-label:var(--ex-font);
+}
+
+/* Responsive composition switches live in HomeRefinement.css at 1100 / 760px.
+   CSS media queries cannot consume custom properties as breakpoint values. */

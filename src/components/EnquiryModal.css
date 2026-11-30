@@ -35,6 +35,23 @@
 }
 .enquiry-dialog-close:hover { color: var(--teal); background: var(--pale); }
 .enquiry-trigger:where(:not(.button)) { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.enquiry-dialog:has(.is-compact) { width:min(640px,calc(100% - 32px)); }
+.enquiry-dialog[open]:has(.is-compact) { animation:enquiry-enter var(--ex-duration-micro) var(--ex-ease); }
+@keyframes enquiry-enter { from { opacity:.5;transform:translateY(16px); } to { opacity:1;transform:translateY(0); } }
+@media(prefers-reduced-motion:reduce) { .enquiry-dialog[open]:has(.is-compact) { animation:none; } }
+.enquiry-dialog .is-compact { font-family:var(--ex-font);padding:32px; }
+.is-compact .display-h2 { font-size:var(--ex-size-subheading);font-weight:var(--ex-weight-heading);letter-spacing:var(--ex-tracking-heading); }
+.is-compact .form-grid { gap:16px; }
+.is-compact .form-grid>label:has(input[type="email"]) { grid-column:1/-1; }
+.is-compact .form-grid input,.is-compact .form-grid select,.is-compact .form-grid textarea { padding:10px 12px;border:1px solid var(--ex-border-light);border-radius:var(--ex-radius);font-size:var(--ex-size-body); }
+.is-compact .form-grid label { font-size:var(--ex-size-support); }
+.is-compact .additional-enquiry-fields { padding:16px 0;border-block:1px solid var(--ex-border-light); }
+.is-compact .additional-enquiry-fields summary { cursor:pointer;color:var(--ex-link);font-size:var(--ex-size-support); }
+.is-compact .additional-enquiry-fields .form-grid { margin-top:16px; }
+.is-compact .form-note { margin-block:16px;font-size:var(--ex-size-support); }
+.is-compact .button { min-height:var(--ex-button-height);padding:12px var(--ex-button-padding);border:1px solid var(--ex-accent);border-radius:var(--ex-radius);background:var(--ex-accent);color:var(--ex-midnight);font-size:var(--ex-size-support); }
+.is-compact [role="alert"] { color:#a02323; }
+@media(max-width:760px) { .enquiry-dialog .is-compact { padding:28px 20px 24px; } }
 .footer-grid > div > .enquiry-trigger { display: block; font-size: .875rem; color: var(--muted); margin: 10px 0; }
 .footer-grid > div > .enquiry-trigger:hover { color: var(--teal); }
 @media (max-width: 760px) {

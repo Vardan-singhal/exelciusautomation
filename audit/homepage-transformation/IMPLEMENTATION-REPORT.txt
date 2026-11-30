@@ -1,0 +1,128 @@
+EXELCIUS AUTOMATION — HOMEPAGE TRANSFORMATION
+30 November 2026
+
+IMPLEMENTED
+The existing Next.js / React / TypeScript project was retained. The homepage now
+uses a midnight-blue and cyan design system, oversized typography, real electrical
+panel photography, blueprint lines, editorial service layouts, an asymmetric
+solutions grid, an industry explorer, a sticky execution timeline, an assembly
+photo gallery, a project portfolio, a technology network, certificate previews,
+editorial testimonials, refreshed articles, FAQ presentation, CTA and footer.
+
+Existing uncommitted work was used as the baseline and retained. Styling is scoped
+to .home-experience or body:has(.home-experience), so interior pages retain their
+presentation. Shared navigation gains mobile focus containment and scroll locking.
+No dependencies, routing rules, metadata configurations or company data were added
+or changed. No deployment was performed.
+
+INTERACTIONS
+- Original six-banner media navigation retained, with explicit play/pause,
+  keyboard navigation and offscreen/page-visibility pausing. Hero text stays visible.
+- Industry image selection, pressed states, scroll-to-industry cards and controls.
+- Simulated PLC/drive/pump/conveyor dashboard with start, pause, reset, operating
+  modes, equipment toggles, telemetry, demand-history chart and simulated alerts.
+  Data is clearly marked simulated; timers suspend offscreen and in hidden tabs.
+- Four-step service finder: industry, requirement, stage, recommendation. It uses
+  existing service records. It passes selections into the existing enquiry modal.
+- Existing-service keyword search with working service-route results.
+- Project filtering, mouse drag, native touch swipe, keyboard and previous/next
+  controls, progress indicator and existing gallery routes.
+- Two verified panel photographs in a modal viewer with zoom, keyboard, touch
+  swipe and previous/next navigation.
+- Certificate preview controls with zoom and gallery navigation. Original PDF
+  links and their attributes remain intact.
+- Technology logo selection; article and testimonial scroll controls.
+- Existing native FAQ accordions, enquiry validation, email-draft delivery,
+  WhatsApp links, mobile conversion bar and back-to-top navigation.
+- Native modal dialogs provide focus containment and Escape dismissal.
+
+MOTION
+- One centralized requestAnimationFrame-throttled scroll update for progress,
+  header transition and desktop hero parallax.
+- IntersectionObserver-triggered heading and content entrances; image mask
+  reveals using the Web Animations API, with cleanup and motion-preference handling.
+- Hero text stagger and SVG circuit stroke reveal.
+- Sticky desktop process panel and scroll-driven stage highlighting.
+- One-time count-up of existing verified panel/pole/bracket figures within their
+  original paragraph; final text and initial HTML are unchanged.
+- Simulation signal flow, live chart updates, image transitions and hover feedback.
+- Client marquee pauses when offscreen. Reduced-motion CSS disables animation,
+  transitions and parallax; mobile avoids desktop sticky storytelling/parallax.
+- All original content is rendered without waiting for scroll or animation.
+
+SEO PRESERVATION — VERIFIED AGAINST ACTUAL PRODUCTION HTML
+Before editing, saved before.html, baseline.json and original component snapshots.
+The production HTML in after.html was compared with that baseline:
+  97 original heading elements: exact tags, wording, count and relative order.
+  131 original anchors: text, destinations, labels, target and rel retained.
+  128 original image elements: source URLs and alt attributes retained.
+  27 original IDs retained.
+  519 original body text nodes retained with occurrence counts and relative order.
+  Original metadata, canonical and robots directives retained exactly in value,
+  attributes and multiplicity; JSON-LD retained exactly.
+  SHA-256 hashes match for all 17 protected source/configuration files, including
+  page metadata, layout, route handling, source content, robots and sitemap files.
+  No additional semantic headings introduced. Existing duplicated marquee markup
+  was retained in the HTML to satisfy the strict baseline; redundant visual groups
+  are hidden and the primary content remains visible and navigable.
+  Production build retains a prerendered homepage and dynamic interior slug route.
+
+Next.js hoists identical metadata tags in a different order in production versus
+development. The comparison checks exact tag values, attributes and occurrence
+counts without requiring metadata DOM order. Heading DOM order is strictly checked.
+The comparison found zero preservation issues. See seo-comparison.json.
+
+CHECK RESULTS
+- npm run check: PASS (TypeScript, no emit).
+- npm run build: PASS (production compile, TypeScript and static generation).
+- Existing prebuild image budget: PASS, all 528 WebP files under 500,000 bytes.
+- Homepage CSS parsed successfully with the installed PostCSS parser.
+- git diff --check: PASS; only repository line-ending notices were printed.
+- ESLint: NOT RUN; this project has no lint script or ESLint configuration.
+- Production HTTP audit: homepage and all 70 linked local routes/documents return
+  HTTP 200, with zero missing referenced images/background assets or bundle errors.
+- Initial production HTML retains original content and exactly one H1.
+- No video, canvas, WebGL or 3D libraries introduced.
+
+PERFORMANCE MEASUREMENTS
+Local production response sample: 49 ms (not a repeatable benchmark or field metric).
+Homepage HTML: 259,511 bytes; estimated gzip size: 37,082 bytes.
+Linked script/style files: estimated combined gzip size 231,968 bytes.
+78 unique image sources referenced across the whole page, 11,137,430 bytes total;
+largest 493,826 bytes. This is an inventory, not measured initial download weight:
+below-fold images use the existing lazy-loading architecture and reuse local assets.
+No network font dependencies or new packages were introduced.
+See quality-report.json for per-bundle sizes and every checked route.
+
+RESPONSIVENESS AND VERIFICATION LIMITS
+Implemented fluid clamp typography, intentional small-screen compositions, mobile
+navigation, safe-area spacing, stacked process/gallery layouts, horizontal native
+touch rails and simplified motion. Styles cover small mobile through wide desktop.
+
+Actual browser verification was unavailable: the supplied browser runtime returned
+no available browsers. Therefore no visual pass is claimed at 320, 375, 390, 768,
+1024, 1280, 1440 or 1920 px. Browser interaction/focus/touch tests, browser-console
+checks, reduced-motion runtime checks, Lighthouse, LCP, CLS and INP remain unverified.
+Server HTML checks and production compilation do not substitute for these checks.
+
+MISSING ASSETS / BACKEND AND OMITTED FEATURES
+- No actual brochure was found; no brochure download or preview was fabricated.
+- No secure form/CRM/upload endpoint is configured. The existing form prepares a
+  real mailto draft for the user to review and send; it never claims server delivery.
+  Direct submission, attachment validation, spam protection and delivery/error
+  states require an authenticated server endpoint, mail provider/CRM configuration,
+  rate limiting, and an explicit file-size/type policy if uploads are added.
+- No reliable geospatial coordinates and India boundary asset were available in
+  the project; no speculative project-footprint map was added.
+- Background video, 3D models and WebGL were intentionally excluded per the brief.
+- No company metrics, testimonials, certifications or project outcomes invented.
+
+REPRODUCING CHECKS (PowerShell, from New)
+  npm.cmd run check
+  npm.cmd run build
+  npm.cmd run start -- --port 3001
+  $env:VERIFY_URL='http://127.0.0.1:3001'
+  node scripts/homepage-baseline.mjs compare
+  node scripts/homepage-quality.mjs
+
+For development preview: npm.cmd run dev

@@ -1,0 +1,376 @@
+{
+  "base": "http://127.0.0.1:3001",
+  "status": 200,
+  "responseMs": 49,
+  "htmlBytes": 259511,
+  "htmlGzipBytes": 37082,
+  "scriptsAndStyles": [
+    {
+      "url": "/_next/static/chunks/184u3pd9gankp.css",
+      "status": 200,
+      "bytes": 4851,
+      "gzipBytes": 1543
+    },
+    {
+      "url": "/_next/static/chunks/2ag57tknlajle.css",
+      "status": 200,
+      "bytes": 51316,
+      "gzipBytes": 10848
+    },
+    {
+      "url": "/_next/static/chunks/0e2dczy0op_ju.css",
+      "status": 200,
+      "bytes": 43024,
+      "gzipBytes": 8939
+    },
+    {
+      "url": "/_next/static/chunks/1wnov70f88xjy.js",
+      "status": 200,
+      "bytes": 29127,
+      "gzipBytes": 7650
+    },
+    {
+      "url": "/_next/static/chunks/092r-mewpaf3q.js",
+      "status": 200,
+      "bytes": 229052,
+      "gzipBytes": 71681
+    },
+    {
+      "url": "/_next/static/chunks/0r5gk9agduxqm.js",
+      "status": 200,
+      "bytes": 169320,
+      "gzipBytes": 46388
+    },
+    {
+      "url": "/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+      "status": 200,
+      "bytes": 9974,
+      "gzipBytes": 3905
+    },
+    {
+      "url": "/_next/static/chunks/1qws9_9dm7aiy.js",
+      "status": 200,
+      "bytes": 27010,
+      "gzipBytes": 8146
+    },
+    {
+      "url": "/_next/static/chunks/2arcdmhyiri17.js",
+      "status": 200,
+      "bytes": 86942,
+      "gzipBytes": 18868
+    },
+    {
+      "url": "/_next/static/chunks/416n9-2f6y47c.js",
+      "status": 200,
+      "bytes": 39287,
+      "gzipBytes": 12343
+    },
+    {
+      "url": "/_next/static/chunks/0cz1d0mv5g_q7.js",
+      "status": 200,
+      "bytes": 112594,
+      "gzipBytes": 39627
+    },
+    {
+      "url": "/_next/static/chunks/1pcw6gskne7pf.js",
+      "status": 200,
+      "bytes": 5600,
+      "gzipBytes": 2030
+    }
+  ],
+  "imageCount": 78,
+  "totalReferencedImageBytes": 11137430,
+  "largestImageBytes": 493826,
+  "linkedRoutes": [
+    {
+      "route": "/",
+      "status": 200
+    },
+    {
+      "route": "/about-us",
+      "status": 200
+    },
+    {
+      "route": "/advanced-automation-solutions-for-modern-industries",
+      "status": 200
+    },
+    {
+      "route": "/advanced-battery-technology-for-reliable-energy-storage",
+      "status": 200
+    },
+    {
+      "route": "/advanced-electrical-systems-for-modern-tunnel-projects",
+      "status": 200
+    },
+    {
+      "route": "/ATCC",
+      "status": 200
+    },
+    {
+      "route": "/best-companies-for-automation-solutions",
+      "status": 200
+    },
+    {
+      "route": "/best-companies-for-industrial-automation-reliable-solutions",
+      "status": 200
+    },
+    {
+      "route": "/blogs",
+      "status": 200
+    },
+    {
+      "route": "/cables",
+      "status": 200
+    },
+    {
+      "route": "/Camera-Mounting-Brackets",
+      "status": 200
+    },
+    {
+      "route": "/career",
+      "status": 200
+    },
+    {
+      "route": "/contact",
+      "status": 200
+    },
+    {
+      "route": "/field-instruments",
+      "status": 200
+    },
+    {
+      "route": "/gallery",
+      "status": 200
+    },
+    {
+      "route": "/gallery?project=jhansi-solar",
+      "status": 200
+    },
+    {
+      "route": "/gallery?project=jltl-demo",
+      "status": 200
+    },
+    {
+      "route": "/gallery?project=tunnel-systems",
+      "status": 200
+    },
+    {
+      "route": "/gallery?view=projects",
+      "status": 200
+    },
+    {
+      "route": "/highway-electrical-automation-service-providers",
+      "status": 200
+    },
+    {
+      "route": "/how-solar-power-supports-business-energy-needs",
+      "status": 200
+    },
+    {
+      "route": "/Human-Machine-Interfaces",
+      "status": 200
+    },
+    {
+      "route": "/Hybrid-Solar-MPPT-Inverter-10.2KW",
+      "status": 200
+    },
+    {
+      "route": "/images/certificate/1.PDF",
+      "status": 200
+    },
+    {
+      "route": "/images/certificate/2.pdf",
+      "status": 200
+    },
+    {
+      "route": "/images/certificate/4.pdf",
+      "status": 200
+    },
+    {
+      "route": "/images/certificate/cert_1.pdf",
+      "status": 200
+    },
+    {
+      "route": "/images/certificate/cert_2.pdf",
+      "status": 200
+    },
+    {
+      "route": "/images/certificate/cert_3.pdf",
+      "status": 200
+    },
+    {
+      "route": "/images/certificate/cert_4.pdf",
+      "status": 200
+    },
+    {
+      "route": "/images/certificate/cert_5.pdf",
+      "status": 200
+    },
+    {
+      "route": "/images/certificate/cert_6.pdf",
+      "status": 200
+    },
+    {
+      "route": "/images/certificate/cert_7.pdf",
+      "status": 200
+    },
+    {
+      "route": "/images/certificate/cert_8.pdf",
+      "status": 200
+    },
+    {
+      "route": "/images/certificate/cert_9.pdf",
+      "status": 200
+    },
+    {
+      "route": "/images/certificate/certificate3.pdf",
+      "status": 200
+    },
+    {
+      "route": "/industrial-automation-service-providers",
+      "status": 200
+    },
+    {
+      "route": "/industrial-automation-service-providers-for-reliable-systems",
+      "status": 200
+    },
+    {
+      "route": "/Joint-Enclosures",
+      "status": 200
+    },
+    {
+      "route": "/LFP-Battery-25.6V-100Ah",
+      "status": 200
+    },
+    {
+      "route": "/LFP-Battery-25.6V-120Ah",
+      "status": 200
+    },
+    {
+      "route": "/LFP-Battery-25.6V-240Ah",
+      "status": 200
+    },
+    {
+      "route": "/LFP-Battery-25.6V-310Ah",
+      "status": 200
+    },
+    {
+      "route": "/LFP-Battery-25.6V-344Ah",
+      "status": 200
+    },
+    {
+      "route": "/LFP-Battery-48V-230Ah",
+      "status": 200
+    },
+    {
+      "route": "/Lightning-Arresters",
+      "status": 200
+    },
+    {
+      "route": "/lithium-battery-for-solar-system",
+      "status": 200
+    },
+    {
+      "route": "/lithium-battery-for-solar-system-for-better-performance",
+      "status": 200
+    },
+    {
+      "route": "/Lithium-Ion-battery-manufacturers-in-India",
+      "status": 200
+    },
+    {
+      "route": "/Loop-Detectors",
+      "status": 200
+    },
+    {
+      "route": "/Mono-Crystalline-solar-Panel",
+      "status": 200
+    },
+    {
+      "route": "/Mono-Crystalline-solar-Panel-550W",
+      "status": 200
+    },
+    {
+      "route": "/MPPT-Solar-Charge-Controller",
+      "status": 200
+    },
+    {
+      "route": "/MS-Poles",
+      "status": 200
+    },
+    {
+      "route": "/On-Grid-Solar-Inverter",
+      "status": 200
+    },
+    {
+      "route": "/pcc-and-mcc-panel",
+      "status": 200
+    },
+    {
+      "route": "/Poly-Crystalline-Solar-Panel-330W",
+      "status": 200
+    },
+    {
+      "route": "/power-supplies",
+      "status": 200
+    },
+    {
+      "route": "/Programmable-Logic-Controllers",
+      "status": 200
+    },
+    {
+      "route": "/Roadside-and-Pole",
+      "status": 200
+    },
+    {
+      "route": "/Rooftop-Solar-Mounting-Structure",
+      "status": 200
+    },
+    {
+      "route": "/SCADA",
+      "status": 200
+    },
+    {
+      "route": "/sitemap.html",
+      "status": 200
+    },
+    {
+      "route": "/smart-industrial-automation-for-reliable-system-performance",
+      "status": 200
+    },
+    {
+      "route": "/Solar-charge-controller",
+      "status": 200
+    },
+    {
+      "route": "/solar-solution-providers",
+      "status": 200
+    },
+    {
+      "route": "/SPD",
+      "status": 200
+    },
+    {
+      "route": "/toll-lane",
+      "status": 200
+    },
+    {
+      "route": "/ups",
+      "status": 200
+    },
+    {
+      "route": "/Variable-Frequency-Drives",
+      "status": 200
+    }
+  ],
+  "checks": {
+    "oneH1": true,
+    "originalContentInInitialHTML": true,
+    "noVideoOrCanvas": true,
+    "simulationLabel": true,
+    "nativeEmailDelivery": true,
+    "newToolsWithoutSemanticHeadings": true
+  },
+  "browserQA": "Unavailable: the supplied browser runtime returned no available browsers. No viewport, interaction, console, Lighthouse, LCP, CLS or INP results are claimed.",
+  "issues": []
+}

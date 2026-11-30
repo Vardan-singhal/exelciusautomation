@@ -11,7 +11,7 @@ const EnquiryContext = createContext<(() => void) | null>(null);
 export function EnquiryButton({ children, className = "" }: { children: ReactNode; className?: string }) {
   const openEnquiry = useContext(EnquiryContext);
   if (!openEnquiry) throw new Error("EnquiryButton must be used within EnquiryProvider");
-  return <button type="button" className={`enquiry-trigger ${className}`} aria-haspopup="dialog" aria-controls="enquiry-dialog" onClick={openEnquiry}>{children}</button>;
+  return <button type="button" className={`enquiry-trigger ${className}`} aria-haspopup="dialog" aria-controls="enquiry-dialog" onClick={() => openEnquiry()}>{children}</button>;
 }
 
 export default function EnquiryProvider({ children }: { children: ReactNode }) {
@@ -34,6 +34,7 @@ export default function EnquiryProvider({ children }: { children: ReactNode }) {
     const element = dialog.current;
     const previousOverflow = document.body.style.overflow;
     element.showModal();
+    element.querySelector<HTMLInputElement>('input[name="name"]')?.focus({ preventScroll: true });
     document.body.style.overflow = "hidden";
     return () => {
       if (element.open) element.close();
@@ -52,7 +53,7 @@ export default function EnquiryProvider({ children }: { children: ReactNode }) {
         }}
       >
         <button className="enquiry-dialog-close" type="button" aria-label="Close enquiry form" onClick={() => setOpen(false)}><X size={22} /></button>
-        <EnquiryForm id="enquiry-popup-form" />
+        <EnquiryForm id="enquiry-popup-form" compact={pathname === "/"} />
       </dialog>
     </EnquiryContext.Provider>
   );

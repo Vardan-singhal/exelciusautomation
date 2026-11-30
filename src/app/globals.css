@@ -426,8 +426,8 @@ p {
   gap: 15px;
 }
 .trust-strip {
-  border-bottom: 1px solid var(--line);
-  background: #f5f8f7;
+  border-bottom: 1px solid #e1eae8;
+  background: #fff;
 }
 .trust-strip > .container {
   display: grid;
@@ -462,15 +462,57 @@ p {
 }
 .about-intro {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  gap: 100px;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(40px, 6vw, 88px);
   align-items: center;
+  padding: clamp(28px, 4vw, 58px);
+  border: 1px solid #e4edeb;
+  border-radius: 24px;
+  background: linear-gradient(120deg, #f5f9f8 0%, #fff 58%);
+  box-shadow: 0 22px 60px rgb(15 48 52 / 7%);
 }
 .about-copy .section-heading {
   margin-bottom: 24px;
 }
 .about-copy > p {
   font-size: 0.98rem;
+  line-height: 1.75;
+}
+.about-copy > .display-h2 {
+  margin: 14px 0 26px;
+  max-width: 15ch;
+}
+.source-introduction-points {
+  display: grid;
+  gap: 11px;
+  margin: 22px 0 26px;
+  padding: 0;
+  list-style: none;
+}
+.source-introduction-points li {
+  position: relative;
+  padding: 12px 16px 12px 42px;
+  border: 1px solid #dce9e7;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 82%);
+  color: var(--ink);
+  line-height: 1.45;
+}
+.source-introduction-points li::before {
+  content: "✓";
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: #dff4f0;
+  color: var(--teal);
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 .check-list {
   list-style: none;
@@ -489,13 +531,17 @@ p {
   color: var(--teal);
 }
 .about-photo {
-  height: 515px;
+  min-height: 420px;
+  aspect-ratio: 4 / 3;
   position: relative;
   background: #e4e9e7;
   overflow: hidden;
+  border: 8px solid #fff;
+  border-radius: 18px;
+  box-shadow: 0 18px 42px rgb(15 48 52 / 16%);
 }
 .about-photo > img {
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
 }
 .photo-caption {
@@ -503,8 +549,8 @@ p {
   bottom: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(0deg, #09252eeb, transparent);
-  padding: 100px 30px 30px;
+  background: linear-gradient(0deg, rgb(9 37 46 / 92%), rgb(9 37 46 / 55%) 48%, transparent);
+  padding: 100px 30px 26px;
   color: #fff;
 }
 .photo-caption span {
@@ -1769,9 +1815,12 @@ p {
   }
   .about-intro {
     gap: 40px;
+    padding: 32px;
   }
   .about-photo {
-    height: 480px;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
   }
   .solution-editorial {
     gap: 25px;
@@ -2003,12 +2052,15 @@ p {
   .about-intro {
     grid-template-columns: 1fr;
     gap: 35px;
+    padding: 24px;
   }
   .about-copy .section-heading {
     margin-bottom: 20px;
   }
   .about-photo {
-    height: 400px;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
   }
   .about-copy > p {
     font-size: 0.93rem;

@@ -1,0 +1,23 @@
+{
+  "origin": "http://127.0.0.1:3001",
+  "status": 200,
+  "checks": [
+    "Exact ordered heading tags and wording",
+    "Exact metadata",
+    "Exact JSON-LD",
+    "Protected configuration SHA-256",
+    "Every original link and attributes",
+    "Every original image source and alt",
+    "Every original anchor ID",
+    "Every original body text node with occurrence counts",
+    "Original content order outside explicitly simplified enquiry controls"
+  ],
+  "counts": {
+    "headings": 97,
+    "links": 131,
+    "images": 128,
+    "ids": 27,
+    "textNodes": 519
+  },
+  "issues": []
+}

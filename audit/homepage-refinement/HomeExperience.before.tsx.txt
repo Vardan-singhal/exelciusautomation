@@ -1,0 +1,293 @@
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import Image from "./SiteImage";
+import Link from "next/link";
+import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut, Search, RotateCcw, Play, Pause, SlidersHorizontal } from "lucide-react";
+import { projects, solutions } from "@/data/site";
+import home from "@/data/home-content.json";
+import { certificates } from "@/data/home-credentials.json";
+import { useProjectEnquiry } from "./EnquiryProvider";
+
+// Enhances existing server-rendered content; no text is gated by this lifecycle.
+export default function HomeExperience() {
+  const progress = useRef<HTMLDivElement>(null);
+  const [top, setTop] = useState(false);
+  useEffect(() => {
+    const root = document.querySelector<HTMLElement>(".home-experience");
+    if (!root) return;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const desktop = matchMedia("(min-width: 1001px)");
+    let frame = 0;
+    const update = () => {
+      const distance = document.documentElement.scrollHeight - innerHeight;
+      progress.current?.style.setProperty("--progress", String(distance > 0 ? scrollY / distance : 0));
+      document.body.classList.toggle("home-scrolled", scrollY > 40);
+      setTop(scrollY > innerHeight);
+      if (!motion.matches && desktop.matches) root.style.setProperty("--hero-parallax", `${Math.min(scrollY * .13, 110)}px`);
+      frame = 0;
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    addEventListener("scroll", onScroll, {passive:true});
+    addEventListener("resize", onScroll);
+    const animations = new Set<Animation>();
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      if (motion.matches) return;
+      const element = entry.target as HTMLElement;
+      const image = element.matches(".about-photo,.solution-image,.blog-image");
+      const animation = element.animate(image ? [
+        {clipPath:"inset(0 18% 0 0)", transform:"scale(.98)"}, {clipPath:"inset(0)", transform:"scale(1)"}
+      ] : [{opacity:.35, transform:"translateY(24px)"}, {opacity:1, transform:"translateY(0)"}], {duration:image ? 950 : 650, easing:"cubic-bezier(.2,.7,.2,1)"});
+      animations.add(animation);
+      void animation.finished.then(() => animations.delete(animation)).catch(() => {});
+    }), {threshold:.12});
+    root.querySelectorAll(".section-heading,.services-overview-card,.director-overview-card,.about-photo,.solution-image,.blog-image,.source-advantages>div,.testimonial-grid figure,.home-certificate").forEach(el => observer.observe(el));
+    const stages = [...root.querySelectorAll(".how-we-work-steps li")];
+    const stageObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) stages.forEach(el => el.classList.toggle("is-current", el === entry.target));
+    }), {rootMargin:"-25% 0px -35% 0px", threshold:0});
+    stages.forEach(el => stageObserver.observe(el));
+    const marquees = [...root.querySelectorAll<HTMLElement>('.home-client-track')];
+    const marqueeObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      (entry.target as HTMLElement).style.animationPlayState = entry.isIntersecting ? '' : 'paused';
+    }));
+    marquees.forEach(el => marqueeObserver.observe(el));
+    const pauseMotion = () => { if (motion.matches) animations.forEach(animation => animation.finish()); };
+    motion.addEventListener("change", pauseMotion);
+    return () => {
+      removeEventListener("scroll",onScroll); removeEventListener("resize",onScroll);
+      motion.removeEventListener("change",pauseMotion);
+      cancelAnimationFrame(frame); observer.disconnect(); stageObserver.disconnect(); marqueeObserver.disconnect();
+      animations.forEach(animation => animation.cancel()); document.body.classList.remove("home-scrolled");
+    };
+  }, []);
+  return <>
+    <div className="home-scroll-progress" ref={progress} aria-hidden="true" />
+    <button className={`home-back-top${top ? " visible" : ""}`} type="button" tabIndex={top ? 0 : -1} aria-label="Back to top" onClick={() => {window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});}}>↑</button>
+  </>;
+}
+
+export function IndustryAutoSlider({ children }: { children: ReactNode }) {
+  const viewport = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const element = viewport.current;
+    if (!element) return;
+    // Include the existing arrows and industry selectors in the interaction area.
+    const region = element.closest<HTMLElement>('.industries-section') || element;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0, lastTime = 0, position = element.scrollLeft;
+    let direction = 1, maximum = 0, visible = false;
+    let hovered = region.matches(':hover'), focused = false, touching = false;
+    let resumeAfter = 0;
+
+    const measure = () => { maximum = Math.max(0, element.scrollWidth - element.clientWidth); };
+    const resume = () => { position = element.scrollLeft; lastTime = 0; };
+    const enter = () => { hovered = true; };
+    const leave = () => { hovered = false; resume(); };
+    const focusIn = (event: FocusEvent) => {
+      focused = (event.target as HTMLElement).matches(':focus-visible');
+    };
+    const focusOut = (event: FocusEvent) => {
+      if (!region.contains(event.relatedTarget as Node | null)) { focused = false; resume(); }
+    };
+    const pointerDown = (event: PointerEvent) => { if (event.pointerType !== 'mouse') touching = true; };
+    const pointerUp = () => { if (!touching) return; touching = false; resumeAfter = performance.now() + 1800; resume(); };
+    const wheel = () => { resumeAfter = performance.now() + 1800; resume(); };
+    const visibility = () => { resume(); };
+    const animate = (time: number) => {
+      const elapsed = lastTime ? Math.min(time - lastTime, 50) : 0;
+      lastTime = time;
+      if (!hovered && !focused && !touching && visible && !document.hidden && !motion.matches && time >= resumeAfter && maximum > 0) {
+        // Sync with arrow navigation, native swipes and scrollbar adjustments.
+        if (Math.abs(element.scrollLeft - position) > 2) position = element.scrollLeft;
+        position += direction * elapsed * .032;
+        if (position >= maximum) { position = maximum; direction = -1; }
+        else if (position <= 0) { position = 0; direction = 1; }
+        element.scrollLeft = position;
+      } else {
+        position = element.scrollLeft;
+      }
+      frame = requestAnimationFrame(animate);
+    };
+    const resize = new ResizeObserver(measure);
+    resize.observe(element);
+    if (element.firstElementChild) resize.observe(element.firstElementChild);
+    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; resume(); });
+    observer.observe(element);
+    region.addEventListener('mouseenter', enter);
+    region.addEventListener('mouseleave', leave);
+    region.addEventListener('focusin', focusIn);
+    region.addEventListener('focusout', focusOut);
+    region.addEventListener('pointerdown', pointerDown);
+    window.addEventListener('pointerup', pointerUp);
+    window.addEventListener('pointercancel', pointerUp);
+    element.addEventListener('wheel', wheel, { passive: true });
+    document.addEventListener('visibilitychange', visibility);
+    motion.addEventListener('change', resume);
+    measure();
+    frame = requestAnimationFrame(animate);
+    return () => {
+      cancelAnimationFrame(frame); resize.disconnect(); observer.disconnect();
+      region.removeEventListener('mouseenter', enter);
+      region.removeEventListener('mouseleave', leave);
+      region.removeEventListener('focusin', focusIn);
+      region.removeEventListener('focusout', focusOut);
+      region.removeEventListener('pointerdown', pointerDown);
+      window.removeEventListener('pointerup', pointerUp);
+      window.removeEventListener('pointercancel', pointerUp);
+      element.removeEventListener('wheel', wheel);
+      document.removeEventListener('visibilitychange', visibility);
+      motion.removeEventListener('change', resume);
+    };
+  }, []);
+
+  return <div ref={viewport} className="source-industry-viewport industry-auto-slider" tabIndex={0} aria-label="Industries carousel; hover or focus to pause">{children}</div>;
+}
+
+export function IndustryExplorer() {
+  const [active, setActive] = useState(0);
+  return <div className="industry-explorer">
+    <div className="industry-selectors" role="group" aria-label="Explore industries">
+      {home.industries.map((industry,index) => <button type="button" key={industry.title} aria-pressed={active === index} onClick={() => {
+        setActive(index);
+        const articles = document.querySelectorAll('.source-industry-group:not([aria-hidden="true"]) article');
+        articles[index]?.classList.add('industry-selected');
+        articles.forEach((el,i)=>el.classList.toggle('industry-selected', i === index));
+        articles[index]?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',block:'nearest',inline:'center'});
+      }}>{industry.title}<span aria-hidden="true">+</span></button>)}
+    </div>
+    <div className="industry-explorer-image"><Image key={active} src={home.industries[active].src} alt="" fill sizes="(max-width:760px) 100vw,65vw" /><span className="technical-caption">INDUSTRY EXPLORER · {String(active + 1).padStart(2,'0')} / 07</span></div>
+  </div>;
+}
+
+const gallery = ['/images/gallery-img/6.jpeg', '/images/gallery-img/7.jpeg'];
+export function ManufacturingGallery() {
+  const [index, setIndex] = useState<number | null>(null);
+  return <section className="manufacturing-section section container" aria-label="Manufacturing photographs">
+    <div className="manufacturing-label"><span className="eyebrow">MANUFACTURING GALLERY</span><p>View assembly photographs</p><span className="mono">EXELCIUS / IN THE FIELD</span></div>
+    <div className="manufacturing-grid">{gallery.map((src,i)=><button type="button" key={src} onClick={()=>setIndex(i)} aria-label={`View assembly photograph ${i+1}`}><Image src={src} alt="" fill sizes="(max-width:760px) 90vw,45vw"/><ZoomIn size={22}/><span>VIEW PHOTOGRAPH</span></button>)}</div>
+    <ImageViewer items={gallery.map(src=>({src,label:'Exelcius assembly photograph'}))} index={index} setIndex={setIndex}/>
+  </section>;
+}
+
+type ViewerItem = {src:string; label:string; href?:string};
+function ImageViewer({items,index,setIndex}:{items:ViewerItem[];index:number|null;setIndex:(value:number|null)=>void}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [zoom,setZoom] = useState(false);
+  const touch = useRef(0);
+  const isOpen = index !== null;
+  useEffect(()=>{setZoom(false);},[index]);
+  useEffect(()=>{
+    if (!isOpen || !dialog.current) return;
+    const element = dialog.current, previous = document.activeElement as HTMLElement | null;
+    const overflow = document.body.style.overflow;
+    element.showModal(); document.body.style.overflow='hidden';
+    return ()=>{element.close();document.body.style.overflow=overflow;previous?.focus();};
+  },[isOpen]);
+  const move = (direction:number)=>setIndex(((index ?? 0)+direction+items.length)%items.length);
+  return <dialog className="engineering-viewer" ref={dialog} aria-label="Image viewer" onClose={()=>setIndex(null)} onClick={e=>{if(e.target===e.currentTarget)setIndex(null);}} onKeyDown={e=>{if(e.key==='ArrowRight'){e.preventDefault();move(1);}if(e.key==='ArrowLeft'){e.preventDefault();move(-1);}}}>
+    {index !== null && <><div className="viewer-toolbar"><span>{items[index].label} · {index+1} / {items.length}</span><button type="button" aria-label={zoom?'Zoom out':'Zoom in'} onClick={()=>setZoom(v=>!v)}>{zoom?<ZoomOut/>:<ZoomIn/>}</button>{items[index].href && <a href={items[index].href} target="_blank" rel="noopener noreferrer">Open PDF</a>}<button type="button" aria-label="Close viewer" onClick={()=>setIndex(null)}><X/></button></div>
+    <div className={`viewer-image${zoom?' zoomed':''}`} onTouchStart={e=>{touch.current=e.touches[0].clientX;}} onTouchEnd={e=>{const delta=e.changedTouches[0].clientX-touch.current;if(Math.abs(delta)>60)move(delta<0?1:-1);}}><Image src={items[index].src} alt={items[index].label} width={1600} height={1100}/></div>
+    <div className="viewer-controls"><button type="button" onClick={()=>move(-1)}><ChevronLeft/>Previous</button><button type="button" onClick={()=>move(1)}>Next<ChevronRight/></button></div></>}
+  </dialog>;
+}
+export function CertificatePreview({index:certificateIndex}:{index:number}) {
+  const [index,setIndex]=useState<number|null>(null);
+  return <><button className="certificate-preview" type="button" aria-label={`Preview ${certificates[certificateIndex].alt}`} onClick={()=>setIndex(certificateIndex)}>Preview</button><ImageViewer items={certificates.map(c=>({src:c.src,label:c.alt,href:c.href}))} index={index} setIndex={setIndex}/></>;
+}
+
+export function ScrollControls({selector,label}:{selector:string;label:string}) {
+  const move=(direction:number)=>{
+    const target=document.querySelector<HTMLElement>(`.home-experience ${selector}`);
+    if(!target)return;
+    target.scrollBy({left:target.clientWidth*.8*direction,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  };
+  return <div className="content-scroll-controls"><span className="mono">{label}</span><button type="button" aria-label={`Previous ${label}`} onClick={()=>move(-1)}><ChevronLeft size={19}/></button><button type="button" aria-label={`Next ${label}`} onClick={()=>move(1)}><ChevronRight size={19}/></button></div>;
+}
+
+export function DeliveryCounter({text}:{text:string}) {
+  const root=useRef<HTMLParagraphElement>(null);
+  const [fraction,setFraction]=useState(1);
+  useEffect(()=>{
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    let frame=0;
+    const observer=new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting)return;
+      observer.disconnect();
+      const start=performance.now();
+      const animate=(now:number)=>{const value=Math.min((now-start)/1200,1);setFraction(1-Math.pow(1-value,3));if(value<1)frame=requestAnimationFrame(animate);};
+      frame=requestAnimationFrame(animate);
+    },{threshold:.5});
+    if(root.current)observer.observe(root.current);
+    return()=>{observer.disconnect();cancelAnimationFrame(frame);};
+  },[]);
+  return <p ref={root}>{text.replace(/\d{4}/g,value=>String(Math.round(Number(value)*fraction)))}</p>;
+}
+
+export function TechnologyLogo({src,alt}:{src:string;alt:string}) {
+  const [selected,setSelected]=useState(false);
+  return <button className="technology-node" type="button" aria-pressed={selected} aria-label={`Inspect ${alt}`} onClick={()=>setSelected(v=>!v)}><Image src={src} alt={alt} width={210} height={110}/>{selected&&<span role="status">Selected technology: {alt}</span>}</button>;
+}
+
+export function AutomationSimulator() {
+  const root=useRef<HTMLElement>(null);
+  const [running,setRunning]=useState(false),[visible,setVisible]=useState(false),[pageVisible,setPageVisible]=useState(true);
+  const [mode,setMode]=useState('Balanced'),[equipment,setEquipment]=useState([true,true,true]);
+  const [tick,setTick]=useState(0),[values,setValues]=useState<number[]>(Array(24).fill(0));
+  const load=equipment.filter(Boolean).length;
+  const demand=load ? Math.round(load*(mode==='Eco'?9:mode==='High output'?18:13)+Math.sin(tick*.7)*3) : 0;
+  useEffect(()=>{const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting));if(root.current)observer.observe(root.current);const update=()=>setPageVisible(!document.hidden);document.addEventListener('visibilitychange',update);return()=>{observer.disconnect();document.removeEventListener('visibilitychange',update);};},[]);
+  useEffect(()=>{if(!running||!visible||!pageVisible)return;const timer=setInterval(()=>{setTick(t=>t+1);setValues(v=>[...v.slice(1),demand]);},1200);return()=>clearInterval(timer);},[running,visible,pageVisible,demand]);
+  const reset=()=>{setRunning(false);setTick(0);setMode('Balanced');setEquipment([true,true,true]);setValues(Array(24).fill(0));};
+  return <section className="simulation-section section" ref={root} aria-label="Interactive automation demonstration">
+    <div className="container"><div className="tool-heading"><div><span className="eyebrow">INTERACTIVE DEMONSTRATION</span><p className="tool-title">Put the system<br/><span>in motion.</span></p></div><p>Explore the controls. Watch the response.<br/>Demonstration only. All data is simulated.</p></div>
+    <div className={`automation-console${running && visible && pageVisible?' is-running':''}`}>
+      <div className="console-toolbar"><span className="mono">EX / CONTROL ROOM</span><span className="console-state" role="status">{running ? visible && pageVisible?'SIMULATION RUNNING':'SIMULATION SUSPENDED':'SIMULATION PAUSED'}</span><span className="mono">LOCAL DEMO</span></div>
+      <div className="console-body"><div className="process-panel"><span className="mono">PROCESS NETWORK</span><svg viewBox="0 0 650 230" className="process-diagram" aria-label="Simulated controller connected to three equipment units" role="img"><g fill="none" stroke="currentColor"><path className="signal-path" d="M125 115H250V45H460M250 115H460M250 115V185H460"/><rect x="15" y="75" width="110" height="80" rx="4"/>{[45,115,185].map((y,i)=><g key={y}><rect x="460" y={y-24} width="170" height="48" rx="4" opacity={equipment[i]?1:.35}/><circle cx="480" cy={y} r="4" fill={equipment[i]&&running?'#47d5c7':'#657481'}/></g>)}</g><g fill="currentColor" fontSize="14" fontFamily="monospace"><text x="40" y="120">PLC / 01</text>{['DRIVE','PUMP','CONVEYOR'].map((name,i)=><text key={name} x="500" y={[50,120,190][i]}>{name}</text>)}</g></svg>
+      <div className="equipment-switches">{['Drive','Pump','Conveyor'].map((name,i)=><button type="button" key={name} aria-pressed={equipment[i]} onClick={()=>setEquipment(old=>old.map((v,j)=>j===i?!v:v))}>{name}<span>{equipment[i]?'Enabled':'Disabled'}</span></button>)}</div></div>
+      <div className="telemetry-panel"><span className="mono">SIMULATED TELEMETRY</span><div className="demo-metrics"><div><strong>{running?demand:0}<small> kW</small></strong><span>Power demand</span></div><div><strong>{running&&load?(28+load*4+Math.sin(tick)*1.8).toFixed(1):'24.0'}<small> °C</small></strong><span>Temperature</span></div><div><strong>{load}<small> / 3</small></strong><span>Enabled devices</span></div></div>
+      <svg viewBox="0 0 450 115" className="energy-chart" role="img" aria-label="Simulated power demand history"><path d="M0 30H450M0 65H450M0 100H450" stroke="#263b4e"/><polyline points={values.map((v,i)=>`${i*450/23},${105-v*1.6}`).join(' ')} fill="none" stroke="#47d5c7" strokeWidth="2"/></svg><span className="chart-axis mono">POWER DEMAND / LAST 24 SAMPLES</span></div></div>
+      <div className="console-controls"><button type="button" className="button" onClick={()=>setRunning(v=>!v)}>{running?<Pause size={16}/>:<Play size={16}/>} {running?'Pause Simulation':'Start Simulation'}</button><button type="button" className="console-reset" onClick={reset}><RotateCcw size={16}/>Reset Simulation</button><label>Operating mode<select value={mode} onChange={e=>setMode(e.target.value)}><option>Balanced</option><option>Eco</option><option>High output</option></select></label></div>
+      <div className="simulation-alert" role="status">{!load?'SIMULATED ALERT: All equipment disabled. Enable a device to restore demand.':mode==='High output'?'SIMULATED NOTICE: High output mode increases power demand.':!running?'Ready. Start the simulation to view equipment response.':`${load} simulated devices enabled. ${mode} operating mode.`}</div>
+    </div></div>
+  </section>;
+}
+
+export function SolutionFinder() {
+  const openEnquiry=useProjectEnquiry();
+  const [step,setStep]=useState(0),[industry,setIndustry]=useState(''),[requirement,setRequirement]=useState(''),[stage,setStage]=useState('');
+  const [query,setQuery]=useState('');
+  const recommendation=solutions.find(s=>s.title===requirement);
+  const choices=step===0?home.industries.map(i=>i.title):step===1?solutions.map(s=>s.title):['Planning & feasibility','Design & specification','Procurement & execution','Upgrade & support'];
+  const selected=[industry,requirement,stage][step];
+  const select=(value:string)=>{if(step===0)setIndustry(value);else if(step===1)setRequirement(value);else setStage(value);};
+  return <section className="solution-finder section container" aria-label="Engineering solution finder">
+    <div className="finder-intro"><span className="eyebrow">FIND YOUR STARTING POINT</span><p className="tool-title">Your project.<br/>A clearer path.</p><p>Select your requirements to explore a relevant existing service.</p><div className="finder-steps" aria-label={`Step ${Math.min(step+1,4)} of 4`}>{['Industry','Requirement','Project stage','Recommendation'].map((label,i)=><span key={label} className={i<=step?'active':''}>{label}</span>)}</div></div>
+    <div className="finder-panel"><div className="finder-panel-top"><SlidersHorizontal size={18}/><span className="mono">SOLUTION FINDER / {Math.min(step+1,4)} OF 4</span></div>
+      {step<3?<><p className="finder-prompt" aria-live="polite">{['Select your industry','What do you need?','Where is your project today?'][step]}</p><div className="finder-options" role="group" aria-label={['Industry','Engineering requirement','Project stage'][step]}>{choices.map(choice=><button type="button" key={choice} aria-pressed={selected===choice} onClick={()=>select(choice)}>{choice}<span>{selected===choice?'●':'○'}</span></button>)}</div><div className="finder-actions"><button type="button" disabled={step===0} onClick={()=>setStep(s=>s-1)}>Previous</button><button type="button" className="button" disabled={!selected} onClick={()=>setStep(s=>s+1)}>Continue</button></div></>:<div className="finder-result" aria-live="polite"><span className="eyebrow">RELEVANT SERVICE</span><p className="display-h3">{recommendation?.title}</p><p>{recommendation?.description}</p><p className="finder-selection">{industry} · {stage}</p><p className="form-note">Based on your selected requirement. Our team will confirm suitability for your site.</p><div className="finder-result-actions"><Link href={recommendation?.href||'/contact'} className="text-link">Explore service</Link><button type="button" className="button" onClick={()=>openEnquiry({industry,requirement,stage})}>Start Project Enquiry</button><button type="button" onClick={()=>{setStep(0);setIndustry('');setRequirement('');setStage('');}}>Reset</button></div></div>}
+    </div>
+    <div className="solution-search"><label htmlFor="home-solution-search"><Search size={18}/>Search existing solutions</label><input id="home-solution-search" type="search" value={query} placeholder="Try panels, SCADA or solar" onChange={e=>setQuery(e.target.value)}/>{query&&<div className="solution-search-results" aria-live="polite">{solutions.filter(s=>(s.title+' '+s.description+' '+s.capabilities.join(' ')).toLowerCase().includes(query.toLowerCase())).map(s=><Link key={s.href} href={s.href}>{s.title}</Link>)}{!solutions.some(s=>(s.title+' '+s.description+' '+s.capabilities.join(' ')).toLowerCase().includes(query.toLowerCase()))&&<p>No matching services. Try another term.</p>}</div>}</div>
+  </section>;
+}
+
+export function PortfolioShowcase() {
+  const [filter,setFilter]=useState('All'),[position,setPosition]=useState(0);
+  const track=useRef<HTMLDivElement>(null);
+  const pointer=useRef<{x:number;left:number}|null>(null);
+  const dragged=useRef(false);
+  const items=projects.filter(p=>p.id!=='hindalco' && p.image);
+  const categories=['All',...new Set(items.map(p=>p.category))];
+  const move=(direction:number)=>{const el=track.current;if(!el)return;el.scrollBy({left:direction*el.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});};
+  return <div className="portfolio-showcase"><div className="portfolio-toolbar"><div role="group" aria-label="Filter featured projects">{categories.map(c=><button type="button" key={c} aria-pressed={filter===c} onClick={()=>{setFilter(c);setPosition(0);track.current?.scrollTo({left:0});}}>{c}</button>)}</div><div className="gallery-navigation"><button type="button" aria-label="Previous project" onClick={()=>move(-1)}><ChevronLeft/></button><button type="button" aria-label="Next project" onClick={()=>move(1)}><ChevronRight/></button></div></div><div className="featured-project-track" ref={track} tabIndex={0} role="region" aria-label="Featured projects; use arrow keys, drag or swipe"
+    onPointerDown={event=>{if(event.pointerType!=='mouse'||event.button!==0)return;dragged.current=false;pointer.current={x:event.clientX,left:event.currentTarget.scrollLeft};}}
+    onPointerMove={event=>{if(!pointer.current||event.buttons!==1)return;const delta=event.clientX-pointer.current.x;if(Math.abs(delta)<8&&!dragged.current)return;dragged.current=true;event.currentTarget.setPointerCapture(event.pointerId);event.currentTarget.classList.add('is-dragging');event.currentTarget.scrollLeft=pointer.current.left-delta;}}
+    onPointerUp={event=>{pointer.current=null;event.currentTarget.classList.remove('is-dragging');}}
+    onPointerCancel={event=>{pointer.current=null;event.currentTarget.classList.remove('is-dragging');}}
+    onDragStart={event=>event.preventDefault()}
+    onClickCapture={event=>{if(dragged.current){event.preventDefault();dragged.current=false;}}}
+    onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1);}}} onScroll={()=>{const el=track.current;if(el)setPosition(el.scrollWidth>el.clientWidth?el.scrollLeft/(el.scrollWidth-el.clientWidth):1);}}>{items.map(project=><article key={project.id} hidden={filter!=='All'&&filter!==project.category}><div className="featured-project-image"><Image src={project.image!} alt="" fill sizes="(max-width:760px) 85vw,65vw"/></div><div className="featured-project-copy"><span className="eyebrow">{project.category}</span><p className="display-h3">{project.name}</p><p>{project.description}</p>{project.note&&<small>{project.note}</small>}<Link href={'/gallery?project='+project.id} className="text-link">View Project</Link></div></article>)}</div><div className="portfolio-progress" aria-hidden="true"><span style={{transform:`scaleX(${Math.max(.08,position)})`}}/></div></div>;
+}

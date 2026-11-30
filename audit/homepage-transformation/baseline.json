@@ -1,0 +1,2336 @@
+{
+  "headings": [
+    [
+      "h1",
+      "Transforming Industries with Cutting-Edge Automation Solutions"
+    ],
+    [
+      "h2",
+      "Services Overview"
+    ],
+    [
+      "h3",
+      "Industrial Automation"
+    ],
+    [
+      "h3",
+      "Electrical Engineering"
+    ],
+    [
+      "h3",
+      "Highway & Tunnel Automation"
+    ],
+    [
+      "h3",
+      "Solar & Energy Solutions"
+    ],
+    [
+      "h3",
+      "Digital & Monitoring Solutions"
+    ],
+    [
+      "h3",
+      "Industrial Automation"
+    ],
+    [
+      "h3",
+      "Electrical Engineering"
+    ],
+    [
+      "h3",
+      "Highway & Tunnel Automation"
+    ],
+    [
+      "h3",
+      "Solar & Energy Solutions"
+    ],
+    [
+      "h3",
+      "Digital & Monitoring Solutions"
+    ],
+    [
+      "h2",
+      "About Our Directors"
+    ],
+    [
+      "h3",
+      "Puneet Audichya"
+    ],
+    [
+      "h3",
+      "Shikha Audichya"
+    ],
+    [
+      "h2",
+      "How We Work"
+    ],
+    [
+      "h3",
+      "Understand the requirement"
+    ],
+    [
+      "h3",
+      "Engineer the solution"
+    ],
+    [
+      "h3",
+      "Build and integrate"
+    ],
+    [
+      "h3",
+      "Install and commission"
+    ],
+    [
+      "h3",
+      "Our Main Leading Services"
+    ],
+    [
+      "h4",
+      "PCC and MCC Control Panel"
+    ],
+    [
+      "h4",
+      "VFD Control Panel"
+    ],
+    [
+      "h4",
+      "APFC Control Panel"
+    ],
+    [
+      "h4",
+      "Power Distribution Panel"
+    ],
+    [
+      "h4",
+      "Roadside Panel Cabinets"
+    ],
+    [
+      "h4",
+      "Energy Metering System"
+    ],
+    [
+      "h4",
+      "PLC/HMI/SCADA"
+    ],
+    [
+      "h4",
+      "Field Instrumentation"
+    ],
+    [
+      "h4",
+      "RFID Based Tracing & Tracking Solutions"
+    ],
+    [
+      "h4",
+      "System Integration"
+    ],
+    [
+      "h4",
+      "Alarm Management"
+    ],
+    [
+      "h4",
+      "Sensors, IOT Solutions"
+    ],
+    [
+      "h4",
+      "PCC and MCC Control Panel"
+    ],
+    [
+      "h4",
+      "VFD Control Panel"
+    ],
+    [
+      "h4",
+      "APFC Control Panel"
+    ],
+    [
+      "h4",
+      "Power Distribution Panel"
+    ],
+    [
+      "h4",
+      "Roadside Panel Cabinets"
+    ],
+    [
+      "h4",
+      "Energy Metering System"
+    ],
+    [
+      "h4",
+      "PLC/HMI/SCADA"
+    ],
+    [
+      "h4",
+      "Field Instrumentation"
+    ],
+    [
+      "h4",
+      "RFID Based Tracing & Tracking Solutions"
+    ],
+    [
+      "h4",
+      "System Integration"
+    ],
+    [
+      "h4",
+      "Alarm Management"
+    ],
+    [
+      "h4",
+      "Sensors, IOT Solutions"
+    ],
+    [
+      "h2",
+      "Our Focused Industries"
+    ],
+    [
+      "h3",
+      "Highways & Railways"
+    ],
+    [
+      "h4",
+      "Highways & Railways"
+    ],
+    [
+      "h3",
+      "Highways"
+    ],
+    [
+      "h4",
+      "Highways"
+    ],
+    [
+      "h3",
+      "Chemical and Agrochemical"
+    ],
+    [
+      "h4",
+      "Chemical and Agrochemical"
+    ],
+    [
+      "h3",
+      "Power plant"
+    ],
+    [
+      "h4",
+      "Power plant"
+    ],
+    [
+      "h3",
+      "Pulp and Paper"
+    ],
+    [
+      "h4",
+      "Pulp and Paper"
+    ],
+    [
+      "h3",
+      "Cement industries"
+    ],
+    [
+      "h4",
+      "Cement industries"
+    ],
+    [
+      "h3",
+      "Sugar industries"
+    ],
+    [
+      "h4",
+      "Sugar industries"
+    ],
+    [
+      "h3",
+      "Highways & Railways"
+    ],
+    [
+      "h4",
+      "Highways & Railways"
+    ],
+    [
+      "h3",
+      "Highways"
+    ],
+    [
+      "h4",
+      "Highways"
+    ],
+    [
+      "h3",
+      "Chemical and Agrochemical"
+    ],
+    [
+      "h4",
+      "Chemical and Agrochemical"
+    ],
+    [
+      "h3",
+      "Power plant"
+    ],
+    [
+      "h4",
+      "Power plant"
+    ],
+    [
+      "h3",
+      "Pulp and Paper"
+    ],
+    [
+      "h4",
+      "Pulp and Paper"
+    ],
+    [
+      "h3",
+      "Cement industries"
+    ],
+    [
+      "h4",
+      "Cement industries"
+    ],
+    [
+      "h3",
+      "Sugar industries"
+    ],
+    [
+      "h4",
+      "Sugar industries"
+    ],
+    [
+      "h3",
+      "Our Trusted Partners"
+    ],
+    [
+      "h3",
+      "Why to Choose Exelcius Automation"
+    ],
+    [
+      "h4",
+      "Innovative Engineering"
+    ],
+    [
+      "h4",
+      "Expert Team"
+    ],
+    [
+      "h4",
+      "Proven Experience"
+    ],
+    [
+      "h4",
+      "Quality and Reliability"
+    ],
+    [
+      "h3",
+      "Our Blogs"
+    ],
+    [
+      "h4",
+      "How Solar Power Supports Business Energy Needs"
+    ],
+    [
+      "h4",
+      "Advanced Automation Solutions for Modern Industries"
+    ],
+    [
+      "h4",
+      "Advanced Electrical Systems for Modern Tunnel Projects"
+    ],
+    [
+      "h4",
+      "Advanced Battery Technology for Reliable Energy Storage"
+    ],
+    [
+      "h4",
+      "Smart Industrial Automation for Reliable System Performance"
+    ],
+    [
+      "h4",
+      "Industrial Automation Service Providers for Reliable Systems"
+    ],
+    [
+      "h4",
+      "Best Companies for Industrial Automation Reliable Solutions"
+    ],
+    [
+      "h4",
+      "Lithium Battery for Solar System for Better Performance"
+    ],
+    [
+      "h3",
+      "Major Delivered Projects"
+    ],
+    [
+      "h3",
+      "Our Certifications"
+    ],
+    [
+      "h2",
+      "What Our Clients SayAbout Our Solar Solutions"
+    ],
+    [
+      "h3",
+      "Our Prestigious Clients"
+    ],
+    [
+      "h3",
+      "Quick Link"
+    ],
+    [
+      "h3",
+      "Products"
+    ],
+    [
+      "h3",
+      "contact us"
+    ],
+    [
+      "h3",
+      "Enquiry Form"
+    ]
+  ],
+  "metadata": [
+    [
+      "meta",
+      {
+        "charset": "utf-8"
+      },
+      ""
+    ],
+    [
+      "meta",
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      ""
+    ],
+    [
+      "title",
+      {},
+      "Best Companies for Electrical Automation | Exelcius Automation"
+    ],
+    [
+      "meta",
+      {
+        "name": "description",
+        "content": "Best Companies for Electrical Automation offering PLC, SCADA, and industrial control solutions for efficient operations – Exelcius Automation."
+      },
+      ""
+    ],
+    [
+      "meta",
+      {
+        "name": "keywords",
+        "content": "Industrial Automation Service Providers, Solar Solution Providers, Best Companies for Automation Solutions, Automation Solutions for Industries, Highway Electrical Automation Service Providers, Best Companies for Industrial Automation, Best Companies for Electrical Automation, Lithium Ion Battery Manufacturers in India, Tunnel Electrical and Automation System Provider, Lithium Battery for Solar System"
+      },
+      ""
+    ],
+    [
+      "meta",
+      {
+        "name": "robots",
+        "content": "index, follow"
+      },
+      ""
+    ],
+    [
+      "meta",
+      {
+        "property": "og:title",
+        "content": "Best Companies for Electrical Automation | Exelcius Automation"
+      },
+      ""
+    ],
+    [
+      "meta",
+      {
+        "property": "og:description",
+        "content": "Best Companies for Electrical Automation offering PLC, SCADA, and industrial control solutions for efficient operations – Exelcius Automation."
+      },
+      ""
+    ],
+    [
+      "meta",
+      {
+        "property": "og:url",
+        "content": "https://www.exelciusautomation.com"
+      },
+      ""
+    ],
+    [
+      "meta",
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      ""
+    ],
+    [
+      "meta",
+      {
+        "name": "twitter:card",
+        "content": "summary"
+      },
+      ""
+    ],
+    [
+      "meta",
+      {
+        "name": "twitter:title",
+        "content": "Best Companies for Electrical Automation | Exelcius Automation"
+      },
+      ""
+    ],
+    [
+      "meta",
+      {
+        "name": "twitter:description",
+        "content": "Best Companies for Electrical Automation offering PLC, SCADA, and industrial control solutions for efficient operations – Exelcius Automation."
+      },
+      ""
+    ],
+    [
+      "meta",
+      {
+        "name": "next-size-adjust",
+        "content": ""
+      },
+      ""
+    ],
+    [
+      "link",
+      {
+        "rel": "canonical",
+        "href": "https://www.exelciusautomation.com/"
+      },
+      ""
+    ]
+  ],
+  "schemas": [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "https://www.exelciusautomation.com/#organization",
+      "name": "Exelcius Automation Pvt. Ltd.",
+      "url": "https://www.exelciusautomation.com/",
+      "logo": "https://www.exelciusautomation.com/images/logo/logo.png.webp",
+      "image": "https://www.exelciusautomation.com/images/logo/logo.png.webp",
+      "description": "Exelcius Automation is among the best companies for automation solutions, offering automation solutions for industries to boost efficiency and productivity.",
+      "email": "sales@exelciusautomation.com",
+      "telephone": "+91-9910089643",
+      "foundingDate": "2021",
+      "areaServed": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "sameAs": [
+        "https://www.facebook.com/exelciusautomation",
+        "https://www.linkedin.com/company/exelcius-automation-pvt-ltd",
+        "https://www.instagram.com/exelcius.automation"
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "@id": "https://www.exelciusautomation.com/#localbusiness",
+      "name": "Exelcius Automation Pvt. Ltd.",
+      "url": "https://www.exelciusautomation.com/",
+      "image": "https://www.exelciusautomation.com/images/logo/logo.png.webp",
+      "logo": "https://www.exelciusautomation.com/images/logo/logo.png.webp",
+      "description": "Exelcius Automation is among the best companies for automation solutions, offering automation solutions for industries to boost efficiency and productivity.",
+      "telephone": "+91-9910089643",
+      "email": "sales@exelciusautomation.com",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "B-71, Ground Floor, Transport Nagar, Sector 69",
+        "addressLocality": "Noida",
+        "addressRegion": "Uttar Pradesh",
+        "postalCode": "201301",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "28.6139",
+        "longitude": "77.3910"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "opens": "10:00",
+          "closes": "18:30"
+        }
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "sameAs": [
+        "https://www.facebook.com/exelciusautomation",
+        "https://www.linkedin.com/company/exelcius-automation-pvt-ltd",
+        "https://www.instagram.com/exelcius.automation"
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": "https://www.exelciusautomation.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What services does Exelcius Automation provide?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Exelcius Automation provides industrial automation solutions including PLC, SCADA, HMI, VFD systems, electrical control panels, solar solutions, highway automation, and infrastructure automation services."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Exelcius Automation provide PLC and SCADA solutions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, Exelcius Automation offers complete PLC and SCADA automation solutions for industrial monitoring, process control, and operational efficiency."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is Exelcius Automation located?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Exelcius Automation Pvt. Ltd. is located in Noida, Uttar Pradesh, India."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Exelcius Automation serve clients across India?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, Exelcius Automation provides automation and engineering solutions for industries and infrastructure projects across India."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I contact Exelcius Automation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can contact Exelcius Automation by phone at +91-9910089643 or email at sales@exelciusautomation.com."
+          }
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Exelcius Automation",
+      "url": "https://www.exelciusautomation.com/"
+    }
+  ],
+  "links": [
+    {
+      "href": "#main-content",
+      "text": "Skip to content"
+    },
+    {
+      "href": "/",
+      "text": "",
+      "label": "Exelcius Automation home"
+    },
+    {
+      "href": "/",
+      "text": "Home"
+    },
+    {
+      "href": "/about-us",
+      "text": "About Us"
+    },
+    {
+      "href": "/industrial-automation-service-providers",
+      "text": "Industrial AutomationIntelligence at every level."
+    },
+    {
+      "href": "/Programmable-Logic-Controllers",
+      "text": "Programmable Logic Controller (PLC)"
+    },
+    {
+      "href": "/Variable-Frequency-Drives",
+      "text": "Variable Frequency Drive (VFD)"
+    },
+    {
+      "href": "/Human-Machine-Interfaces",
+      "text": "Human Machine Interface (HMI)"
+    },
+    {
+      "href": "/SCADA",
+      "text": "SCADA Systems"
+    },
+    {
+      "href": "/pcc-and-mcc-panel",
+      "text": "Electrical EngineeringPower you can depend on."
+    },
+    {
+      "href": "/ups",
+      "text": "Uninterruptible Power Supply (UPS)"
+    },
+    {
+      "href": "/power-supplies",
+      "text": "Switched Mode Power Supply (SMPS)"
+    },
+    {
+      "href": "/cables",
+      "text": "Industrial Cables"
+    },
+    {
+      "href": "/highway-electrical-automation-service-providers",
+      "text": "Highway & Tunnel AutomationInfrastructure, working together."
+    },
+    {
+      "href": "/MS-Poles",
+      "text": "MS Poles"
+    },
+    {
+      "href": "/Camera-Mounting-Brackets",
+      "text": "Camera Mounting Brackets"
+    },
+    {
+      "href": "/Roadside-and-Pole",
+      "text": "Roadside and Pole Cabinets"
+    },
+    {
+      "href": "/ATCC",
+      "text": "ATCC Aluminum Cabinets"
+    },
+    {
+      "href": "/Loop-Detectors",
+      "text": "Loop Detectors"
+    },
+    {
+      "href": "/Joint-Enclosures",
+      "text": "Joint Enclosures"
+    },
+    {
+      "href": "/Lightning-Arresters",
+      "text": "Lightning Arresters"
+    },
+    {
+      "href": "/toll-lane",
+      "text": "Toll Lane Controller (TLC)"
+    },
+    {
+      "href": "/solar-solution-providers",
+      "text": "Solar & Energy SolutionsEnergy beyond the grid."
+    },
+    {
+      "href": "/LFP-Battery-25.6V-310Ah",
+      "text": "LFP Battery 25.6V 310Ah"
+    },
+    {
+      "href": "/LFP-Battery-25.6V-120Ah",
+      "text": "LFP Battery 25.6V 120Ah"
+    },
+    {
+      "href": "/LFP-Battery-48V-230Ah",
+      "text": "LFP Battery 48V 230Ah"
+    },
+    {
+      "href": "/LFP-Battery-25.6V-240Ah",
+      "text": "LFP Battery 25.6V 240Ah"
+    },
+    {
+      "href": "/LFP-Battery-25.6V-100Ah",
+      "text": "LFP Battery 25.6V 100Ah"
+    },
+    {
+      "href": "/LFP-Battery-25.6V-344Ah",
+      "text": "LFP Battery 25.6V 344Ah"
+    },
+    {
+      "href": "/Lithium-Ion-battery-manufacturers-in-India",
+      "text": "Lithium Ion Battery"
+    },
+    {
+      "href": "/MPPT-Solar-Charge-Controller",
+      "text": "MPPT Solar Charge Controller"
+    },
+    {
+      "href": "/SPD",
+      "text": "SPDs (Surge Protection Devices)"
+    },
+    {
+      "href": "/Mono-Crystalline-solar-Panel-550W",
+      "text": "Mono-Crystalline Solar Panel 550W"
+    },
+    {
+      "href": "/Poly-Crystalline-Solar-Panel-330W",
+      "text": "Poly-Crystalline Solar Panel 330W"
+    },
+    {
+      "href": "/On-Grid-Solar-Inverter",
+      "text": "On-Grid Solar Inverter"
+    },
+    {
+      "href": "/Hybrid-Solar-MPPT-Inverter-10.2KW",
+      "text": "Hybrid Solar MPPT Inverter 10.2KW"
+    },
+    {
+      "href": "/Rooftop-Solar-Mounting-Structure",
+      "text": "Rooftop Solar Mounting Structure"
+    },
+    {
+      "href": "/lithium-battery-for-solar-system",
+      "text": "Lithium Battery for Solar System"
+    },
+    {
+      "href": "/Mono-Crystalline-solar-Panel",
+      "text": "Mono-Crystalline Solar Panel"
+    },
+    {
+      "href": "/Solar-charge-controller",
+      "text": "Solar Charge Controllers"
+    },
+    {
+      "href": "/field-instruments",
+      "text": "Digital & Monitoring SolutionsClarity across your operations."
+    },
+    {
+      "href": "/field-instruments",
+      "text": "Field Instruments"
+    },
+    {
+      "href": "/gallery?view=projects",
+      "text": "Projects"
+    },
+    {
+      "href": "/gallery",
+      "text": "Gallery"
+    },
+    {
+      "href": "/blogs",
+      "text": "Blogs"
+    },
+    {
+      "href": "/contact",
+      "text": "Contact"
+    },
+    {
+      "href": "#solutions",
+      "text": "Explore Our Solutions"
+    },
+    {
+      "href": "#about",
+      "text": "SCROLL TO EXPLORE",
+      "label": "Scroll to about Exelcius"
+    },
+    {
+      "href": "/industrial-automation-service-providers",
+      "text": "01Industrial AutomationPLC, HMI, SCADA and drive systems. Connected to your process, engineered for control.Explore service"
+    },
+    {
+      "href": "/pcc-and-mcc-panel",
+      "text": "02Electrical EngineeringFrom HT/LT panels to intelligent power distribution, built around your installation.Explore service"
+    },
+    {
+      "href": "/highway-electrical-automation-service-providers",
+      "text": "03Highway & Tunnel AutomationIntegrated control, monitoring and field equipment for highways, tollways and tunnels.Explore service"
+    },
+    {
+      "href": "/solar-solution-providers",
+      "text": "04Solar & Energy SolutionsSolar infrastructure, energy storage and remote monitoring, from supply to site installation.Explore service"
+    },
+    {
+      "href": "/field-instruments",
+      "text": "05Digital & Monitoring SolutionsEnergy visibility, asset management and instrumentation that connect your operational data.Explore service"
+    },
+    {
+      "href": "/industrial-automation-service-providers",
+      "text": "01Industrial AutomationPLC, HMI, SCADA and drive systems. Connected to your process, engineered for control.Explore service"
+    },
+    {
+      "href": "/pcc-and-mcc-panel",
+      "text": "02Electrical EngineeringFrom HT/LT panels to intelligent power distribution, built around your installation.Explore service"
+    },
+    {
+      "href": "/highway-electrical-automation-service-providers",
+      "text": "03Highway & Tunnel AutomationIntegrated control, monitoring and field equipment for highways, tollways and tunnels.Explore service"
+    },
+    {
+      "href": "/solar-solution-providers",
+      "text": "04Solar & Energy SolutionsSolar infrastructure, energy storage and remote monitoring, from supply to site installation.Explore service"
+    },
+    {
+      "href": "/field-instruments",
+      "text": "05Digital & Monitoring SolutionsEnergy visibility, asset management and instrumentation that connect your operational data.Explore service"
+    },
+    {
+      "href": "/about-us",
+      "text": "Discover Exelcius"
+    },
+    {
+      "href": "/about-us",
+      "text": "Meet our team"
+    },
+    {
+      "href": "/industrial-automation-service-providers",
+      "text": "Intelligence at every level.Industrial AutomationPLC, HMI, SCADA and drive systems. Connected to your process, engineered for control.Explore Solution"
+    },
+    {
+      "href": "/pcc-and-mcc-panel",
+      "text": "Power you can depend on.Electrical EngineeringFrom HT/LT panels to intelligent power distribution, built around your installation.Explore Solution"
+    },
+    {
+      "href": "/highway-electrical-automation-service-providers",
+      "text": "Infrastructure, working together.Highway & Tunnel AutomationIntegrated control, monitoring and field equipment for highways, tollways and tunnels.Explore Solution"
+    },
+    {
+      "href": "/solar-solution-providers",
+      "text": "Energy beyond the grid.Solar & Energy SolutionsSolar infrastructure, energy storage and remote monitoring, from supply to site installation.Explore Solution"
+    },
+    {
+      "href": "/field-instruments",
+      "text": "Clarity across your operations.Digital & Monitoring SolutionsEnergy visibility, asset management and instrumentation that connect your operational data.Explore Solution"
+    },
+    {
+      "href": "/industrial-automation-service-providers",
+      "text": "Intelligence at every level.Industrial AutomationPLC, HMI, SCADA and drive systems. Connected to your process, engineered for control.Explore Solution"
+    },
+    {
+      "href": "/pcc-and-mcc-panel",
+      "text": "Power you can depend on.Electrical EngineeringFrom HT/LT panels to intelligent power distribution, built around your installation.Explore Solution"
+    },
+    {
+      "href": "/highway-electrical-automation-service-providers",
+      "text": "Infrastructure, working together.Highway & Tunnel AutomationIntegrated control, monitoring and field equipment for highways, tollways and tunnels.Explore Solution"
+    },
+    {
+      "href": "/solar-solution-providers",
+      "text": "Energy beyond the grid.Solar & Energy SolutionsSolar infrastructure, energy storage and remote monitoring, from supply to site installation.Explore Solution"
+    },
+    {
+      "href": "/field-instruments",
+      "text": "Clarity across your operations.Digital & Monitoring SolutionsEnergy visibility, asset management and instrumentation that connect your operational data.Explore Solution"
+    },
+    {
+      "href": "/blogs",
+      "text": "View All Blogs"
+    },
+    {
+      "href": "/how-solar-power-supports-business-energy-needs",
+      "text": "How Solar Power Supports Business Energy NeedsAccess to electricity is one of the most valuable commodities for any business. Whether they are tiny commercial…2026-09-30Read Blog"
+    },
+    {
+      "href": "/advanced-automation-solutions-for-modern-industries",
+      "text": "Advanced Automation Solutions for Modern IndustriesThroughout the world, businesses are using technology to become more productive, to have better quality products and…2026-09-17Read Blog"
+    },
+    {
+      "href": "/advanced-electrical-systems-for-modern-tunnel-projects",
+      "text": "Advanced Electrical Systems for Modern Tunnel ProjectsToday's tunnels play a vital role in highway routes, urban mobility, rail and underground construction. As traffic…2026-09-10Read Blog"
+    },
+    {
+      "href": "/advanced-battery-technology-for-reliable-energy-storage",
+      "text": "Advanced Battery Technology for Reliable Energy StorageEnergy Storage has become an integral part of our daily lives and industrial progress. Lithium-ion Batteries provide…2026-09-04Read Blog"
+    },
+    {
+      "href": "/smart-industrial-automation-for-reliable-system-performance",
+      "text": "Smart Industrial Automation for Reliable System PerformanceAutomation is in greater use in industries to control machines, electrical devices, manufacturing processes and…2026-08-31Read Blog"
+    },
+    {
+      "href": "/industrial-automation-service-providers-for-reliable-systems",
+      "text": "Industrial Automation Service Providers for Reliable SystemsIndustrial processes require dependable machinery, electrical equipment, control devices and monitoring technology…2026-08-21Read Blog"
+    },
+    {
+      "href": "/best-companies-for-industrial-automation-reliable-solutions",
+      "text": "Best Companies for Industrial Automation Reliable SolutionsIndustrial automation is the modern process of managing industrial systems and manufacturing units. Automated…2026-08-14Read Blog"
+    },
+    {
+      "href": "/lithium-battery-for-solar-system-for-better-performance",
+      "text": "Lithium Battery for Solar System for Better PerformanceReliable Energy Storage Solutions Exelon AI™ focuses on providing energy storage solutions that enable the safe, and…2026-08-07Read Blog"
+    },
+    {
+      "href": "/images/certificate/1.PDF",
+      "text": "Certificate 1View PDF",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "View Certificate 1 (PDF, opens in a new tab)"
+    },
+    {
+      "href": "/images/certificate/2.pdf",
+      "text": "Certificate 2View PDF",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "View Certificate 2 (PDF, opens in a new tab)"
+    },
+    {
+      "href": "/images/certificate/certificate3.pdf",
+      "text": "Certificate 3View PDF",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "View Certificate 3 (PDF, opens in a new tab)"
+    },
+    {
+      "href": "/images/certificate/4.pdf",
+      "text": "Certificate 4View PDF",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "View Certificate 4 (PDF, opens in a new tab)"
+    },
+    {
+      "href": "/images/certificate/cert_4.pdf",
+      "text": "Certificate 5View PDF",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "View Certificate 5 (PDF, opens in a new tab)"
+    },
+    {
+      "href": "/images/certificate/cert_5.pdf",
+      "text": "Certificate 6View PDF",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "View Certificate 6 (PDF, opens in a new tab)"
+    },
+    {
+      "href": "/images/certificate/cert_1.pdf",
+      "text": "Certificate 7View PDF",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "View Certificate 7 (PDF, opens in a new tab)"
+    },
+    {
+      "href": "/images/certificate/cert_2.pdf",
+      "text": "Certificate 8View PDF",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "View Certificate 8 (PDF, opens in a new tab)"
+    },
+    {
+      "href": "/images/certificate/cert_3.pdf",
+      "text": "Certificate 9View PDF",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "View Certificate 9 (PDF, opens in a new tab)"
+    },
+    {
+      "href": "/images/certificate/cert_9.pdf",
+      "text": "Certificate 10View PDF",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "View Certificate 10 (PDF, opens in a new tab)"
+    },
+    {
+      "href": "/images/certificate/cert_6.pdf",
+      "text": "Certificate 11View PDF",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "View Certificate 11 (PDF, opens in a new tab)"
+    },
+    {
+      "href": "/images/certificate/cert_7.pdf",
+      "text": "Certificate 12View PDF",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "View Certificate 12 (PDF, opens in a new tab)"
+    },
+    {
+      "href": "/images/certificate/cert_8.pdf",
+      "text": "Certificate 13View PDF",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "View Certificate 13 (PDF, opens in a new tab)"
+    },
+    {
+      "href": "/images/certificate/1.PDF",
+      "text": "Certificate 1View PDF",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "View Certificate 1 (PDF, opens in a new tab)"
+    },
+    {
+      "href": "/images/certificate/2.pdf",
+      "text": "Certificate 2View PDF",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "View Certificate 2 (PDF, opens in a new tab)"
+    },
+    {
+      "href": "/images/certificate/certificate3.pdf",
+      "text": "Certificate 3View PDF",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "View Certificate 3 (PDF, opens in a new tab)"
+    },
+    {
+      "href": "/images/certificate/4.pdf",
+      "text": "Certificate 4View PDF",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "View Certificate 4 (PDF, opens in a new tab)"
+    },
+    {
+      "href": "/images/certificate/cert_4.pdf",
+      "text": "Certificate 5View PDF",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "View Certificate 5 (PDF, opens in a new tab)"
+    },
+    {
+      "href": "/images/certificate/cert_5.pdf",
+      "text": "Certificate 6View PDF",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "View Certificate 6 (PDF, opens in a new tab)"
+    },
+    {
+      "href": "/images/certificate/cert_1.pdf",
+      "text": "Certificate 7View PDF",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "View Certificate 7 (PDF, opens in a new tab)"
+    },
+    {
+      "href": "/images/certificate/cert_2.pdf",
+      "text": "Certificate 8View PDF",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "View Certificate 8 (PDF, opens in a new tab)"
+    },
+    {
+      "href": "/images/certificate/cert_3.pdf",
+      "text": "Certificate 9View PDF",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "View Certificate 9 (PDF, opens in a new tab)"
+    },
+    {
+      "href": "/images/certificate/cert_9.pdf",
+      "text": "Certificate 10View PDF",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "View Certificate 10 (PDF, opens in a new tab)"
+    },
+    {
+      "href": "/images/certificate/cert_6.pdf",
+      "text": "Certificate 11View PDF",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "View Certificate 11 (PDF, opens in a new tab)"
+    },
+    {
+      "href": "/images/certificate/cert_7.pdf",
+      "text": "Certificate 12View PDF",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "View Certificate 12 (PDF, opens in a new tab)"
+    },
+    {
+      "href": "/images/certificate/cert_8.pdf",
+      "text": "Certificate 13View PDF",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "View Certificate 13 (PDF, opens in a new tab)"
+    },
+    {
+      "href": "tel:+919910089643",
+      "text": "Talk to Our Team"
+    },
+    {
+      "href": "/",
+      "text": "",
+      "label": "Exelcius Automation home"
+    },
+    {
+      "href": "https://www.linkedin.com/company/exelcius-automation-pvt-ltd",
+      "text": "LinkedIn",
+      "target": "_blank",
+      "rel": "noreferrer"
+    },
+    {
+      "href": "https://www.facebook.com/exelciusautomation",
+      "text": "Facebook",
+      "target": "_blank",
+      "rel": "noreferrer"
+    },
+    {
+      "href": "/about-us",
+      "text": "About Us"
+    },
+    {
+      "href": "/gallery?view=projects",
+      "text": "Our Projects"
+    },
+    {
+      "href": "/gallery",
+      "text": "Gallery"
+    },
+    {
+      "href": "/blogs",
+      "text": "Insights"
+    },
+    {
+      "href": "/career",
+      "text": "Careers"
+    },
+    {
+      "href": "/contact",
+      "text": "Contact"
+    },
+    {
+      "href": "/sitemap.html",
+      "text": "Sitemap"
+    },
+    {
+      "href": "/Programmable-Logic-Controllers",
+      "text": "Industrial Automation"
+    },
+    {
+      "href": "/MS-Poles",
+      "text": "Infrastructure Solutions"
+    },
+    {
+      "href": "/ups",
+      "text": "Electrical Solutions"
+    },
+    {
+      "href": "/field-instruments",
+      "text": "Field Instruments"
+    },
+    {
+      "href": "/highway-electrical-automation-service-providers",
+      "text": "Highway Solutions"
+    },
+    {
+      "href": "/solar-solution-providers",
+      "text": "Solar Solutions"
+    },
+    {
+      "href": "/best-companies-for-automation-solutions",
+      "text": "Best Companies for Automation Solutions"
+    },
+    {
+      "href": "tel:+919910089643",
+      "text": "(+91) 9910089643"
+    },
+    {
+      "href": "mailto:sales@exelciusautomation.com",
+      "text": "sales@exelciusautomation.com"
+    },
+    {
+      "href": "https://wa.me/919910089643?text=Hello%20Exelcius%20Automation%2C%20I%20would%20like%20to%20discuss%20an%20engineering%20project.",
+      "text": "WhatsApp our team",
+      "target": "_blank",
+      "rel": "noreferrer"
+    },
+    {
+      "href": "https://www.arkatechnovation.com/",
+      "text": "© 2026 Designed & Developed by Arka Technovation Pvt Ltd"
+    },
+    {
+      "href": "https://wa.me/919910089643?text=Hello%20Exelcius%20Automation%2C%20I%20would%20like%20to%20discuss%20an%20engineering%20project.",
+      "text": "",
+      "target": "_blank",
+      "rel": "noreferrer",
+      "label": "Enquire on WhatsApp"
+    },
+    {
+      "href": "tel:+919910089643",
+      "text": "Call"
+    },
+    {
+      "href": "https://wa.me/919910089643?text=Hello%20Exelcius%20Automation%2C%20I%20would%20like%20to%20discuss%20an%20engineering%20project.",
+      "text": "WhatsApp"
+    },
+    {
+      "href": "https://wa.me/919910089643?text=Hello%20Exelcius%20Automation%2C%20I%20would%20like%20to%20discuss%20an%20engineering%20project.",
+      "text": "enquire on WhatsApp"
+    }
+  ],
+  "images": [
+    {
+      "src": "/images/logo/logo.webp",
+      "alt": "Exelcius Automation"
+    },
+    {
+      "src": "/images/new_banners/hero%20section%20-1.png.webp",
+      "alt": "Industrial automation, highway, tunnel and solar engineering illustration"
+    },
+    {
+      "src": "/images/new_banners/hero section -2.png.webp?v=d3f95cd4b1aa",
+      "alt": "Industrial Automation. Intelligent control, seamless operations and higher productivity."
+    },
+    {
+      "src": "/images/new_banners/hero%20section%20-3.png.webp",
+      "alt": "Clean Energy for a Smarter Tomorrow. Industrial, commercial and infrastructure solar solutions."
+    },
+    {
+      "src": "/images/new_banners/hero%20section%20-4.png.webp",
+      "alt": "Sustainable Solar Solutions. Reliable, efficient and future-ready."
+    },
+    {
+      "src": "/images/new_banners/hero section -5.png.webp",
+      "alt": "Powering progress with smarter solar. Engineered solar systems, reliable energy and end-to-end support for commercial, industrial and infrastructure projects."
+    },
+    {
+      "src": "/images/new_banners/hero section -6.png.webp?v=b439f31b3919",
+      "alt": "Highway Solutions. Intelligent highway infrastructure for safer, smarter and more efficient mobility."
+    },
+    {
+      "src": "/images/gallery-img/6.jpeg.webp",
+      "alt": "Exelcius electrical panel assembly"
+    },
+    {
+      "src": "/profile/image9.png.webp",
+      "alt": "Puneet Audichya, Business and Sales Director"
+    },
+    {
+      "src": "/profile/image10.png.webp",
+      "alt": "Shikha Audichya, Finance Director"
+    },
+    {
+      "src": "/profile/image26.png.webp",
+      "alt": "Industrial Automation equipment and systems"
+    },
+    {
+      "src": "/profile/image39.png.webp",
+      "alt": "Electrical Engineering equipment and systems"
+    },
+    {
+      "src": "/images/home%20page/1.webp",
+      "alt": "Highway approaching a tunnel with an overhead traffic message sign"
+    },
+    {
+      "src": "/images/home%20page/2.webp",
+      "alt": "Solar panel powering a pole-mounted surveillance camera and equipment cabinet"
+    },
+    {
+      "src": "/images/home%20page/3.webp",
+      "alt": "Illustration of industrial monitoring dashboards, asset management and field instruments"
+    },
+    {
+      "src": "/profile/image26.png.webp",
+      "alt": ""
+    },
+    {
+      "src": "/profile/image39.png.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/home%20page/1.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/home%20page/2.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/home%20page/3.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/product/pcc-panel.webp",
+      "alt": "pcc panel"
+    },
+    {
+      "src": "/images/product/VFD.webp",
+      "alt": "VFD"
+    },
+    {
+      "src": "/images/product/apfc.webp",
+      "alt": "apfc"
+    },
+    {
+      "src": "/images/product/Power-distribution.webp",
+      "alt": "Power distribution"
+    },
+    {
+      "src": "/images/product/roadside-panel-cabinets1.webp",
+      "alt": "Cabinets"
+    },
+    {
+      "src": "/images/product/energy-market.webp",
+      "alt": "Energy Metering System"
+    },
+    {
+      "src": "/images/product/PLC-HMI-SCADA.avif.webp",
+      "alt": "Exelcius Automation"
+    },
+    {
+      "src": "/images/product/Field-Instrumentation.webp",
+      "alt": "Field Instrumentation"
+    },
+    {
+      "src": "/images/product/RFID.webp",
+      "alt": "RFID Solutions"
+    },
+    {
+      "src": "/images/product/Systems-Integration-1.webp",
+      "alt": "System Integration"
+    },
+    {
+      "src": "/images/product/alarm-system.webp",
+      "alt": "Alarm Management"
+    },
+    {
+      "src": "/images/product/Sensors.jpg.webp",
+      "alt": "Sensors"
+    },
+    {
+      "src": "/images/product/pcc-panel.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/product/VFD.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/product/apfc.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/product/Power-distribution.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/product/roadside-panel-cabinets1.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/product/energy-market.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/product/PLC-HMI-SCADA.avif.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/product/Field-Instrumentation.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/product/RFID.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/product/Systems-Integration-1.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/product/alarm-system.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/product/Sensors.jpg.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/industries/train.webp",
+      "alt": "Highways and Railways Industry Solution"
+    },
+    {
+      "src": "/images/industries/2.webp",
+      "alt": "Highways Office Solutions"
+    },
+    {
+      "src": "/images/industries/chemical-industries.webp",
+      "alt": "Chemical and Agrochemical"
+    },
+    {
+      "src": "/images/industries/power---plant.webp",
+      "alt": "Power Plant Home Solution"
+    },
+    {
+      "src": "/images/industries/pepar-industrie.webp",
+      "alt": "Pulp and Paper Industry Solution"
+    },
+    {
+      "src": "/images/industries/cement-industreis.webp",
+      "alt": "Cement Industries Retail Solution"
+    },
+    {
+      "src": "/images/industries/sugar-industries.webp",
+      "alt": "Sugar Industries Hospitality Solution"
+    },
+    {
+      "src": "/images/industries/train.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/industries/2.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/industries/chemical-industries.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/industries/power---plant.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/industries/pepar-industrie.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/industries/cement-industreis.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/industries/sugar-industries.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/customer_logo/ABB.png.webp",
+      "alt": "ABB"
+    },
+    {
+      "src": "/images/customer_logo/Allen-Bradley.png.webp",
+      "alt": "Allen Bradley"
+    },
+    {
+      "src": "/images/customer_logo/Siemens.png.webp",
+      "alt": "Siemens"
+    },
+    {
+      "src": "/images/customer_logo/BAlaji-Switchgears.png.webp",
+      "alt": "Balaji Switchgears"
+    },
+    {
+      "src": "/images/customer_logo/Commscope.png.webp",
+      "alt": "Commscope"
+    },
+    {
+      "src": "/images/customer_logo/DATUM.png.webp",
+      "alt": "DATUM"
+    },
+    {
+      "src": "/images/customer_logo/EEZYPC.png.webp",
+      "alt": "EEZYPC"
+    },
+    {
+      "src": "/images/customer_logo/iec.png.webp",
+      "alt": "IEC"
+    },
+    {
+      "src": "/images/customer_logo/worldwide.png.webp",
+      "alt": "Worldwide"
+    },
+    {
+      "src": "/images/customer_logo/ABB.png.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/customer_logo/Allen-Bradley.png.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/customer_logo/Siemens.png.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/customer_logo/BAlaji-Switchgears.png.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/customer_logo/Commscope.png.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/customer_logo/DATUM.png.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/customer_logo/EEZYPC.png.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/customer_logo/iec.png.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/customer_logo/worldwide.png.webp",
+      "alt": ""
+    },
+    {
+      "src": "/admin/assets/uploads/blogs/1793350234_ec38b874ff03.jpeg.webp",
+      "alt": "How Solar Power Supports Business Energy Needs"
+    },
+    {
+      "src": "/admin/assets/uploads/blogs/1793349826_17327442e8a3.jpeg.webp",
+      "alt": "Advanced Automation Solutions for Modern Industries"
+    },
+    {
+      "src": "/admin/assets/uploads/blogs/1793279989_dd62965450cb.png.webp",
+      "alt": "Advanced Electrical Systems for Modern Tunnel Projects"
+    },
+    {
+      "src": "/admin/assets/uploads/blogs/1793278404_dd0542d1526b.png.webp",
+      "alt": "Advanced Battery Technology for Reliable Energy Storage"
+    },
+    {
+      "src": "/admin/assets/uploads/blogs/1793275358_8a305b25d4b7.png.webp",
+      "alt": "Smart Industrial Automation for Reliable System Performance"
+    },
+    {
+      "src": "/admin/assets/uploads/blogs/1793274963_bb538c56e8e0.png.webp",
+      "alt": "Industrial Automation Service Providers for Reliable Systems"
+    },
+    {
+      "src": "/admin/assets/uploads/blogs/1793274584_21766bb5cb23.png.webp",
+      "alt": "Best Companies for Industrial Automation Reliable Solutions"
+    },
+    {
+      "src": "/admin/assets/uploads/blogs/1793275488_93ec410458b7.png.webp",
+      "alt": "Lithium Battery for Solar System for Better Performance"
+    },
+    {
+      "src": "/images/certificate/1.webp",
+      "alt": "Certificate 1"
+    },
+    {
+      "src": "/images/certificate/2.webp",
+      "alt": "Certificate 2"
+    },
+    {
+      "src": "/images/certificate/3.webp",
+      "alt": "Certificate 3"
+    },
+    {
+      "src": "/images/certificate/4.webp",
+      "alt": "Certificate 4"
+    },
+    {
+      "src": "/images/certificate/cert_1.webp",
+      "alt": "Certificate 5"
+    },
+    {
+      "src": "/images/certificate/cert_2.webp",
+      "alt": "Certificate 6"
+    },
+    {
+      "src": "/images/certificate/cert_3.webp",
+      "alt": "Certificate 7"
+    },
+    {
+      "src": "/images/certificate/cert_4.webp",
+      "alt": "Certificate 8"
+    },
+    {
+      "src": "/images/certificate/cert_5.webp",
+      "alt": "Certificate 9"
+    },
+    {
+      "src": "/images/certificate/cert_6.webp",
+      "alt": "Certificate 10"
+    },
+    {
+      "src": "/images/certificate/cert_7.webp",
+      "alt": "Certificate 11"
+    },
+    {
+      "src": "/images/certificate/cert_8.webp",
+      "alt": "Certificate 12"
+    },
+    {
+      "src": "/images/certificate/cert_9.webp",
+      "alt": "Certificate 13"
+    },
+    {
+      "src": "/images/certificate/1.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/certificate/2.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/certificate/3.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/certificate/4.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/certificate/cert_1.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/certificate/cert_2.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/certificate/cert_3.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/certificate/cert_4.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/certificate/cert_5.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/certificate/cert_6.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/certificate/cert_7.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/certificate/cert_8.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/certificate/cert_9.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/testimonial-img/1.webp",
+      "alt": "Chandra Prakash Soni"
+    },
+    {
+      "src": "/images/testimonial-img/2.webp",
+      "alt": "Omkar Dwivedi"
+    },
+    {
+      "src": "/images/testimonial-img/3.webp",
+      "alt": "Ravi Kumar Gupta"
+    },
+    {
+      "src": "/images/customer_logo/01.webp",
+      "alt": "aditya birla group"
+    },
+    {
+      "src": "/images/customer_logo/02.webp",
+      "alt": "cube highways trust"
+    },
+    {
+      "src": "/images/customer_logo/03.webp",
+      "alt": "Exelcius Automation Client"
+    },
+    {
+      "src": "/images/customer_logo/04.webp",
+      "alt": "Exelcius Automation Partner"
+    },
+    {
+      "src": "/images/customer_logo/05.webp",
+      "alt": "jsw energy"
+    },
+    {
+      "src": "/images/customer_logo/06.webp",
+      "alt": "kengic intelligent technology"
+    },
+    {
+      "src": "/images/customer_logo/25.webp",
+      "alt": "Exelcius Automation Enterprise"
+    },
+    {
+      "src": "/images/customer_logo/01.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/customer_logo/02.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/customer_logo/03.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/customer_logo/04.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/customer_logo/05.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/customer_logo/06.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/customer_logo/25.webp",
+      "alt": ""
+    },
+    {
+      "src": "/images/logo/logo.webp",
+      "alt": "Exelcius Automation"
+    }
+  ],
+  "ids": [
+    "primary-navigation",
+    "solutions-menu",
+    "solution-pages-industrial-automation-service-providers",
+    "solution-pages-pcc-and-mcc-panel",
+    "solution-pages-highway-electrical-automation-service-providers",
+    "solution-pages-solar-solution-providers",
+    "solution-pages-field-instruments",
+    "main-content",
+    "hero-banner-1",
+    "hero-banner-2",
+    "hero-banner-3",
+    "hero-banner-4",
+    "hero-banner-5",
+    "hero-banner-6",
+    "services-overview-heading",
+    "about",
+    "director-overview-heading",
+    "how-we-work-heading",
+    "solutions",
+    "delivered-projects-heading",
+    "home-certifications-heading",
+    "home-clients-heading",
+    "home-client-logos",
+    "enquiry-dialog",
+    "enquiry-popup-form",
+    "enquiry-popup-form-heading",
+    "_R_"
+  ],
+  "textNodes": [
+    "Skip to content",
+    "Home",
+    "About Us",
+    "Solutions",
+    "CONNECTED CAPABILITIES",
+    "Engineering for the whole system.",
+    "From field devices to control rooms. From power to performance.",
+    "Industrial Automation",
+    "Intelligence at every level.",
+    "Programmable Logic Controller (PLC)",
+    "Variable Frequency Drive (VFD)",
+    "Human Machine Interface (HMI)",
+    "SCADA Systems",
+    "Electrical Engineering",
+    "Power you can depend on.",
+    "Uninterruptible Power Supply (UPS)",
+    "Switched Mode Power Supply (SMPS)",
+    "Industrial Cables",
+    "Highway & Tunnel Automation",
+    "Infrastructure, working together.",
+    "Infrastructure Solutions",
+    "MS Poles",
+    "Camera Mounting Brackets",
+    "Roadside and Pole Cabinets",
+    "ATCC Aluminum Cabinets",
+    "Highway Solutions",
+    "Loop Detectors",
+    "Joint Enclosures",
+    "Lightning Arresters",
+    "Toll Lane Controller (TLC)",
+    "Solar & Energy Solutions",
+    "Energy beyond the grid.",
+    "LFP Batteries",
+    "LFP Battery 25.6V 310Ah",
+    "LFP Battery 25.6V 120Ah",
+    "LFP Battery 48V 230Ah",
+    "LFP Battery 25.6V 240Ah",
+    "LFP Battery 25.6V 100Ah",
+    "LFP Battery 25.6V 344Ah",
+    "Solar Solutions",
+    "Lithium Ion Battery",
+    "MPPT Solar Charge Controller",
+    "SPDs (Surge Protection Devices)",
+    "Mono-Crystalline Solar Panel 550W",
+    "Poly-Crystalline Solar Panel 330W",
+    "On-Grid Solar Inverter",
+    "Hybrid Solar MPPT Inverter 10.2KW",
+    "Rooftop Solar Mounting Structure",
+    "Lithium Battery for Solar System",
+    "Mono-Crystalline Solar Panel",
+    "Solar Charge Controllers",
+    "Digital & Monitoring Solutions",
+    "Clarity across your operations.",
+    "Field Instruments",
+    "Projects",
+    "Gallery",
+    "Blogs",
+    "Contact",
+    "Discuss Your Project",
+    "ENGINEERING POSSIBILITY. DELIVERING RELIABILITY.",
+    "Transforming Industries with Cutting-Edge Automation Solutions",
+    "Integrated automation, electrical engineering, highway, tunnel and solar solutions. Designed for reliable performance.",
+    "Discuss Your Project",
+    "Explore Our Solutions",
+    "INDUSTRIAL AUTOMATION & INFRASTRUCTURE SOLUTIONS",
+    "SCROLL TO EXPLORE",
+    "WHAT WE DO",
+    "Services Overview",
+    "Connected engineering services for industrial operations, essential infrastructure and reliable energy systems.",
+    "01",
+    "Industrial Automation",
+    "PLC, HMI, SCADA and drive systems. Connected to your process, engineered for control.",
+    "Explore service",
+    "02",
+    "Electrical Engineering",
+    "From HT/LT panels to intelligent power distribution, built around your installation.",
+    "Explore service",
+    "03",
+    "Highway & Tunnel Automation",
+    "Integrated control, monitoring and field equipment for highways, tollways and tunnels.",
+    "Explore service",
+    "04",
+    "Solar & Energy Solutions",
+    "Solar infrastructure, energy storage and remote monitoring, from supply to site installation.",
+    "Explore service",
+    "05",
+    "Digital & Monitoring Solutions",
+    "Energy visibility, asset management and instrumentation that connect your operational data.",
+    "Explore service",
+    "01",
+    "Industrial Automation",
+    "PLC, HMI, SCADA and drive systems. Connected to your process, engineered for control.",
+    "Explore service",
+    "02",
+    "Electrical Engineering",
+    "From HT/LT panels to intelligent power distribution, built around your installation.",
+    "Explore service",
+    "03",
+    "Highway & Tunnel Automation",
+    "Integrated control, monitoring and field equipment for highways, tollways and tunnels.",
+    "Explore service",
+    "04",
+    "Solar & Energy Solutions",
+    "Solar infrastructure, energy storage and remote monitoring, from supply to site installation.",
+    "Explore service",
+    "05",
+    "Digital & Monitoring Solutions",
+    "Energy visibility, asset management and instrumentation that connect your operational data.",
+    "Explore service",
+    "Established in 2021",
+    "Built on engineering expertise",
+    "Engineering & integration",
+    "Control. Power. Intelligence.",
+    "In-house manufacturing",
+    "Panels, batteries & field equipment",
+    "Industry & infrastructure",
+    "From plant floor to open highway",
+    "WE ARE EXELCIUS AUTOMATION",
+    "Technology, power & infrastructure. Connected.",
+    "Welcome to Exelcius Automation, a premier engineering solutions provider committed to revolutionizing industrial automation through innovation and reliability.",
+    "Premium solar infrastructure",
+    "High-performance energy storage systems",
+    "Dependable power management technologies",
+    "We bring together engineering, consulting, manufacturing and system integration for industrial processes and infrastructure. From the control panel to the field, we work alongside your team through design, installation and commissioning.",
+    "Discover Exelcius",
+    "ENGINEERED TO WORK TOGETHER",
+    "From concept.",
+    "To commissioning.",
+    "OUR LEADERSHIP",
+    "About Our Directors",
+    "BUSINESS & SALES DIRECTOR",
+    "Puneet Audichya",
+    "Puneet leads company operations and business responsibilities across regions. His previous experience includes Emerson Process, ABB, Rockwell Automation, Honeywell and Pepperl+Fuchs in India.",
+    "FINANCE DIRECTOR",
+    "Shikha Audichya",
+    "A founding team member, Shikha brings more than 15 years of experience. Her professional background includes Bharti Airtel, where she received recognition for her work.",
+    "Meet our team",
+    "A CLEAR PATH FROM BRIEF TO SITE",
+    "How We Work",
+    "We bring engineering, equipment and field teams together through every stage of your project.",
+    "01",
+    "Understand the requirement",
+    "We learn about your process, site conditions and project goals.",
+    "02",
+    "Engineer the solution",
+    "Our team develops the system design, equipment and integration plan around your needs.",
+    "03",
+    "Build and integrate",
+    "We bring together panels, products and control systems, then prepare them for installation.",
+    "04",
+    "Install and commission",
+    "We support on-site installation, commissioning and handover for reliable operation.",
+    "OUR CORE SOLUTIONS",
+    "Our Main Leading Services",
+    "Purpose-built solutions for the systems your operations depend on.",
+    "Intelligence at every level.",
+    "Industrial Automation",
+    "PLC, HMI, SCADA and drive systems. Connected to your process, engineered for control.",
+    "Explore Solution",
+    "Power you can depend on.",
+    "Electrical Engineering",
+    "From HT/LT panels to intelligent power distribution, built around your installation.",
+    "Explore Solution",
+    "Infrastructure, working together.",
+    "Highway & Tunnel Automation",
+    "Integrated control, monitoring and field equipment for highways, tollways and tunnels.",
+    "Explore Solution",
+    "Energy beyond the grid.",
+    "Solar & Energy Solutions",
+    "Solar infrastructure, energy storage and remote monitoring, from supply to site installation.",
+    "Explore Solution",
+    "Clarity across your operations.",
+    "Digital & Monitoring Solutions",
+    "Energy visibility, asset management and instrumentation that connect your operational data.",
+    "Explore Solution",
+    "Intelligence at every level.",
+    "Industrial Automation",
+    "PLC, HMI, SCADA and drive systems. Connected to your process, engineered for control.",
+    "Explore Solution",
+    "Power you can depend on.",
+    "Electrical Engineering",
+    "From HT/LT panels to intelligent power distribution, built around your installation.",
+    "Explore Solution",
+    "Infrastructure, working together.",
+    "Highway & Tunnel Automation",
+    "Integrated control, monitoring and field equipment for highways, tollways and tunnels.",
+    "Explore Solution",
+    "Energy beyond the grid.",
+    "Solar & Energy Solutions",
+    "Solar infrastructure, energy storage and remote monitoring, from supply to site installation.",
+    "Explore Solution",
+    "Clarity across your operations.",
+    "Digital & Monitoring Solutions",
+    "Energy visibility, asset management and instrumentation that connect your operational data.",
+    "Explore Solution",
+    "PCC and MCC Control Panel",
+    "A PCC (Power Control Center) panel distributes and controls electrical power in industrial and commercial applications, while an MCC (Motor Control Center) panel manages multiple motors, ensuring efficient operation, monitoring, and protection.",
+    "VFD Control Panel",
+    "VFD control panels are mainly used to control the speed of the electric motors and also of the feed pumps that are used in various industrial facilities. Every motor has varying frequency and voltage.",
+    "APFC Control Panel",
+    "Automatic Power factor correction panel is fully automatic in operation and can achieve desired power factor under fluctuating load conditions",
+    "Power Distribution Panel",
+    "This type of panel distributes and controls power supply to multiple circuits, ensuring safe and efficient electricity distribution in buildings or industrial setups.",
+    "Roadside Panel Cabinets",
+    "We manufacture all types of Roadside panel cabinets like Toll Lane Controller (TLC), Automatic traffic counter & classifier (ATCC), Video incident detection system (VIDS), Variable Message Sign (VMS), PTZ Camera, Vehicle actuated speed display (VASD) etc.",
+    "Energy Metering System",
+    "An Energy Metering System is used to measure, monitor, and analyse electrical energy consumption in industrial, commercial, and residential applications. It helps in energy management, cost optimization, and power quality analysis.",
+    "PLC/HMI/SCADA",
+    "PLC, HMI and SCADA are the main components of the industrial automation. Together, they form a complete industrial automation system, improving efficiency, monitoring, and control in various industries like manufacturing, power, and infrastructure.",
+    "Field Instrumentation",
+    "The diligent demands of process operations require to have reliable, accurate devices that gives the measurements to meet the user’s requirements.",
+    "RFID Based Tracing & Tracking Solutions",
+    "The ability to track and trace complete information at item level in an efficient and trustworthy manner is becoming more and more important for companies,",
+    "System Integration",
+    "System integration is essential to reap the benefits of big data, IoT, and digital transformation. However, with all your different data silos and specialized systems, integration is not an easy business.",
+    "Alarm Management",
+    "Implementation of a successful alarm management program can seem complex in the beginning. Knowing where and how to start can be a daunting experience.",
+    "Sensors, IOT Solutions",
+    "Sensors and IoT work together to create smart systems by detecting physical changes and transmitting real-time data over the internet. Sensors collect data, while IoT enables connectivity, remote monitoring, and intelligent decision-making.",
+    "PCC and MCC Control Panel",
+    "A PCC (Power Control Center) panel distributes and controls electrical power in industrial and commercial applications, while an MCC (Motor Control Center) panel manages multiple motors, ensuring efficient operation, monitoring, and protection.",
+    "VFD Control Panel",
+    "VFD control panels are mainly used to control the speed of the electric motors and also of the feed pumps that are used in various industrial facilities. Every motor has varying frequency and voltage.",
+    "APFC Control Panel",
+    "Automatic Power factor correction panel is fully automatic in operation and can achieve desired power factor under fluctuating load conditions",
+    "Power Distribution Panel",
+    "This type of panel distributes and controls power supply to multiple circuits, ensuring safe and efficient electricity distribution in buildings or industrial setups.",
+    "Roadside Panel Cabinets",
+    "We manufacture all types of Roadside panel cabinets like Toll Lane Controller (TLC), Automatic traffic counter & classifier (ATCC), Video incident detection system (VIDS), Variable Message Sign (VMS), PTZ Camera, Vehicle actuated speed display (VASD) etc.",
+    "Energy Metering System",
+    "An Energy Metering System is used to measure, monitor, and analyse electrical energy consumption in industrial, commercial, and residential applications. It helps in energy management, cost optimization, and power quality analysis.",
+    "PLC/HMI/SCADA",
+    "PLC, HMI and SCADA are the main components of the industrial automation. Together, they form a complete industrial automation system, improving efficiency, monitoring, and control in various industries like manufacturing, power, and infrastructure.",
+    "Field Instrumentation",
+    "The diligent demands of process operations require to have reliable, accurate devices that gives the measurements to meet the user’s requirements.",
+    "RFID Based Tracing & Tracking Solutions",
+    "The ability to track and trace complete information at item level in an efficient and trustworthy manner is becoming more and more important for companies,",
+    "System Integration",
+    "System integration is essential to reap the benefits of big data, IoT, and digital transformation. However, with all your different data silos and specialized systems, integration is not an easy business.",
+    "Alarm Management",
+    "Implementation of a successful alarm management program can seem complex in the beginning. Knowing where and how to start can be a daunting experience.",
+    "Sensors, IOT Solutions",
+    "Sensors and IoT work together to create smart systems by detecting physical changes and transmitting real-time data over the internet. Sensors collect data, while IoT enables connectivity, remote monitoring, and intelligent decision-making.",
+    "INDUSTRY EXPERIENCE",
+    "Our Focused Industries",
+    "Highways & Railways",
+    "Industry applications",
+    "Highways & Railways",
+    "We deliver automation systems and monitoring solutions for seamless highway and railway operations, ensuring safety, efficiency for long-term infrastructure management.",
+    "Highways",
+    "Industry applications",
+    "Highways",
+    "Highways are wide roads that connect cities, towns, and villages for fast and safe transportation.",
+    "Chemical and Agrochemical",
+    "Industry applications",
+    "Chemical and Agrochemical",
+    "We enable precise chemical process control, monitoring, and storage automation, improving safety, productivity, and environmental compliance in the chemical and agrochemical industries.",
+    "Power plant",
+    "Industry applications",
+    "Power plant",
+    "We provide automation solutions for power generation, distribution, and monitoring systems, ensuring reliable operations, optimized resource usage, and high energy efficiency.",
+    "Pulp and Paper",
+    "Industry applications",
+    "Pulp and Paper",
+    "We deliver smart automation for paper mills, improving control, reducing waste, enhancing quality.",
+    "Cement industries",
+    "Industry applications",
+    "Cement industries",
+    "Our advanced automation systems enhance cement production by streamlining processes, reducing energy consumption, and improving the quality and consistency of cement across the manufacturing cycle.",
+    "Sugar industries",
+    "Industry applications",
+    "Sugar industries",
+    "We deliver automation solutions for sugar processing plants, optimizing production cycles, reducing waste, and enhancing the quality and scalability of refined sugar production.",
+    "Highways & Railways",
+    "Industry applications",
+    "Highways & Railways",
+    "We deliver automation systems and monitoring solutions for seamless highway and railway operations, ensuring safety, efficiency for long-term infrastructure management.",
+    "Highways",
+    "Industry applications",
+    "Highways",
+    "Highways are wide roads that connect cities, towns, and villages for fast and safe transportation.",
+    "Chemical and Agrochemical",
+    "Industry applications",
+    "Chemical and Agrochemical",
+    "We enable precise chemical process control, monitoring, and storage automation, improving safety, productivity, and environmental compliance in the chemical and agrochemical industries.",
+    "Power plant",
+    "Industry applications",
+    "Power plant",
+    "We provide automation solutions for power generation, distribution, and monitoring systems, ensuring reliable operations, optimized resource usage, and high energy efficiency.",
+    "Pulp and Paper",
+    "Industry applications",
+    "Pulp and Paper",
+    "We deliver smart automation for paper mills, improving control, reducing waste, enhancing quality.",
+    "Cement industries",
+    "Industry applications",
+    "Cement industries",
+    "Our advanced automation systems enhance cement production by streamlining processes, reducing energy consumption, and improving the quality and consistency of cement across the manufacturing cycle.",
+    "Sugar industries",
+    "Industry applications",
+    "Sugar industries",
+    "We deliver automation solutions for sugar processing plants, optimizing production cycles, reducing waste, and enhancing the quality and scalability of refined sugar production.",
+    "TECHNOLOGY & EQUIPMENT",
+    "Our Trusted Partners",
+    "THE EXELCIUS APPROACH",
+    "Why to Choose Exelcius Automation",
+    "Innovative Engineering",
+    "We seamlessly integrate cutting-edge technologies with industry best practices to deliver solutions that exceed expectations.",
+    "Expert Team",
+    "Our team of highly skilled professionals specializes in mechanics, electricity, automation, instrumentation, and information systems.",
+    "Proven Experience",
+    "With over 3000+ panels, 2000+ poles, and 8000+ brackets successfully delivered, our track record speaks for itself.",
+    "Quality and Reliability",
+    "Partnering with globally recognized brands such as Siemens, ABB, Allen Bradley, Schneider, Omron, Eaton & PROCON, we ensure the highest standards of quality & performance.",
+    "ENGINEERING KNOWLEDGE",
+    "Our Blogs",
+    "View All Blogs",
+    "How Solar Power Supports Business Energy Needs",
+    "Access to electricity is one of the most valuable commodities for any business. Whether they are tiny commercial…",
+    "2026-09-30",
+    "Read Blog",
+    "Advanced Automation Solutions for Modern Industries",
+    "Throughout the world, businesses are using technology to become more productive, to have better quality products and…",
+    "2026-09-17",
+    "Read Blog",
+    "Advanced Electrical Systems for Modern Tunnel Projects",
+    "Today's tunnels play a vital role in highway routes, urban mobility, rail and underground construction. As traffic…",
+    "2026-09-10",
+    "Read Blog",
+    "Advanced Battery Technology for Reliable Energy Storage",
+    "Energy Storage has become an integral part of our daily lives and industrial progress. Lithium-ion Batteries provide…",
+    "2026-09-04",
+    "Read Blog",
+    "Smart Industrial Automation for Reliable System Performance",
+    "Automation is in greater use in industries to control machines, electrical devices, manufacturing processes and…",
+    "2026-08-31",
+    "Read Blog",
+    "Industrial Automation Service Providers for Reliable Systems",
+    "Industrial processes require dependable machinery, electrical equipment, control devices and monitoring technology…",
+    "2026-08-21",
+    "Read Blog",
+    "Best Companies for Industrial Automation Reliable Solutions",
+    "Industrial automation is the modern process of managing industrial systems and manufacturing units. Automated…",
+    "2026-08-14",
+    "Read Blog",
+    "Lithium Battery for Solar System for Better Performance",
+    "Reliable Energy Storage Solutions Exelon AI™ focuses on providing energy storage solutions that enable the safe, and…",
+    "2026-08-07",
+    "Read Blog",
+    "Major Delivered Projects",
+    "Cubehighways, India -",
+    "Supplied 2000+ Panels for their ATMS Projects.",
+    "TrafikSol, India –",
+    "Supplied 50+Panels for their TMS, ATMS, and Tunnel Projects.",
+    "KENGIC, China –",
+    "Supplied Electrical and Automation System for their warehouses projects.",
+    "Global Engineering, India –",
+    "Completed 2 Projects for their Electro-plating Plants including electrical & automation systems.",
+    "Hindalco Industries, India –",
+    "Completed ASSET Management Software Project.",
+    "VaaaN Infra, India –",
+    "Supplied Electrical Panels for their ATMS Projects.",
+    "Indian Railways, India –",
+    "Completed Project for their yard and train system.",
+    "Nuberg, India –",
+    "Supplied PLC and Electrical Systems for Oxygen plant. Star Cement, India – Supplied PCC, MCC and VFD System for their Grinding Control system.",
+    "COMPANY CREDENTIALS",
+    "Our Certifications",
+    "Certificate 1",
+    "View PDF",
+    "Certificate 2",
+    "View PDF",
+    "Certificate 3",
+    "View PDF",
+    "Certificate 4",
+    "View PDF",
+    "Certificate 5",
+    "View PDF",
+    "Certificate 6",
+    "View PDF",
+    "Certificate 7",
+    "View PDF",
+    "Certificate 8",
+    "View PDF",
+    "Certificate 9",
+    "View PDF",
+    "Certificate 10",
+    "View PDF",
+    "Certificate 11",
+    "View PDF",
+    "Certificate 12",
+    "View PDF",
+    "Certificate 13",
+    "View PDF",
+    "Certificate 1",
+    "View PDF",
+    "Certificate 2",
+    "View PDF",
+    "Certificate 3",
+    "View PDF",
+    "Certificate 4",
+    "View PDF",
+    "Certificate 5",
+    "View PDF",
+    "Certificate 6",
+    "View PDF",
+    "Certificate 7",
+    "View PDF",
+    "Certificate 8",
+    "View PDF",
+    "Certificate 9",
+    "View PDF",
+    "Certificate 10",
+    "View PDF",
+    "Certificate 11",
+    "View PDF",
+    "Certificate 12",
+    "View PDF",
+    "Certificate 13",
+    "View PDF",
+    "OUR CUSTOMERS’ PERSPECTIVE",
+    "What Our Clients Say",
+    "About Our Solar Solutions",
+    "“",
+    "DELHI HAPUR MEERUT EXPRESSWAY PRIVATE LIMITED values Exelcius Automation for their outstanding quality and reliability in providing critical infrastructure, including camera mounting brackets, toll lane controllers, poles, cabinets with switchgear, loop detectors, LOGO PLCs, and power supplies. Their precision, excellence, and timely delivery greatly enhanced our expressway project.",
+    "Chandra Prakash Soni",
+    "Manager–TMS Maintenance",
+    "Delhi Hapur Meerut Expressway Private Limited",
+    "“",
+    "EAPL, our trusted automation and electrical solutions provider, has successfully executed multiple projects at VRS Food. The Exelcius Automation team consistently delivers excellence and professionalism in every project and service. Their expertise in Allen Bradley system integration at our plant has been remarkable, ensuring seamless operations and efficiency.",
+    "Omkar Dwivedi",
+    "Manager - Automation",
+    "VRS Foods Ltd. (Paras Dairy) - Sandila",
+    "“",
+    "Exelcius Automation successfully delivered two projects at the Cast House (Smelter) of Hindalco, Mahan Unit. Their project execution and support were outstanding, especially during our critical shutdown period. The Asset Management System integration was a complex task, but the Exelcius team completed it with excellence and within the stipulated timeline.",
+    "Ravi Kumar Gupta",
+    "Manager, E&I",
+    "Cast House (Smelter)",
+    "TRUSTED ACROSS INDUSTRY & INFRASTRUCTURE",
+    "Our Prestigious Clients",
+    "Frequently asked questions",
+    "What services does Exelcius Automation provide?",
+    "Exelcius Automation provides industrial automation solutions including PLC, SCADA, HMI, VFD systems, electrical control panels, solar solutions, highway automation, and infrastructure automation services.",
+    "Does Exelcius Automation provide PLC and SCADA solutions?",
+    "Yes, Exelcius Automation offers complete PLC and SCADA automation solutions for industrial monitoring, process control, and operational efficiency.",
+    "Where is Exelcius Automation located?",
+    "Exelcius Automation Pvt. Ltd. is located in Noida, Uttar Pradesh, India.",
+    "Does Exelcius Automation serve clients across India?",
+    "Yes, Exelcius Automation provides automation and engineering solutions for industries and infrastructure projects across India.",
+    "How can I contact Exelcius Automation?",
+    "You can contact Exelcius Automation by phone at +91-9910089643 or email at sales@exelciusautomation.com.",
+    "LET’S ENGINEER WHAT’S NEXT",
+    "Have an engineering or",
+    "automation project in mind?",
+    "Let’s discuss your requirements and identify the right solution for your project.",
+    "Discuss Your Project",
+    "Talk to Our Team",
+    "Industrial automation, electrical engineering and infrastructure solutions. From engineering to on-site execution.",
+    "LinkedIn",
+    "Facebook",
+    "Quick Link",
+    "About Us",
+    "Our Projects",
+    "Gallery",
+    "Insights",
+    "Careers",
+    "Contact",
+    "Sitemap",
+    "Products",
+    "Industrial Automation",
+    "Infrastructure Solutions",
+    "Electrical Solutions",
+    "Field Instruments",
+    "Highway Solutions",
+    "Solar Solutions",
+    "Best Companies for Automation Solutions",
+    "contact us",
+    "(+91) 9910089643",
+    "sales@exelciusautomation.com",
+    "B-71, Ground Floor, Transport Nagar, Sector 69, Noida 201301",
+    "WhatsApp our team",
+    "Mon - Sat: 9:00 AM - 6:00 PM",
+    "Enquiry Form",
+    "Discuss Your Project",
+    "© All Copyrights Reserved by Exelcius Automation Pvt. Ltd",
+    "©",
+    "2026",
+    "Designed & Developed by Arka Technovation Pvt Ltd",
+    "Call",
+    "WhatsApp",
+    "Discuss Your Project",
+    "LET’S START A CONVERSATION",
+    "Enquiry Form",
+    "Share your requirements with our engineering team. Fields marked * are required.",
+    "Full Name",
+    "*",
+    "Email",
+    "*",
+    "Phone Number",
+    "*",
+    "Product Name",
+    "*",
+    "Category Name",
+    "*",
+    "Select a category",
+    "Industrial Automation",
+    "Infrastructure Solutions",
+    "Electrical Solutions",
+    "LFP Batteries",
+    "Highway Solutions",
+    "Solar Solutions",
+    "Field Instruments",
+    "Other / Need guidance",
+    "Address",
+    "Message",
+    "*",
+    "Prepare your enquiry, then open the email draft to review and send. You can also",
+    "enquire on WhatsApp",
+    ".",
+    "Prepare Enquiry Email"
+  ],
+  "configuration": {
+    "src/app/page.tsx": "13990d3b1362b80794e3c76edf7a0b0edd61f736b21fbd93cd68222e0ede6621",
+    "src/app/layout.tsx": "16c6364fd0a60fdfc04d283efb71ab522f3496e1fe7e3b5f53732b10e6a7ac3c",
+    "src/app/[slug]/page.tsx": "feb54e322402c708576bbdf5f61c67dfc9084b5de10b025bcce5fe86c9e0d5bd",
+    "src/lib/content.ts": "2c470b0d5c34f94df07a98bd7b9dd1c008e9be204db9a2ca0ad36a9706e63115",
+    "src/data/seo.json": "80deac79d6dc15a8d9f9be6ecf6af500f37e29532aba94b9131c86aca4be1f31",
+    "src/data/seo-config.json": "ccc38d6408597ff5d2292aac01d1bc991110abe2d0fe71fed2534ee413efe706",
+    "src/data/source-headings.json": "6b21a876181498be86cde811a7029622a7f8a8dd134af9227350155964e4b825",
+    "src/data/home-content.json": "2d8a5440356eeac4aa8f558e34350091014e421427d569aea604c8fb27cffe82",
+    "src/data/home-credentials.json": "6c6b9b47ed30060a680992cda293be52b6adfc16871e8bf88349fc6bcd5c345a",
+    "src/data/site.ts": "107e09186a14221b881f583d1fb80fa0ab35f0e7ed88de61ccf97ffd351b7bd4",
+    "src/data/testimonials.json": "64311b1ee491c17debe1bb0e937b616b50cbb7af2b0b3442fa24de0bc5e00d0d",
+    "src/data/contact.json": "312798ec631e93bc49b5650b746c95e43e4a30824ea3bf9fcf33ced2ccac4e24",
+    "public/robots.txt": "741f28ed69edd908b911deb6cef611d178b00e6955ca61cebc4ad7510234572e",
+    "public/sitemap.xml": "385a1bc8bd85c2ba609cb05297bea9fdfca7069cb81561c1e148b2b1782c9ff7",
+    "public/sitemap_old.xml": "426b590dd3e1111767e328aa88fb5709a95d3ea527a03abeb039a53a2f276c63",
+    "next.config.ts": "5cade3f3277b18ee11bf3add94cb698470bdaf82a347377197a24224ac69764f",
+    "src/proxy.ts": "76fb5e6fd6490712c75abe9bcd83404990606d5533c517175498686998ec28b1"
+  }
+}

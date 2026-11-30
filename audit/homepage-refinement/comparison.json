@@ -1,0 +1,1114 @@
+{
+  "base": "http://127.0.0.1:3001",
+  "exactHeadingMetadataSchemaComparison": true,
+  "before": {
+    "headings": [
+      [
+        "h1",
+        "Transforming Industries with Cutting-Edge Automation Solutions"
+      ],
+      [
+        "h2",
+        "Services Overview"
+      ],
+      [
+        "h3",
+        "Industrial Automation"
+      ],
+      [
+        "h3",
+        "Electrical Engineering"
+      ],
+      [
+        "h3",
+        "Highway & Tunnel Automation"
+      ],
+      [
+        "h3",
+        "Solar & Energy Solutions"
+      ],
+      [
+        "h3",
+        "Digital & Monitoring Solutions"
+      ],
+      [
+        "h3",
+        "Industrial Automation"
+      ],
+      [
+        "h3",
+        "Electrical Engineering"
+      ],
+      [
+        "h3",
+        "Highway & Tunnel Automation"
+      ],
+      [
+        "h3",
+        "Solar & Energy Solutions"
+      ],
+      [
+        "h3",
+        "Digital & Monitoring Solutions"
+      ],
+      [
+        "h2",
+        "About Our Directors"
+      ],
+      [
+        "h3",
+        "Puneet Audichya"
+      ],
+      [
+        "h3",
+        "Shikha Audichya"
+      ],
+      [
+        "h2",
+        "How We Work"
+      ],
+      [
+        "h3",
+        "Understand the requirement"
+      ],
+      [
+        "h3",
+        "Engineer the solution"
+      ],
+      [
+        "h3",
+        "Build and integrate"
+      ],
+      [
+        "h3",
+        "Install and commission"
+      ],
+      [
+        "h3",
+        "Our Main Leading Services"
+      ],
+      [
+        "h4",
+        "PCC and MCC Control Panel"
+      ],
+      [
+        "h4",
+        "VFD Control Panel"
+      ],
+      [
+        "h4",
+        "APFC Control Panel"
+      ],
+      [
+        "h4",
+        "Power Distribution Panel"
+      ],
+      [
+        "h4",
+        "Roadside Panel Cabinets"
+      ],
+      [
+        "h4",
+        "Energy Metering System"
+      ],
+      [
+        "h4",
+        "PLC/HMI/SCADA"
+      ],
+      [
+        "h4",
+        "Field Instrumentation"
+      ],
+      [
+        "h4",
+        "RFID Based Tracing & Tracking Solutions"
+      ],
+      [
+        "h4",
+        "System Integration"
+      ],
+      [
+        "h4",
+        "Alarm Management"
+      ],
+      [
+        "h4",
+        "Sensors, IOT Solutions"
+      ],
+      [
+        "h4",
+        "PCC and MCC Control Panel"
+      ],
+      [
+        "h4",
+        "VFD Control Panel"
+      ],
+      [
+        "h4",
+        "APFC Control Panel"
+      ],
+      [
+        "h4",
+        "Power Distribution Panel"
+      ],
+      [
+        "h4",
+        "Roadside Panel Cabinets"
+      ],
+      [
+        "h4",
+        "Energy Metering System"
+      ],
+      [
+        "h4",
+        "PLC/HMI/SCADA"
+      ],
+      [
+        "h4",
+        "Field Instrumentation"
+      ],
+      [
+        "h4",
+        "RFID Based Tracing & Tracking Solutions"
+      ],
+      [
+        "h4",
+        "System Integration"
+      ],
+      [
+        "h4",
+        "Alarm Management"
+      ],
+      [
+        "h4",
+        "Sensors, IOT Solutions"
+      ],
+      [
+        "h2",
+        "Our Focused Industries"
+      ],
+      [
+        "h3",
+        "Highways & Railways"
+      ],
+      [
+        "h4",
+        "Highways & Railways"
+      ],
+      [
+        "h3",
+        "Highways"
+      ],
+      [
+        "h4",
+        "Highways"
+      ],
+      [
+        "h3",
+        "Chemical and Agrochemical"
+      ],
+      [
+        "h4",
+        "Chemical and Agrochemical"
+      ],
+      [
+        "h3",
+        "Power plant"
+      ],
+      [
+        "h4",
+        "Power plant"
+      ],
+      [
+        "h3",
+        "Pulp and Paper"
+      ],
+      [
+        "h4",
+        "Pulp and Paper"
+      ],
+      [
+        "h3",
+        "Cement industries"
+      ],
+      [
+        "h4",
+        "Cement industries"
+      ],
+      [
+        "h3",
+        "Sugar industries"
+      ],
+      [
+        "h4",
+        "Sugar industries"
+      ],
+      [
+        "h3",
+        "Highways & Railways"
+      ],
+      [
+        "h4",
+        "Highways & Railways"
+      ],
+      [
+        "h3",
+        "Highways"
+      ],
+      [
+        "h4",
+        "Highways"
+      ],
+      [
+        "h3",
+        "Chemical and Agrochemical"
+      ],
+      [
+        "h4",
+        "Chemical and Agrochemical"
+      ],
+      [
+        "h3",
+        "Power plant"
+      ],
+      [
+        "h4",
+        "Power plant"
+      ],
+      [
+        "h3",
+        "Pulp and Paper"
+      ],
+      [
+        "h4",
+        "Pulp and Paper"
+      ],
+      [
+        "h3",
+        "Cement industries"
+      ],
+      [
+        "h4",
+        "Cement industries"
+      ],
+      [
+        "h3",
+        "Sugar industries"
+      ],
+      [
+        "h4",
+        "Sugar industries"
+      ],
+      [
+        "h3",
+        "Our Trusted Partners"
+      ],
+      [
+        "h3",
+        "Why to Choose Exelcius Automation"
+      ],
+      [
+        "h4",
+        "Innovative Engineering"
+      ],
+      [
+        "h4",
+        "Expert Team"
+      ],
+      [
+        "h4",
+        "Proven Experience"
+      ],
+      [
+        "h4",
+        "Quality and Reliability"
+      ],
+      [
+        "h3",
+        "Our Blogs"
+      ],
+      [
+        "h4",
+        "How Solar Power Supports Business Energy Needs"
+      ],
+      [
+        "h4",
+        "Advanced Automation Solutions for Modern Industries"
+      ],
+      [
+        "h4",
+        "Advanced Electrical Systems for Modern Tunnel Projects"
+      ],
+      [
+        "h4",
+        "Advanced Battery Technology for Reliable Energy Storage"
+      ],
+      [
+        "h4",
+        "Smart Industrial Automation for Reliable System Performance"
+      ],
+      [
+        "h4",
+        "Industrial Automation Service Providers for Reliable Systems"
+      ],
+      [
+        "h4",
+        "Best Companies for Industrial Automation Reliable Solutions"
+      ],
+      [
+        "h4",
+        "Lithium Battery for Solar System for Better Performance"
+      ],
+      [
+        "h3",
+        "Major Delivered Projects"
+      ],
+      [
+        "h3",
+        "Our Certifications"
+      ],
+      [
+        "h2",
+        "What Our Clients SayAbout Our Solar Solutions"
+      ],
+      [
+        "h3",
+        "Our Prestigious Clients"
+      ],
+      [
+        "h3",
+        "Quick Link"
+      ],
+      [
+        "h3",
+        "Products"
+      ],
+      [
+        "h3",
+        "contact us"
+      ],
+      [
+        "h3",
+        "Enquiry Form"
+      ]
+    ],
+    "metadata": [
+      "[\"link\",{\"rel\":\"canonical\",\"href\":\"https://www.exelciusautomation.com/\"},\"\"]",
+      "[\"meta\",{\"charset\":\"utf-8\"},\"\"]",
+      "[\"meta\",{\"name\":\"description\",\"content\":\"Best Companies for Electrical Automation offering PLC, SCADA, and industrial control solutions for efficient operations – Exelcius Automation.\"},\"\"]",
+      "[\"meta\",{\"name\":\"keywords\",\"content\":\"Industrial Automation Service Providers, Solar Solution Providers, Best Companies for Automation Solutions, Automation Solutions for Industries, Highway Electrical Automation Service Providers, Best Companies for Industrial Automation, Best Companies for Electrical Automation, Lithium Ion Battery Manufacturers in India, Tunnel Electrical and Automation System Provider, Lithium Battery for Solar System\"},\"\"]",
+      "[\"meta\",{\"name\":\"next-size-adjust\",\"content\":\"\"},\"\"]",
+      "[\"meta\",{\"name\":\"robots\",\"content\":\"index, follow\"},\"\"]",
+      "[\"meta\",{\"name\":\"twitter:card\",\"content\":\"summary\"},\"\"]",
+      "[\"meta\",{\"name\":\"twitter:description\",\"content\":\"Best Companies for Electrical Automation offering PLC, SCADA, and industrial control solutions for efficient operations – Exelcius Automation.\"},\"\"]",
+      "[\"meta\",{\"name\":\"twitter:title\",\"content\":\"Best Companies for Electrical Automation | Exelcius Automation\"},\"\"]",
+      "[\"meta\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"},\"\"]",
+      "[\"meta\",{\"property\":\"og:description\",\"content\":\"Best Companies for Electrical Automation offering PLC, SCADA, and industrial control solutions for efficient operations – Exelcius Automation.\"},\"\"]",
+      "[\"meta\",{\"property\":\"og:title\",\"content\":\"Best Companies for Electrical Automation | Exelcius Automation\"},\"\"]",
+      "[\"meta\",{\"property\":\"og:type\",\"content\":\"website\"},\"\"]",
+      "[\"meta\",{\"property\":\"og:url\",\"content\":\"https://www.exelciusautomation.com\"},\"\"]",
+      "[\"title\",{},\"Best Companies for Electrical Automation | Exelcius Automation\"]"
+    ],
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "https://www.exelciusautomation.com/#organization",
+        "name": "Exelcius Automation Pvt. Ltd.",
+        "url": "https://www.exelciusautomation.com/",
+        "logo": "https://www.exelciusautomation.com/images/logo/logo.png.webp",
+        "image": "https://www.exelciusautomation.com/images/logo/logo.png.webp",
+        "description": "Exelcius Automation is among the best companies for automation solutions, offering automation solutions for industries to boost efficiency and productivity.",
+        "email": "sales@exelciusautomation.com",
+        "telephone": "+91-9910089643",
+        "foundingDate": "2021",
+        "areaServed": {
+          "@type": "Country",
+          "name": "India"
+        },
+        "sameAs": [
+          "https://www.facebook.com/exelciusautomation",
+          "https://www.linkedin.com/company/exelcius-automation-pvt-ltd",
+          "https://www.instagram.com/exelcius.automation"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "@id": "https://www.exelciusautomation.com/#localbusiness",
+        "name": "Exelcius Automation Pvt. Ltd.",
+        "url": "https://www.exelciusautomation.com/",
+        "image": "https://www.exelciusautomation.com/images/logo/logo.png.webp",
+        "logo": "https://www.exelciusautomation.com/images/logo/logo.png.webp",
+        "description": "Exelcius Automation is among the best companies for automation solutions, offering automation solutions for industries to boost efficiency and productivity.",
+        "telephone": "+91-9910089643",
+        "email": "sales@exelciusautomation.com",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "B-71, Ground Floor, Transport Nagar, Sector 69",
+          "addressLocality": "Noida",
+          "addressRegion": "Uttar Pradesh",
+          "postalCode": "201301",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "28.6139",
+          "longitude": "77.3910"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ],
+            "opens": "10:00",
+            "closes": "18:30"
+          }
+        ],
+        "areaServed": {
+          "@type": "Country",
+          "name": "India"
+        },
+        "sameAs": [
+          "https://www.facebook.com/exelciusautomation",
+          "https://www.linkedin.com/company/exelcius-automation-pvt-ltd",
+          "https://www.instagram.com/exelcius.automation"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": "https://www.exelciusautomation.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What services does Exelcius Automation provide?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Exelcius Automation provides industrial automation solutions including PLC, SCADA, HMI, VFD systems, electrical control panels, solar solutions, highway automation, and infrastructure automation services."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Exelcius Automation provide PLC and SCADA solutions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, Exelcius Automation offers complete PLC and SCADA automation solutions for industrial monitoring, process control, and operational efficiency."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where is Exelcius Automation located?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Exelcius Automation Pvt. Ltd. is located in Noida, Uttar Pradesh, India."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Exelcius Automation serve clients across India?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, Exelcius Automation provides automation and engineering solutions for industries and infrastructure projects across India."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I contact Exelcius Automation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can contact Exelcius Automation by phone at +91-9910089643 or email at sales@exelciusautomation.com."
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Exelcius Automation",
+        "url": "https://www.exelciusautomation.com/"
+      }
+    ],
+    "counts": {
+      "sections": 20,
+      "elements": 1284,
+      "images": 132,
+      "technicalDisclosures": 12,
+      "openTechnicalDisclosures": 12
+    },
+    "contentBytes": 98856,
+    "contentGzipBytes": 14591
+  },
+  "after": {
+    "headings": [
+      [
+        "h1",
+        "Transforming Industries with Cutting-Edge Automation Solutions"
+      ],
+      [
+        "h2",
+        "Services Overview"
+      ],
+      [
+        "h3",
+        "Industrial Automation"
+      ],
+      [
+        "h3",
+        "Electrical Engineering"
+      ],
+      [
+        "h3",
+        "Highway & Tunnel Automation"
+      ],
+      [
+        "h3",
+        "Solar & Energy Solutions"
+      ],
+      [
+        "h3",
+        "Digital & Monitoring Solutions"
+      ],
+      [
+        "h3",
+        "Industrial Automation"
+      ],
+      [
+        "h3",
+        "Electrical Engineering"
+      ],
+      [
+        "h3",
+        "Highway & Tunnel Automation"
+      ],
+      [
+        "h3",
+        "Solar & Energy Solutions"
+      ],
+      [
+        "h3",
+        "Digital & Monitoring Solutions"
+      ],
+      [
+        "h2",
+        "About Our Directors"
+      ],
+      [
+        "h3",
+        "Puneet Audichya"
+      ],
+      [
+        "h3",
+        "Shikha Audichya"
+      ],
+      [
+        "h2",
+        "How We Work"
+      ],
+      [
+        "h3",
+        "Understand the requirement"
+      ],
+      [
+        "h3",
+        "Engineer the solution"
+      ],
+      [
+        "h3",
+        "Build and integrate"
+      ],
+      [
+        "h3",
+        "Install and commission"
+      ],
+      [
+        "h3",
+        "Our Main Leading Services"
+      ],
+      [
+        "h4",
+        "PCC and MCC Control Panel"
+      ],
+      [
+        "h4",
+        "VFD Control Panel"
+      ],
+      [
+        "h4",
+        "APFC Control Panel"
+      ],
+      [
+        "h4",
+        "Power Distribution Panel"
+      ],
+      [
+        "h4",
+        "Roadside Panel Cabinets"
+      ],
+      [
+        "h4",
+        "Energy Metering System"
+      ],
+      [
+        "h4",
+        "PLC/HMI/SCADA"
+      ],
+      [
+        "h4",
+        "Field Instrumentation"
+      ],
+      [
+        "h4",
+        "RFID Based Tracing & Tracking Solutions"
+      ],
+      [
+        "h4",
+        "System Integration"
+      ],
+      [
+        "h4",
+        "Alarm Management"
+      ],
+      [
+        "h4",
+        "Sensors, IOT Solutions"
+      ],
+      [
+        "h4",
+        "PCC and MCC Control Panel"
+      ],
+      [
+        "h4",
+        "VFD Control Panel"
+      ],
+      [
+        "h4",
+        "APFC Control Panel"
+      ],
+      [
+        "h4",
+        "Power Distribution Panel"
+      ],
+      [
+        "h4",
+        "Roadside Panel Cabinets"
+      ],
+      [
+        "h4",
+        "Energy Metering System"
+      ],
+      [
+        "h4",
+        "PLC/HMI/SCADA"
+      ],
+      [
+        "h4",
+        "Field Instrumentation"
+      ],
+      [
+        "h4",
+        "RFID Based Tracing & Tracking Solutions"
+      ],
+      [
+        "h4",
+        "System Integration"
+      ],
+      [
+        "h4",
+        "Alarm Management"
+      ],
+      [
+        "h4",
+        "Sensors, IOT Solutions"
+      ],
+      [
+        "h2",
+        "Our Focused Industries"
+      ],
+      [
+        "h3",
+        "Highways & Railways"
+      ],
+      [
+        "h4",
+        "Highways & Railways"
+      ],
+      [
+        "h3",
+        "Highways"
+      ],
+      [
+        "h4",
+        "Highways"
+      ],
+      [
+        "h3",
+        "Chemical and Agrochemical"
+      ],
+      [
+        "h4",
+        "Chemical and Agrochemical"
+      ],
+      [
+        "h3",
+        "Power plant"
+      ],
+      [
+        "h4",
+        "Power plant"
+      ],
+      [
+        "h3",
+        "Pulp and Paper"
+      ],
+      [
+        "h4",
+        "Pulp and Paper"
+      ],
+      [
+        "h3",
+        "Cement industries"
+      ],
+      [
+        "h4",
+        "Cement industries"
+      ],
+      [
+        "h3",
+        "Sugar industries"
+      ],
+      [
+        "h4",
+        "Sugar industries"
+      ],
+      [
+        "h3",
+        "Highways & Railways"
+      ],
+      [
+        "h4",
+        "Highways & Railways"
+      ],
+      [
+        "h3",
+        "Highways"
+      ],
+      [
+        "h4",
+        "Highways"
+      ],
+      [
+        "h3",
+        "Chemical and Agrochemical"
+      ],
+      [
+        "h4",
+        "Chemical and Agrochemical"
+      ],
+      [
+        "h3",
+        "Power plant"
+      ],
+      [
+        "h4",
+        "Power plant"
+      ],
+      [
+        "h3",
+        "Pulp and Paper"
+      ],
+      [
+        "h4",
+        "Pulp and Paper"
+      ],
+      [
+        "h3",
+        "Cement industries"
+      ],
+      [
+        "h4",
+        "Cement industries"
+      ],
+      [
+        "h3",
+        "Sugar industries"
+      ],
+      [
+        "h4",
+        "Sugar industries"
+      ],
+      [
+        "h3",
+        "Our Trusted Partners"
+      ],
+      [
+        "h3",
+        "Why to Choose Exelcius Automation"
+      ],
+      [
+        "h4",
+        "Innovative Engineering"
+      ],
+      [
+        "h4",
+        "Expert Team"
+      ],
+      [
+        "h4",
+        "Proven Experience"
+      ],
+      [
+        "h4",
+        "Quality and Reliability"
+      ],
+      [
+        "h3",
+        "Our Blogs"
+      ],
+      [
+        "h4",
+        "How Solar Power Supports Business Energy Needs"
+      ],
+      [
+        "h4",
+        "Advanced Automation Solutions for Modern Industries"
+      ],
+      [
+        "h4",
+        "Advanced Electrical Systems for Modern Tunnel Projects"
+      ],
+      [
+        "h4",
+        "Advanced Battery Technology for Reliable Energy Storage"
+      ],
+      [
+        "h4",
+        "Smart Industrial Automation for Reliable System Performance"
+      ],
+      [
+        "h4",
+        "Industrial Automation Service Providers for Reliable Systems"
+      ],
+      [
+        "h4",
+        "Best Companies for Industrial Automation Reliable Solutions"
+      ],
+      [
+        "h4",
+        "Lithium Battery for Solar System for Better Performance"
+      ],
+      [
+        "h3",
+        "Major Delivered Projects"
+      ],
+      [
+        "h3",
+        "Our Certifications"
+      ],
+      [
+        "h2",
+        "What Our Clients SayAbout Our Solar Solutions"
+      ],
+      [
+        "h3",
+        "Our Prestigious Clients"
+      ],
+      [
+        "h3",
+        "Quick Link"
+      ],
+      [
+        "h3",
+        "Products"
+      ],
+      [
+        "h3",
+        "contact us"
+      ],
+      [
+        "h3",
+        "Enquiry Form"
+      ]
+    ],
+    "metadata": [
+      "[\"link\",{\"rel\":\"canonical\",\"href\":\"https://www.exelciusautomation.com/\"},\"\"]",
+      "[\"meta\",{\"charset\":\"utf-8\"},\"\"]",
+      "[\"meta\",{\"name\":\"description\",\"content\":\"Best Companies for Electrical Automation offering PLC, SCADA, and industrial control solutions for efficient operations – Exelcius Automation.\"},\"\"]",
+      "[\"meta\",{\"name\":\"keywords\",\"content\":\"Industrial Automation Service Providers, Solar Solution Providers, Best Companies for Automation Solutions, Automation Solutions for Industries, Highway Electrical Automation Service Providers, Best Companies for Industrial Automation, Best Companies for Electrical Automation, Lithium Ion Battery Manufacturers in India, Tunnel Electrical and Automation System Provider, Lithium Battery for Solar System\"},\"\"]",
+      "[\"meta\",{\"name\":\"next-size-adjust\",\"content\":\"\"},\"\"]",
+      "[\"meta\",{\"name\":\"robots\",\"content\":\"index, follow\"},\"\"]",
+      "[\"meta\",{\"name\":\"twitter:card\",\"content\":\"summary\"},\"\"]",
+      "[\"meta\",{\"name\":\"twitter:description\",\"content\":\"Best Companies for Electrical Automation offering PLC, SCADA, and industrial control solutions for efficient operations – Exelcius Automation.\"},\"\"]",
+      "[\"meta\",{\"name\":\"twitter:title\",\"content\":\"Best Companies for Electrical Automation | Exelcius Automation\"},\"\"]",
+      "[\"meta\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"},\"\"]",
+      "[\"meta\",{\"property\":\"og:description\",\"content\":\"Best Companies for Electrical Automation offering PLC, SCADA, and industrial control solutions for efficient operations – Exelcius Automation.\"},\"\"]",
+      "[\"meta\",{\"property\":\"og:title\",\"content\":\"Best Companies for Electrical Automation | Exelcius Automation\"},\"\"]",
+      "[\"meta\",{\"property\":\"og:type\",\"content\":\"website\"},\"\"]",
+      "[\"meta\",{\"property\":\"og:url\",\"content\":\"https://www.exelciusautomation.com\"},\"\"]",
+      "[\"title\",{},\"Best Companies for Electrical Automation | Exelcius Automation\"]"
+    ],
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "https://www.exelciusautomation.com/#organization",
+        "name": "Exelcius Automation Pvt. Ltd.",
+        "url": "https://www.exelciusautomation.com/",
+        "logo": "https://www.exelciusautomation.com/images/logo/logo.png.webp",
+        "image": "https://www.exelciusautomation.com/images/logo/logo.png.webp",
+        "description": "Exelcius Automation is among the best companies for automation solutions, offering automation solutions for industries to boost efficiency and productivity.",
+        "email": "sales@exelciusautomation.com",
+        "telephone": "+91-9910089643",
+        "foundingDate": "2021",
+        "areaServed": {
+          "@type": "Country",
+          "name": "India"
+        },
+        "sameAs": [
+          "https://www.facebook.com/exelciusautomation",
+          "https://www.linkedin.com/company/exelcius-automation-pvt-ltd",
+          "https://www.instagram.com/exelcius.automation"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "@id": "https://www.exelciusautomation.com/#localbusiness",
+        "name": "Exelcius Automation Pvt. Ltd.",
+        "url": "https://www.exelciusautomation.com/",
+        "image": "https://www.exelciusautomation.com/images/logo/logo.png.webp",
+        "logo": "https://www.exelciusautomation.com/images/logo/logo.png.webp",
+        "description": "Exelcius Automation is among the best companies for automation solutions, offering automation solutions for industries to boost efficiency and productivity.",
+        "telephone": "+91-9910089643",
+        "email": "sales@exelciusautomation.com",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "B-71, Ground Floor, Transport Nagar, Sector 69",
+          "addressLocality": "Noida",
+          "addressRegion": "Uttar Pradesh",
+          "postalCode": "201301",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "28.6139",
+          "longitude": "77.3910"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ],
+            "opens": "10:00",
+            "closes": "18:30"
+          }
+        ],
+        "areaServed": {
+          "@type": "Country",
+          "name": "India"
+        },
+        "sameAs": [
+          "https://www.facebook.com/exelciusautomation",
+          "https://www.linkedin.com/company/exelcius-automation-pvt-ltd",
+          "https://www.instagram.com/exelcius.automation"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": "https://www.exelciusautomation.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What services does Exelcius Automation provide?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Exelcius Automation provides industrial automation solutions including PLC, SCADA, HMI, VFD systems, electrical control panels, solar solutions, highway automation, and infrastructure automation services."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Exelcius Automation provide PLC and SCADA solutions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, Exelcius Automation offers complete PLC and SCADA automation solutions for industrial monitoring, process control, and operational efficiency."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where is Exelcius Automation located?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Exelcius Automation Pvt. Ltd. is located in Noida, Uttar Pradesh, India."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Exelcius Automation serve clients across India?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, Exelcius Automation provides automation and engineering solutions for industries and infrastructure projects across India."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I contact Exelcius Automation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can contact Exelcius Automation by phone at +91-9910089643 or email at sales@exelciusautomation.com."
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Exelcius Automation",
+        "url": "https://www.exelciusautomation.com/"
+      }
+    ],
+    "counts": {
+      "sections": 17,
+      "elements": 1089,
+      "images": 128,
+      "technicalDisclosures": 12,
+      "openTechnicalDisclosures": 0
+    },
+    "contentBytes": 86650,
+    "contentGzipBytes": 11736
+  },
+  "reductions": {
+    "sections": 3,
+    "elementsPercent": 15.2,
+    "mainMarkupPercent": 12.3,
+    "mainMarkupGzipPercent": 19.6
+  },
+  "visualExperiences": [
+    "Hero",
+    "Capabilities and immediate credibility",
+    "Company, directors and execution approach",
+    "Core solutions and expandable original services",
+    "Industries, technology brands and differentiators",
+    "Engineering insights",
+    "Delivered projects",
+    "Certifications, testimonials, clients and FAQs",
+    "Final enquiry CTA"
+  ],
+  "lengthMeasurementLimit": "DOM and markup reductions are measured. Pixel scroll-height and viewport testing require a browser; the available browser runtime returned no browsers.",
+  "enquiryFunctionalChange": "Homepage form exposes full name, company, email and message; original additional controls remain in initial HTML under an optional disclosure. Form field order is intentionally simplified. Interior enquiry forms retain their original required fields.",
+  "issues": []
+}

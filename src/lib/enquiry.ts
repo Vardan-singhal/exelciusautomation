@@ -11,7 +11,8 @@ export const enquiryFields = [
 ] as const;
 
 export function enquiryEmail(data: FormData, pageUrl: string) {
-  const body = enquiryFields.map(([name, label]) => `${label}: ${String(data.get(name) || "").trim()}`).join("\n");
-  const subject = "Product enquiry — " + String(data.get("product") || "").trim();
+  const company = String(data.get("company") || "").trim();
+  const body = (company ? `Company name: ${company}\n` : "") + enquiryFields.map(([name, label]) => `${label}: ${String(data.get(name) || "").trim()}`).join("\n");
+  const subject = "Product enquiry — " + String(data.get("product") || "Project requirement").trim();
   return `mailto:${contact.email_sales}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body + "\n\nPage: " + pageUrl)}`;
 }

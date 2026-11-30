@@ -1,0 +1,175 @@
+EXELCIUS AUTOMATION — DESIGN REFINEMENT REPORT
+30 November 2026
+
+RESULT
+Refined the existing homepage rather than rebuilding it. The current hero keeps
+its static engineering photograph, overlays, H1, supporting content and actions.
+The rest of the homepage now follows the hero's navy, cyan and neutral palette,
+with a smaller typography scale, consistent spacing, fewer features and easier
+access to the existing project-enquiry modal. No deployment was performed.
+
+DESIGN SYSTEM
+HomeDesignTokens.css defines reusable, prefixed brand tokens. HomeRefinement.css
+applies them to the homepage; interior layouts remain opt-in.
+- Midnight #060D18, brand navy #0B192C, cyan #54DBEB, off-white #F5F7FA.
+- One existing local Roboto font family, with consistent body and label styling.
+- Hero type capped at 80px; major section type capped at 48px; cards 18–24px.
+  Major headings share weight 500 and a controlled line-height/letter-spacing.
+- Body 16px, supporting text 14px, secondary eyebrow labels 12px.
+- One 1360px container system with responsive 20–64px horizontal gutters.
+- Main section spacing 48–80px; grouped sections 24–32px. Previous spacing cap
+  was 132px. Ordinary content no longer uses the sticky, extended process layout.
+- Primary CTAs share a 48px minimum height, cyan fill and 4px radius. Secondary
+  actions use the existing outline or text-link treatment.
+- Consistent borders, restrained image crops, small hover movement and Lucide icons.
+- Motion uses central CSS tokens: 600ms text/content reveals, 800ms image reveals,
+  70ms stagger, 18px reveal distance and one easing curve. JavaScript reads these
+  tokens directly. Parallax remains restrained and limited to the desktop hero.
+
+VISUAL CONSOLIDATION
+Nine main experiences preserve every existing heading's relative order:
+1. Hero.
+2. Services overview and immediate credibility strip.
+3. Company introduction, directors and compact original execution process.
+4. Core solutions and expandable original service details.
+5. Industries, technology brands and company differentiators.
+6. Engineering insights.
+7. Delivered-project records and a compact photo carousel.
+8. Certifications, testimonials, clients and FAQs.
+9. Final enquiry CTA.
+The footer is compact and retains all original information and links.
+
+REMOVED OR SIMPLIFIED
+- Removed the SCADA simulation, equipment controls, charts, alerts and timers.
+- Removed the multi-step solution finder and its separate search interface.
+- Removed the additional manufacturing gallery and its independent visual section.
+- Removed the duplicated industry selector/large visual; retained the original
+  industry cards with the recently requested auto-slide and hover-pause behavior.
+- Removed the technology ecosystem drawing and selected-brand button states.
+  Original brand images now use a straightforward compact logo grid.
+- Removed sticky process storytelling and its stage observer. All four original
+  steps remain, using a compact content-driven layout.
+- Removed the additional delivery-counter animation; verified figures remain in
+  their original paragraph.
+- Removed animated decorative hero circuits and extra project filters.
+- Retained two project previews with actual source photographs. The additional
+  illustrative SCADA preview is omitted; all original delivered-project copy stays.
+- Reduced certificate previews, article images, portrait sizes and excessive gaps.
+- The 12 original product/service descriptions now use native expandable details.
+  Their complete text, original heading tags and images remain in initial HTML.
+- Preserved colour director photographs, the readable delivered-project heading,
+  and the removal of oversized footer lettering from the earlier corrections.
+
+ENQUIRY EXPERIENCE
+The homepage modal initially shows Full Name, Company name, Email and Message.
+Name, email and message are required; company is optional. Phone, product,
+category and address remain in the HTML under an optional disclosure. Invalid
+optional input expands its disclosure so validation can focus the relevant field.
+The same 'Discuss Your Project' action appears in the navigation, hero, after
+projects and final CTA. No solution-finder step is required.
+
+Native dialog behavior, Escape dismissal, focus containment and scroll locking
+remain; opening the enquiry focuses the name input. The existing email-draft
+method remains genuine: the user reviews and sends it in their email application.
+The company value is included when present, and preparation errors are reported.
+There is no fake submission-success or artificial network-loading state.
+
+The detailed contact-page and interior modal forms retain their original fields
+and required-field rules. Three tests exercise the actual shared email helper:
+legacy detailed submissions, minimal submissions, and Unicode/company/URL encoding.
+All three pass. /contact and /about-us also return HTTP 200 without the homepage
+theme wrapper; the contact form still requires name/email/phone/product/category/
+message. Their visual appearance could not be browser-tested in this session.
+
+MEASURED COMPACTNESS
+Current pre-refinement HTML was saved before editing. The rendered comparison is
+in comparison.json, with full before/after HTML snapshots in this directory.
+- Section elements inside the homepage: 20 -> 17 (three newly added sections removed).
+- Homepage element count: 1,284 -> 1,089, a 15.2% reduction.
+- Main component markup: 98,856 -> 86,650 bytes, a 12.3% reduction.
+- Estimated gzip of that markup: 14,591 -> 11,736 bytes, a 19.6% reduction.
+- Original detailed-service panels initially expanded: 12 -> 0; all 12 remain
+  available through visible native disclosure controls.
+- Homepage interaction source (HomeExperience plus new project carousel):
+  26,630 -> 14,876 bytes, a 44.1% source-code reduction, not a bundle-size claim.
+- Homepage theme source, including new tokens: 42,598 -> 38,790 bytes, down 8.9%.
+
+These are structural/source measurements. Actual pixel scroll-height reduction
+was not measured because browser automation was unavailable. No page-height
+percentage is claimed. The lower spacing cap, removed feature sections, shorter
+image treatments, compact process and collapsed catalogue reduce default length.
+
+SEO PRESERVATION — PASS
+The saved pre-refinement homepage and final production HTML have identical:
+- 97 heading elements, including exact tag levels, wording, count and order.
+- 15 title/meta/canonical entries, compared by exact values and multiplicity.
+- Four JSON-LD objects.
+
+The earlier original-content baseline also passes against final production HTML:
+- All 97 original heading elements.
+- All 131 original anchors, with text, destinations, labels, target and rel.
+- All 128 original image references and their alt attributes.
+- All 27 original IDs.
+- All 519 original body text nodes with their occurrence counts.
+- All 17 protected configuration/content files match their original SHA-256 hashes.
+  These cover metadata, canonical/schema generation, layout, routes, source data,
+  robots, sitemap and Next.js configuration.
+- Original content reading order remains intact outside enquiry controls, whose
+  order was intentionally simplified by this brief. Original field labels remain.
+- The homepage remains prerendered and the interior slug route remains dynamic.
+No new semantic headings, rewritten original paragraphs or SEO tags were added.
+Inherited redundant marquee groups remain in HTML; no new SEO-only hidden copy
+was introduced. Primary content remains visible or in accessible native disclosures.
+Next.js hoists identical metadata in a different order in production; tag values
+and occurrence counts are checked, while heading order is checked strictly.
+See seo-comparison.json and comparison.json; both have zero issues.
+
+CHECKS AND PRODUCTION MEASUREMENTS
+- Production build: PASS, including TypeScript and static generation.
+- TypeScript check: PASS.
+- Shared enquiry helper: 3/3 tests PASS.
+- Homepage token, theme and modal styles parse successfully with PostCSS; all
+  referenced --ex-* design tokens are defined.
+- git diff --check: PASS, with only repository line-ending notices.
+- ESLint: unavailable; the project has no lint script or ESLint configuration.
+- Existing image budget: PASS, all 528 WebP assets under 500,000 bytes.
+- All 69 homepage-linked local routes/documents: HTTP 200.
+- No missing referenced image/background files; all linked scripts/styles: HTTP 200.
+- Final local production HTML: 247,451 bytes; estimated gzip 34,061 bytes.
+- Linked scripts/styles: estimated combined gzip 223,919 bytes.
+- Referenced images: 76 unique sources; 10,809,442 bytes across the complete page;
+  largest file 493,826 bytes. This inventory is not an initial-download measurement.
+- Local response sample: 47ms, not a field measurement or repeatable benchmark.
+- No new dependencies, external fonts, videos, 3D models or WebGL were introduced.
+Per-route and per-bundle evidence is saved in quality-report.json.
+
+RESPONSIVE AND PERFORMANCE LIMITS
+Fluid typography, common gutters, 1100/1000/760px composition switches, two-column
+mobile process/differentiator layouts, compact solution rows, touch controls,
+safe-area spacing and reduced-motion styles were implemented and statically
+reviewed. Mobile removes hero parallax; ordinary sections have no scroll pinning.
+
+The browser runtime returned no available browsers. Visual viewport checks at
+320/375/390/768/1024/1280/1440/1920px, actual scroll-height, keyboard/touch/modal
+interaction tests, browser-console checks and reduced-motion runtime behavior
+remain unverified. No Lighthouse, LCP, INP or CLS results are claimed. HTTP checks
+and compilation do not substitute for browser QA or verify Core Web Vitals targets.
+
+BACKEND LIMITATION
+No server mail/CRM endpoint is configured. Direct server submission, delivery
+loading/success/failure states and uploads require a genuine backend integration.
+The original working email-draft and WhatsApp contact options remain available.
+
+REPRODUCING VERIFICATION (PowerShell, from New)
+  npm.cmd run check
+  node --test scripts/enquiry.test.mjs
+  npm.cmd run build
+  npm.cmd run start -- --port 3001
+  $env:VERIFY_URL='http://127.0.0.1:3001'
+  node scripts/homepage-baseline.mjs compare
+  node scripts/homepage-refinement.mjs
+  node scripts/homepage-quality.mjs
+
+The original SEO baseline is in audit/homepage-transformation. The current
+pre-refinement baseline, final comparisons and this report are kept separately
+in audit/homepage-refinement. Existing uncommitted project work was retained.
