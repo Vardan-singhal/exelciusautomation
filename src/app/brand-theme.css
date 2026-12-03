@@ -1,0 +1,22 @@
+/* The only authored color palette. Shared and page styles reference these tokens. */
+:root {
+  --brand-primary: #02353D;
+  --brand-secondary: #07545B;
+  --brand-accent: #01D6CF;
+  --brand-accent-light: #B7F3EF;
+  --brand-white: #FFFFFF;
+  --brand-surface: #F2F7F6;
+  --brand-text: #334B50;
+  --brand-muted: #718589;
+  --brand-border: #DCE8E7;
+  /* Semantic validation color; never used as a branding accent. */
+  --status-error: #A02323;
+
+  --brand-text-muted: color-mix(in srgb, var(--brand-muted) 80%, var(--brand-primary));
+  --brand-on-dark-muted: color-mix(in srgb, var(--brand-white) 70%, var(--brand-accent-light));
+  --brand-border-dark: color-mix(in srgb, var(--brand-accent-light) 22%, transparent);
+  --brand-focus: var(--brand-secondary);
+  --brand-hover: var(--brand-accent-light);
+  --brand-shadow: color-mix(in srgb, var(--brand-primary) 10%, transparent);
+  --brand-shadow-strong: color-mix(in srgb, var(--brand-primary) 25%, transparent);
+}

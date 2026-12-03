@@ -1,4 +1,4 @@
-﻿/* Fit below the actual header. Contain the complete artwork inside that height. */
+/* Fit below the actual header. Contain the complete artwork inside that height. */
 .hero.hero-slider {
   --hero-header-height: 95px;
   --hero-mobile-bar-height: 0px;
@@ -35,8 +35,8 @@
   pointer-events: none;
   background: linear-gradient(
     90deg,
-    rgba(5, 28, 34, 0.55),
-    rgba(5, 28, 34, 0.12) 65%,
+    color-mix(in srgb, var(--brand-primary) 55%, transparent),
+    color-mix(in srgb, var(--brand-primary) 12%, transparent) 65%,
     transparent
   );
   transition: opacity 500ms ease;
@@ -117,10 +117,10 @@
   height: 54px;
   padding: 0;
   transform: translateY(-50%);
-  border: 1px solid #ffffff50;
+  border: 1px solid color-mix(in srgb, var(--brand-white) 31.37%, transparent);
   border-radius: 4px;
-  background: #05252bc4;
-  color: white;
+  background: color-mix(in srgb, var(--brand-primary) 76.86%, transparent);
+  color: var(--brand-white);
   transition: background 0.2s ease;
 }
 .hero-slider-arrow:hover {

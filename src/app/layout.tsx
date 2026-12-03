@@ -6,6 +6,7 @@ import EnquiryProvider from "@/components/EnquiryProvider";
 import NavigationScroll from "@/components/NavigationScroll";
 import { imageSrc } from "@/lib/image-urls.mjs";
 import { Footer } from "@/components/Common";
+import "./brand-theme.css";
 import "./globals.css";
 import "@/components/SourceHeadings.css";
 import "@/components/CategoryNavigation.css";

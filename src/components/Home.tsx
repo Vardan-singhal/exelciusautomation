@@ -50,7 +50,7 @@ export default function Home() {
           <div className="services-overview-heading">
             <div className="section-heading">
               <span className="eyebrow">WHAT WE DO</span>
-              <h2 className="section-title" id="services-overview-heading">Services Overview</h2>
+              <h2 className="section-title" id="services-overview-heading">Our Engineering Expertise</h2>
             </div>
             <p>Connected engineering services for industrial operations, essential infrastructure and reliable energy systems.</p>
           </div>
@@ -111,33 +111,6 @@ export default function Home() {
           <div className="photo-caption"><span>ENGINEERED TO WORK TOGETHER</span><strong>From concept.<br />To commissioning.</strong></div>
         </div>
       </section>
-      <section className="section director-overview" aria-labelledby="director-overview-heading">
-        <div className="container">
-          <div className="section-heading">
-            <span className="eyebrow">OUR LEADERSHIP</span>
-            <h2 className="section-title" id="director-overview-heading">About Our Directors</h2>
-          </div>
-          <div className="director-overview-grid">
-            <article className="director-overview-card">
-              <Image src="/profile/image9.png" alt="Puneet Audichya, Business and Sales Director" width={350} height={400} sizes="(max-width:760px) 100vw, 220px" />
-              <div>
-                <span className="eyebrow">BUSINESS &amp; SALES DIRECTOR</span>
-                <h3>Puneet Audichya</h3>
-                <p>Puneet leads company operations and business responsibilities across regions. His previous experience includes Emerson Process, ABB, Rockwell Automation, Honeywell and Pepperl+Fuchs in India.</p>
-              </div>
-            </article>
-            <article className="director-overview-card">
-              <Image src="/profile/image10.png" alt="Shikha Audichya, Finance Director" width={350} height={400} sizes="(max-width:760px) 100vw, 220px" />
-              <div>
-                <span className="eyebrow">FINANCE DIRECTOR</span>
-                <h3>Shikha Audichya</h3>
-                <p>A founding team member, Shikha brings more than 15 years of experience. Her professional background includes Bharti Airtel, where she received recognition for her work.</p>
-              </div>
-            </article>
-          </div>
-          <Link className="text-link director-overview-link" href="/about-us">Meet our team</Link>
-        </div>
-      </section>
       <section className="section how-we-work" aria-labelledby="how-we-work-heading">
         <div className="container">
           <div className="section-heading-row how-we-work-heading">
@@ -196,23 +169,6 @@ export default function Home() {
               ))}
             </div>
           </div>
-
-
-          <div className="source-services-viewport" aria-label="Detailed services carousel; hover to pause">
-            <div className="source-services-track">
-              {[false, true].map((duplicate) => (
-                <div className="source-services-group" key={duplicate ? "duplicate" : "original"} aria-hidden={duplicate || undefined} inert={duplicate ? true : undefined}>
-                  {home.services.map((service) => (
-                    <details key={service.title}>
-                      <summary><h4>{service.title}</h4></summary>
-                      <Image src={service.src} alt={duplicate ? "" : service.alt} width={755} height={397} sizes="(max-width:760px) 86vw, (max-width:1000px) 48vw, 33vw" />
-                      <p>{service.description}</p>
-                    </details>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
       <section className="section industries-section">
@@ -256,6 +212,35 @@ export default function Home() {
           <div className="advantages source-advantages">{home.advantages.map((advantage) => <div key={advantage.title}><h4>{advantage.title}</h4><p>{advantage.description}</p></div>)}</div>
         </div>
       </section>
+      <div className="company-experience">
+      <section className="section director-overview" aria-labelledby="director-overview-heading">
+        <div className="container">
+          <div className="section-heading">
+            <span className="eyebrow">OUR LEADERSHIP</span>
+            <h2 className="section-title" id="director-overview-heading">About Our Directors</h2>
+          </div>
+          <div className="director-overview-grid">
+            <article className="director-overview-card">
+              <Image src="/profile/image9.png" alt="Puneet Audichya, Business and Sales Director" width={350} height={400} sizes="(max-width:760px) 100vw, 220px" />
+              <div>
+                <span className="eyebrow">BUSINESS &amp; SALES DIRECTOR</span>
+                <h3>Puneet Audichya</h3>
+                <p>Puneet leads company operations and business responsibilities across regions. His previous experience includes Emerson Process, ABB, Rockwell Automation, Honeywell and Pepperl+Fuchs in India.</p>
+              </div>
+            </article>
+            <article className="director-overview-card">
+              <Image src="/profile/image10.png" alt="Shikha Audichya, Finance Director" width={350} height={400} sizes="(max-width:760px) 100vw, 220px" />
+              <div>
+                <span className="eyebrow">FINANCE DIRECTOR</span>
+                <h3>Shikha Audichya</h3>
+                <p>A founding team member, Shikha brings more than 15 years of experience. Her professional background includes Bharti Airtel, where she received recognition for her work.</p>
+              </div>
+            </article>
+          </div>
+          <Link className="text-link director-overview-link" href="/about-us">Meet our team</Link>
+        </div>
+      </section>
+      </div>
       <section className="section container home-blog-section">
         <div className="section-heading-row"><div className="section-heading"><span className="eyebrow">ENGINEERING KNOWLEDGE</span><h3 className="section-title">Our Blogs</h3></div><Link href="/blogs" className="text-link">View All Blogs</Link></div>
         <div className="blog-grid source-home-blogs" tabIndex={0} aria-label="Latest blogs; scroll to explore all eight posts">{latestBlogs.map((blog) => (

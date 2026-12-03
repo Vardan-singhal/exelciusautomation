@@ -1,7 +1,7 @@
 import Image from "./SiteImage";
 import Link from "next/link";
 import { EnquiryButton } from "./EnquiryProvider";
-import { contact, industries, projects, solutions } from "@/data/site";
+import { contact, projects, solutions } from "@/data/site";
 import { pages, blogs, findBlog, findPage, getBlogExcerpt } from "@/lib/content";
 import {
   Advantages,
@@ -33,93 +33,7 @@ export function RetainedContent({
     </section>
   ) : null;
 }
-export function SolutionPage({
-  solution,
-}: {
-  solution: (typeof solutions)[number];
-}) {
-  const idx = solutions.indexOf(solution);
-  const p = findPage(solution.href.slice(1))!;
-  const related = pages.filter(
-    (p) =>
-      (solution.groups.includes(p.group) ||
-        (idx === 4 &&
-          ["SCADA", "Human-Machine-Interfaces"].includes(p.slug))) &&
-      "/" + p.slug !== solution.href,
-  );
-  const relevantProjects = projects.filter((p) => p.solution === idx);
-  return (
-    <>
-      <PageHero
-        label="OUR SOLUTIONS"
-        banner={pageBanners[solution.href]}
-        title={p.heading}
-        titleAs={/<h1\b/i.test(p.html) ? "p" : "h1"}
-        text={solution.description}
-      />
-      <section className="section container solution-detail">
-        <div className="solution-detail-image">
-          <Image
-            src={solution.image}
-            alt={solution.title + " equipment"}
-            fill
-            sizes="(max-width:760px) 100vw, 45vw"
-          />
-        </div>
-        <div>
-          <SectionHeading
-            label="ENGINEERED AROUND YOUR REQUIREMENTS"
-            title={solution.short}
-          />
-          <ul className="capability-list">
-            {solution.capabilities.map((c) => (
-              <li key={c}>{c}</li>
-            ))}
-          </ul>
-          <EnquiryButton className="button">
-            Discuss Your Project
-          </EnquiryButton>
-        </div>
-      </section>
-      <section className="section container solution-content">
-        <article
-          className="legacy-content"
-          aria-label={solution.title + " details"}
-          dangerouslySetInnerHTML={{ __html: p.html }}
-        />
-      </section>
-      <ProductEquipment slug={p.slug} related={related} />
-      <section className="section container">
-        <SectionHeading
-          label="APPLICATIONS"
-          title="Built for demanding environments."
-        />
-        <div className="industry-tags">
-          {industries.map((i) => (
-            <span key={i}>{i}</span>
-          ))}
-        </div>
-        {relevantProjects.length > 0 && (
-          <>
-            <p className="display-h2 subheading">Related project experience</p>
-            <div className="related-projects">
-              {relevantProjects.map((p) => (
-                <Link href={"/gallery?project=" + p.id} key={p.id}>
-                  <span className="eyebrow">{p.status}</span>
-                  <p className="display-h3">{p.name}</p>
-                  <p>{p.description}</p>
-                  <span className="text-link">View Project</span>
-                </Link>
-              ))}
-            </div>
-          </>
-        )}
-      </section>
-      <SourceFAQs slug={p.slug} />
-      <EnquiryCTA />
-    </>
-  );
-}
+export { default as SolutionPage } from "./SolutionPage";
 export function ProductPage({ slug }: { slug: string }) {
   const p = findPage(slug)!;
   const related = pages.filter((x) => x.group === p.group && x.slug !== p.slug);
