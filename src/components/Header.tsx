@@ -98,7 +98,7 @@ export default function Header() {
                   performance.
                 </p>
               </div>
-              <CategoryNavigation visible={mega} />
+              <CategoryNavigation />
             </div>
           </div>
           <Link href="/gallery?view=projects">Projects</Link>

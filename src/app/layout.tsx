@@ -10,6 +10,7 @@ import "./brand-theme.css";
 import "./globals.css";
 import "@/components/SourceHeadings.css";
 import "@/components/CategoryNavigation.css";
+import "./alignment.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.exelciusautomation.com"),
   icons: { icon: { url: imageSrc("/images/favicon.ico"), type: "image/webp" } },

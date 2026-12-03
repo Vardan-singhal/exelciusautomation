@@ -7,6 +7,7 @@ import sourcePresentation from "@/data/source-presentation.json";
 import sourceHeadings from "@/data/source-headings.json";
 import { siteUrl, solutions } from "@/data/site";
 import { imageHtml, imageSrc, imageData } from "./image-urls.mjs";
+import { tunnelPage } from "@/data/tunnel-automation";
 type SourcePresentation = {
   images: { src: string; alt: string; width?: number; height?: number; unavailable?: boolean }[];
   subtitle?: string;
@@ -27,7 +28,7 @@ export const pages = rawPages.map((page) => ({
   ...page,
   heading: (sourceHeadings as Record<string, { primary: string }>)[page.slug].primary,
   html: imageHtml(retainedPresentation(page.slug) + page.html),
-}));
+})).concat(tunnelPage);
 export const blogs = rawBlogs.map((blog) => ({
   ...blog,
   html: imageHtml(blog.html),

@@ -163,6 +163,7 @@ export function Footer() {
             <Link href="/ups">Electrical Solutions</Link>
             <Link href="/field-instruments">Field Instruments</Link>
             <Link href="/highway-electrical-automation-service-providers">Highway Solutions</Link>
+            <Link href="/tunnel-automation">Tunnel Automation</Link>
             <Link href="/solar-solution-providers">Solar Solutions</Link>
             <Link href="/best-companies-for-automation-solutions">Best Companies for Automation Solutions</Link>
           </div>

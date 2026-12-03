@@ -84,7 +84,7 @@ body:has(.home-experience) .mega { background:var(--ex-brand);color:var(--ex-whi
 .home-experience .services-overview .section-title { color:var(--ex-white); }
 .home-experience .services-overview-viewport { overflow:visible; }
 .home-experience .services-overview-track { width:100%;display:block;animation:none; }
-.home-experience .services-overview-group { display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;padding:0; }
+.home-experience .services-overview-group { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:0; }
 .home-experience .services-overview-card { min-width:0;min-height:0;display:flex;flex-direction:column;padding:24px 0 0;border:0;border-top:1px solid var(--ex-border-dark);border-radius:0;box-shadow:none;background:transparent;color:var(--ex-white); }
 .home-experience .services-overview-card:hover { transform:translateY(-2px);border-color:var(--ex-accent);box-shadow:none; }
 .home-experience .services-overview-card h3 { font-size:var(--ex-size-card);margin:16px 0; }
@@ -137,9 +137,9 @@ body:has(.home-experience) .mega { background:var(--ex-brand);color:var(--ex-whi
 .home-experience .solution-editorial-group { width:100%;padding:0; }
 .home-experience .solution-editorial { display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px; }
 .home-experience .solution-editorial .solution-feature { grid-column:span 2;min-width:0;display:block;border:1px solid var(--ex-border-light);border-radius:var(--ex-radius);box-shadow:none;background:var(--ex-paper); }
-.home-experience .solution-editorial .solution-feature:nth-child(-n+2) { grid-column:span 3; }
+.home-experience .solution-editorial .solution-feature:nth-child(-n+2) { grid-column:span 2; }
 .home-experience .solution-editorial .solution-image { height:176px;overflow:hidden; }
-.home-experience .solution-editorial .solution-feature:nth-child(-n+2) .solution-image { height:208px; }
+.home-experience .solution-editorial .solution-feature:nth-child(-n+2) .solution-image { height:176px; }
 .home-experience .solution-editorial .solution-image img { object-fit:cover;padding:0;background:transparent;transition:transform var(--ex-duration-standard) var(--ex-ease); }
 .home-experience .solution-feature:hover { border-color:var(--brand-accent);transform:translateY(-2px);box-shadow:none; }
 .home-experience .solution-feature:hover img { transform:scale(1.025); }

@@ -1,4 +1,5 @@
 import contactData from "./contact.json";
+import { tunnelSolution } from "./tunnel-automation";
 export const contact = contactData;
 export const siteUrl = "https://www.exelciusautomation.com";
 export const heroVideo = {
@@ -7,7 +8,19 @@ export const heroVideo = {
 };
 export const phone = contact.phone_primary.replace(/[^+\d]/g, "");
 export const whatsapp = `https://wa.me/${contact.whatsapp_number.replace(/\D/g, "")}?text=${encodeURIComponent("Hello Exelcius Automation, I would like to discuss an engineering project.")}`;
-export const solutions = [
+export type Solution = {
+  title: string;
+  short: string;
+  href: string;
+  image: string;
+  cardImage?: string;
+  cardImageAlt?: string;
+  cardImagePosition?: string;
+  description: string;
+  capabilities: string[];
+  groups: string[];
+};
+export const solutions: Solution[] = [
   {
     title: "Industrial Automation",
     short: "Intelligence at every level.",
@@ -41,7 +54,7 @@ export const solutions = [
     groups: ["electrical-solutions"],
   },
   {
-    title: "Highway & Tunnel Automation",
+    title: "Highway Solutions",
     short: "Infrastructure, working together.",
     href: "/highway-electrical-automation-service-providers",
     image: "/profile/image58.jpeg",
@@ -98,6 +111,7 @@ export const solutions = [
     ],
     groups: ["field-instruments"],
   },
+  tunnelSolution,
 ];
 export const projects = [
   {
