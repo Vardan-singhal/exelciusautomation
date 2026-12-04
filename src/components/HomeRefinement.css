@@ -299,7 +299,7 @@ body:has(.home-experience) .mega { background:var(--ex-brand);color:var(--ex-whi
 /* Shared layout refinements are scoped to the homepage. */
 body:has(.home-experience) .footer { padding:48px 0 0;background:var(--ex-brand);color:var(--ex-silver);border-top:1px solid var(--ex-border-dark); }
 body:has(.home-experience) .footer-grid { padding-block:0 40px;gap:32px; }
-body:has(.home-experience) .footer-company img { width:88px;height:64px;background:var(--ex-paper);padding:8px;border-radius:var(--ex-radius);filter:none;margin-bottom:16px; }
+body:has(.home-experience) .footer-company img { width:120px;height:auto;background:transparent;padding:0;border-radius:0;filter:brightness(0) invert(1);margin-bottom:16px; }
 body:has(.home-experience) .footer-grid h3 { color:var(--brand-accent);font-size:var(--ex-size-support); }
 body:has(.home-experience) .footer-grid>div>a,body:has(.home-experience) .footer-grid>div>.enquiry-trigger,
 body:has(.home-experience) .footer-bottom,body:has(.home-experience) .socials a { color:var(--ex-silver); }

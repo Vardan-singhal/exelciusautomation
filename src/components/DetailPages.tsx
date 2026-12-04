@@ -417,7 +417,7 @@ export function GalleryPage({
         text="Original photographs, delivered systems and project experience from our company portfolio."
       />
       <section className="section container">
-        <ProjectGallery />
+        {view === "projects" && <ProjectGallery />}
         {view !== "projects" && (
           <>
             <SectionHeading
