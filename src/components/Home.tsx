@@ -1,7 +1,7 @@
 import Image from "./SiteImage";
 import Link from "next/link";
 import { EnquiryButton } from "./EnquiryProvider";
-import { ArrowUpRight, ChevronDown, Cpu, Network, Wrench } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, CircleCheck, Cpu, Layers, Network, Settings, Wrench } from "lucide-react";
 import { solutions, projects } from "@/data/site";
 import home from "@/data/home-content.json";
 import testimonials from "@/data/testimonials.json";
@@ -100,15 +100,25 @@ export default function Home() {
       <section className="section about-intro container" id="about">
         <div className="about-copy">
           <span className="eyebrow">WE ARE EXELCIUS AUTOMATION</span>
-          <p className="display-h2">Technology, power &amp; infrastructure. Connected.</p>
+          <h2 className="display-h2">Technology, power<br />&amp; infrastructure.<br />Connected.</h2>
           <p>{home.introduction}</p>
           <ul className="source-introduction-points">{home.introductionPoints.map(point => <li key={point}>{point}</li>)}</ul>
           <p>We bring together engineering, consulting, manufacturing and system integration for industrial processes and infrastructure. From the control panel to the field, we work alongside your team through design, installation and commissioning.</p>
-          <Link className="text-link" href="/about-us">Discover Exelcius</Link>
+          <Link className="text-link" href="/about-us">Discover Exelcius <ArrowRight size={24} aria-hidden="true" /></Link>
         </div>
-        <div className="about-photo">
-          <Image src="/images/gallery-img/6.jpeg" alt="Exelcius electrical panel assembly" fill sizes="(max-width:760px) 100vw,45vw" />
-          <div className="photo-caption"><span>ENGINEERED TO WORK TOGETHER</span><strong>From concept.<br />To commissioning.</strong></div>
+        <div className="about-visual">
+          <div className="about-photo">
+            <Image src="/images/home%20page/about.png.webp" alt="Exelcius electrical panels with solar infrastructure and an energy storage system" width={1536} height={1024} sizes="(max-width:900px) 90vw, (max-width:1700px) 62vw, 1020px" />
+            <div className="about-service-caption">
+              <span>ENGINEERED TO WORK TOGETHER</span>
+              <ul className="about-service-stages">
+                <li><Settings aria-hidden="true" /><span>Design &amp;<br />Engineering</span></li>
+                <li><Layers aria-hidden="true" /><span>Manufacturing<br />&amp; Integration</span></li>
+                <li><Wrench aria-hidden="true" /><span>Installation<br />&amp; Testing</span></li>
+                <li><CircleCheck aria-hidden="true" /><span>Commissioning<br />&amp; Support</span></li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
       <section className="section how-we-work" aria-labelledby="how-we-work-heading">

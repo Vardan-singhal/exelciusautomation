@@ -99,7 +99,8 @@ body:has(.home-experience) .mega { background:var(--ex-brand);color:var(--ex-whi
 .company-experience,.quality-experience { background:var(--ex-white);color:var(--ex-ink); }
 .home-experience .company-experience .eyebrow,.home-experience .quality-experience .eyebrow,
 .home-experience .solutions-section .eyebrow,.home-experience .home-blog-section .eyebrow { color:var(--ex-link); }
-.home-experience .about-intro { display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;background:transparent; }
+.home-experience #about { position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,.38fr) minmax(0,.62fr);gap:0;align-items:center;width:min(1640px,calc(100% - 64px));padding:clamp(48px,5.3vw,90px) 0;margin-inline:auto;border:0;border-radius:0;background:transparent;box-shadow:none; }
+.home-experience #about::before { content:"";position:absolute;z-index:-1;inset:0 17% 0 calc(-1 * max(32px,(100vw - 1640px) / 2));border:1px solid var(--brand-border);border-radius:24px;background:linear-gradient(110deg,var(--ex-white) 65%,var(--brand-surface)); }
 .home-experience .about-copy>.display-h2 { color:var(--ex-ink);margin-bottom:24px; }
 .home-experience .about-copy p,.home-experience .source-introduction-points { color:var(--ex-muted); }
 .home-experience .source-introduction-points { margin-block:16px;padding-left:20px; }
@@ -108,6 +109,44 @@ body:has(.home-experience) .mega { background:var(--ex-brand);color:var(--ex-whi
 .home-experience .photo-caption { padding:64px 24px 24px;background:linear-gradient(transparent,color-mix(in srgb, var(--brand-primary) 87.45%, transparent));color:var(--ex-white);border-radius:0; }
 .home-experience .photo-caption strong { font-size:var(--ex-size-subheading); }
 .home-experience .photo-caption span { font-size:var(--ex-size-label); }
+.home-experience #about .about-copy { position:relative;z-index:2;min-width:0;padding-right:clamp(12px,1.5vw,26px); }
+.home-experience #about .about-copy>.eyebrow { font-family:var(--ex-font);font-size:clamp(.75rem,1vw,1rem);font-weight:700;letter-spacing:0; }
+.home-experience #about .about-copy>.display-h2 { max-width:none;font-size:clamp(2rem,3.4vw,3.5rem);line-height:1.12;margin:18px 0 26px; }
+.home-experience #about .about-copy>p { font-size:clamp(.875rem,1.05vw,1.0625rem);line-height:1.55;margin-bottom:20px; }
+.home-experience #about .source-introduction-points { max-width:94%;padding-left:8px;margin:20px 0;gap:10px; }
+.home-experience #about .source-introduction-points li { font-size:clamp(.875rem,1.05vw,1.0625rem);padding-block:13px; }
+.home-experience #about .about-copy>.text-link { display:inline-flex;align-items:center;gap:16px;margin-top:10px;font-size:1rem;font-weight:600; }
+.home-experience .about-visual { position:relative;min-width:0;margin-left:clamp(-80px,-4vw,-32px);padding:0 0 8px 16px;filter:drop-shadow(0 18px 24px color-mix(in srgb,var(--brand-primary) 12%,transparent)); }
+.home-experience .about-visual::before { content:"";position:absolute;inset:0;background:linear-gradient(160deg,var(--brand-accent),var(--brand-accent-light) 80%,var(--ex-white));clip-path:polygon(19% 0,100% 0,100% 100%,0 100%);border-radius:24px; }
+.home-experience #about .about-photo { position:relative;min-height:0;aspect-ratio:auto;align-self:auto;width:100%;padding-bottom:52px;border:0;border-radius:22px;overflow:hidden;background:var(--brand-primary);clip-path:polygon(19% 0,100% 0,100% 100%,0 100%);box-shadow:none; }
+.home-experience #about .about-photo>img { display:block;width:81%;height:auto;margin-left:19%;object-fit:contain; }
+.home-experience .about-service-caption { position:absolute;inset:auto 0 0;padding:70px 28px 28px 7%;background:linear-gradient(transparent,var(--brand-primary) 50%);color:var(--ex-white); }
+.home-experience .about-service-caption>span { display:block;font-size:clamp(.7rem,1vw,1rem);font-weight:600;letter-spacing:0;margin-bottom:14px; }
+.home-experience .about-service-stages { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:18px 0 0;margin:0;border-top:1px solid color-mix(in srgb,var(--ex-white) 45%,transparent);gap:0; }
+.home-experience .about-service-stages li { display:flex;align-items:center;gap:12px;min-width:0;padding-inline:18px;border-right:1px solid color-mix(in srgb,var(--ex-white) 40%,transparent);font-size:clamp(.65rem,1vw,1rem);line-height:1.25; }
+.home-experience .about-service-stages li:first-child { padding-left:0; }
+.home-experience .about-service-stages li:last-child { padding-right:0;border-right:0; }
+.home-experience .about-service-stages svg { width:clamp(24px,2.6vw,42px);height:auto;flex-shrink:0;stroke-width:1.5; }
+@media(max-width:1100px) {
+  .home-experience .about-service-stages li { gap:6px;padding-inline:8px; }
+}
+@media(max-width:900px) {
+  .home-experience #about { width:calc(100% - 40px);grid-template-columns:minmax(0,1fr);gap:32px;padding:40px 0; }
+  .home-experience #about::before { inset:0 -10px;border-radius:20px; }
+  .home-experience #about .about-copy { padding:0 12px; }
+  .home-experience #about .about-copy>.display-h2 { font-size:clamp(2rem,6vw,3rem); }
+  .home-experience #about .about-copy>p { font-size:1rem; }
+  .home-experience #about .source-introduction-points { max-width:100%;padding-left:0; }
+  .home-experience .about-visual { margin-left:0;padding-left:10px; }
+  .home-experience .about-visual::before,.home-experience #about .about-photo { clip-path:polygon(10% 0,100% 0,100% 100%,0 100%); }
+  .home-experience #about .about-photo>img { width:90%;margin-left:10%; }
+  .home-experience .about-service-caption { padding:48px 18px 22px 7%; }
+  .home-experience .about-service-stages { grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 0; }
+  .home-experience .about-service-stages li { font-size:.75rem;padding-inline:10px; }
+  .home-experience .about-service-stages li:nth-child(2n) { border-right:0; }
+  .home-experience .about-service-stages li:nth-child(3) { padding-left:0; }
+  .home-experience #about .about-photo { padding-bottom:100px; }
+}
 .home-experience .director-overview,.home-experience .how-we-work { background:transparent;border:0;padding-block:var(--ex-group-space); }
 .home-experience .director-overview>.container,.home-experience .how-we-work>.container { border-top:1px solid var(--ex-border-light);padding-top:32px; }
 .home-experience .director-overview-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px; }

@@ -53,7 +53,7 @@ export const tunnelSolution = {
   short: "Connected control throughout the tunnel.",
   href: "/tunnel-automation",
   image: "/new-images/tunnels.webp",
-  cardImage: "/images/solutions/highway-tunnel-automation.png",
+  cardImage: "/new-images/tunnels.webp",
   cardImageAlt: "Tunnel automation and infrastructure systems",
   cardImagePosition: "center",
   description: "Integrated ventilation, traffic monitoring, communication and SCADA control for tunnel operations.",
