@@ -52,7 +52,7 @@ export const tunnelSolution = {
   title: "Tunnel Automation",
   short: "Connected control throughout the tunnel.",
   href: "/tunnel-automation",
-  image: "/profile/image40.png",
+  image: "/new-images/tunnels.webp",
   cardImage: "/images/solutions/highway-tunnel-automation.png",
   cardImageAlt: "Tunnel automation and infrastructure systems",
   cardImagePosition: "center",

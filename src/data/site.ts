@@ -25,7 +25,7 @@ export const solutions: Solution[] = [
     title: "Industrial Automation",
     short: "Intelligence at every level.",
     href: "/industrial-automation-service-providers",
-    image: "/profile/image26.png",
+    image: "/new-images/industrial-automation.webp",
     description:
       "PLC, HMI, SCADA and drive systems. Connected to your process, engineered for control.",
     capabilities: [
@@ -41,7 +41,7 @@ export const solutions: Solution[] = [
     title: "Electrical Engineering",
     short: "Power you can depend on.",
     href: "/pcc-and-mcc-panel",
-    image: "/profile/image39.png",
+    image: "/new-images/electrical-engineering.webp",
     description:
       "From HT/LT panels to intelligent power distribution, built around your installation.",
     capabilities: [
@@ -57,7 +57,7 @@ export const solutions: Solution[] = [
     title: "Highway Solutions",
     short: "Infrastructure, working together.",
     href: "/highway-electrical-automation-service-providers",
-    image: "/profile/image58.jpeg",
+    image: "/new-images/Highway%20Solutions.webp",
     cardImage: "/images/home page/1.webp",
     cardImageAlt:
       "Highway approaching a tunnel with an overhead traffic message sign",
@@ -76,7 +76,7 @@ export const solutions: Solution[] = [
     title: "Solar & Energy Solutions",
     short: "Energy beyond the grid.",
     href: "/solar-solution-providers",
-    image: "/profile/image62.jpeg",
+    image: "/new-images/Solar%20Solutions.webp",
     cardImage: "/images/home page/2.webp",
     cardImageAlt:
       "Solar panel powering a pole-mounted surveillance camera and equipment cabinet",
@@ -96,7 +96,7 @@ export const solutions: Solution[] = [
     title: "Digital & Monitoring Solutions",
     short: "Clarity across your operations.",
     href: "/field-instruments",
-    image: "/images/product/energy-market.webp",
+    image: "/new-images/digital-monitoring-solutions.webp",
     cardImage: "/images/home page/3.webp",
     cardImageAlt:
       "Illustration of industrial monitoring dashboards, asset management and field instruments",

@@ -20,6 +20,11 @@
 .solutions-page .solution-overview .eyebrow { font-size: .875rem; letter-spacing: .12em; }
 .solutions-page .solution-overview-image { position: relative; min-height: 450px; align-self: stretch; background: var(--brand-surface); border: 1px solid var(--line); border-bottom: 4px solid var(--teal); }
 .solutions-page .solution-overview-image img { padding: 30px; object-fit: contain; }
+.solutions-page.solutions-variant-1 .solution-overview-image img { padding: 0; object-fit: cover; }
+.solutions-page.solutions-variant-4 .solution-overview-image { min-height: 0; aspect-ratio: 3 / 2; align-self: center; }
+.solutions-page.solutions-variant-4 .solution-overview-image img { padding: 0; object-fit: contain; }
+.solutions-page.solutions-variant-5 .solution-overview-image { min-height: 0; aspect-ratio: 100 / 51; align-self: center; }
+.solutions-page.solutions-variant-5 .solution-overview-image img { padding: 0; object-fit: contain; }
 .solutions-page .capability-list { margin: 0 0 28px; }
 .solutions-page .capability-list li { font-size: 1rem; padding-block: 13px; }
 .solutions-page .capability-list li:before { top: 24px; }

@@ -1,36 +1,27 @@
 import Link from "next/link";
-import { load } from "cheerio";
 import Image from "./SiteImage";
 import { industries, projects, solutions } from "@/data/site";
 import { pageBanners } from "@/data/pageBanners";
-import { findPage, pages } from "@/lib/content";
+import { findPage } from "@/lib/content";
 import { EnquiryButton } from "./EnquiryProvider";
 import { EnquiryCTA, PageHero, SectionHeading, SourceFAQs } from "./Common";
-import { equipmentLinks } from "./ProductEquipment";
 import SolutionContent from "./SolutionContent";
 import SolutionReveal from "./SolutionReveal";
 import { categories } from "@/data/category-navigation.json";
 import { tunnelSystems } from "@/data/tunnel-automation";
 import { highwayProducts } from "@/data/highway-products";
+import { electricalProducts } from "@/data/electrical-products";
 import "./Solutions.css";
+
+const digitalProducts = ["Condition Monitoring", "Device Verification", "Smarter Maintenance"];
 
 export default function SolutionPage({ solution }: { solution: (typeof solutions)[number] }) {
   const idx = solutions.indexOf(solution);
   const isTunnel = solution.href === "/tunnel-automation";
   const isHighway = solution.href === "/highway-electrical-automation-service-providers";
   const p = findPage(solution.href.slice(1))!;
-  const related = pages.filter(page =>
-    (solution.groups.includes(page.group) || (idx === 4 && ["SCADA", "Human-Machine-Interfaces"].includes(page.slug)))
-    && "/" + page.slug !== solution.href,
-  );
   const relevantProjects = projects.filter(project => isTunnel ? project.id === "tunnel-systems" : project.solution === idx);
   const navigationGroups = categories.filter(category => solution.groups.includes(category.id));
-  const equipment = equipmentLinks(p.slug, related).map(item => {
-    const page = findPage(item.slug);
-    const source = load(page?.html || "", null, false);
-    const image = source("img").first();
-    return { ...item, image: image.attr("src"), alt: image.attr("alt") || item.label };
-  });
   return (
     <SolutionReveal variant={idx}>
       <PageHero label="OUR SOLUTIONS" banner={isHighway ? undefined : pageBanners[solution.href]}
@@ -64,6 +55,17 @@ export default function SolutionPage({ solution }: { solution: (typeof solutions
                 <ul>{category.items.map(item => <li key={item.slug}><Link href={"/" + item.slug}>{item.label}</Link></li>)}</ul>
               </div>
             ))}
+            {solution.href === "/field-instruments" && <div className="solution-navigation-group">
+              <ul>{digitalProducts.map(label => <li key={label}>
+                <span className="solution-navigation-item">{label}</span>
+              </li>)}</ul>
+            </div>}
+            {solution.href === "/pcc-and-mcc-panel" && <div className="solution-navigation-group">
+              <h3>Electrical Panels &amp; Accessories</h3>
+              <ul>{electricalProducts.map(label => <li key={label}>
+                <span className="solution-navigation-item">{label}</span>
+              </li>)}</ul>
+            </div>}
             {isHighway && <div className="solution-navigation-group">
               <h3>Highway Products &amp; Installation</h3>
               <ul>{highwayProducts.map(item => <li key={item.label}>
@@ -73,17 +75,6 @@ export default function SolutionPage({ solution }: { solution: (typeof solutions
           </nav>
         </aside>
       </div>
-      {solution.href !== "/solar-solution-providers" && equipment.length > 0 && <section className="solution-equipment" data-solution-reveal>
-        <div className="container">
-          <SectionHeading label="PRODUCTS & EQUIPMENT" title="The detail behind the solution." />
-          {[equipment.filter(item => item.image), equipment.filter(item => !item.image)].map((group, index) => group.length > 0 && <div className={`solution-product-grid${index ? " solution-product-grid-text" : ""}`} key={index}>
-            {group.map(item => <Link className={`solution-product${item.image ? "" : " solution-product-text"}`} href={item.href} key={item.slug}>
-              {item.image && <div className="solution-product-image"><Image src={item.image} alt={item.alt} width={640} height={420} sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" /></div>}
-              <div className="solution-product-copy"><p className="display-h3">{item.label}</p><span>Explore technical details</span></div>
-            </Link>)}
-          </div>)}
-        </div>
-      </section>}
       <section className="solution-applications" data-solution-reveal>
         <div className="container">
           <div className="solution-applications-grid">
