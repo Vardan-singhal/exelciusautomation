@@ -1,0 +1,54 @@
+.about-journey { position:relative;isolation:isolate;background:radial-gradient(ellipse at 5% 15%,color-mix(in srgb,var(--brand-accent) 14%,transparent),transparent 40%),radial-gradient(ellipse at 95% 85%,color-mix(in srgb,var(--brand-accent) 10%,transparent),transparent 40%),var(--brand-primary);color:var(--brand-white); }
+.about-journey .section-heading { max-width:760px;text-align:center;margin-inline:auto; }
+.about-journey .section-heading .eyebrow { color:var(--brand-accent); }
+.about-journey .section-heading .section-title { color:var(--brand-white);font-size:clamp(2rem,4vw,3.5rem);line-height:1.15; }
+.about-journey .section-heading>p { max-width:580px;margin:20px auto 24px;color:var(--brand-on-dark-muted); }
+.about-journey-range { display:inline-flex;align-items:center;gap:24px;padding:8px 24px;border:1px solid var(--brand-border-dark);border-radius:100px;color:var(--brand-accent-light);font-size:.875rem;letter-spacing:.1em; }
+.about-timeline { --timeline-progress:1;position:relative;isolation:isolate;list-style:none;padding:0;margin:64px auto 0;max-width:1120px; }
+.about-timeline::before,.about-timeline::after { content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:var(--brand-border-dark); }
+.about-timeline::after { background:linear-gradient(var(--brand-accent-light),var(--brand-accent));transform:translateX(-50%) scaleY(var(--timeline-progress));transform-origin:top;box-shadow:0 0 18px color-mix(in srgb,var(--brand-accent) 35%,transparent); }
+.about-timeline>li { position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:104px;padding:24px 0; }
+.about-timeline>li::before { content:"";position:absolute;top:64px;right:50%;width:52px;height:1px;background:var(--brand-border-dark); }
+.about-timeline>li:nth-child(even)::before { right:auto;left:50%; }
+.about-milestone-node { position:absolute;top:44px;left:50%;display:grid;place-items:center;width:42px;height:42px;transform:translateX(-50%);border:1px solid var(--brand-border-dark);border-radius:50%;background:var(--brand-primary);color:var(--brand-on-dark-muted);transition:background .4s,color .4s,box-shadow .4s; }
+.about-timeline>li[data-reached] .about-milestone-node { color:var(--brand-primary);background:var(--brand-accent);border-color:var(--brand-accent);box-shadow:0 0 0 7px color-mix(in srgb,var(--brand-accent) 9%,transparent),0 0 24px color-mix(in srgb,var(--brand-accent) 22%,transparent); }
+.about-milestone-year { grid-column:2;grid-row:1;align-self:start;padding-top:16px;color:var(--brand-accent-light);font-size:clamp(3rem,6vw,5.5rem);font-weight:700;line-height:1;letter-spacing:-.06em;opacity:.5;transition:opacity .5s; }
+.about-timeline>li[data-reached] .about-milestone-year { opacity:1; }
+.about-timeline>li:nth-child(even) .about-milestone-year { grid-column:1;text-align:right; }
+.about-milestone-card { position:relative;grid-column:1;grid-row:1;min-width:0;padding:30px;border:1px solid var(--brand-border);border-radius:18px;background:var(--brand-white);color:var(--brand-primary);box-shadow:0 16px 40px color-mix(in srgb,var(--brand-primary) 24%,transparent);transition:box-shadow .3s,border-color .3s; }
+.about-milestone-card:hover { border-color:var(--brand-accent);box-shadow:0 16px 48px color-mix(in srgb,var(--brand-accent) 12%,transparent); }
+.about-timeline>li:nth-child(even) .about-milestone-card { grid-column:2; }
+.about-timeline>li:last-child .about-milestone-card { background:linear-gradient(135deg,var(--brand-white),var(--brand-accent-light));border-color:var(--brand-accent); }
+.about-milestone-topline { display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px;color:var(--brand-secondary); }
+.about-milestone-topline>span { font-size:.7rem;letter-spacing:.16em;font-weight:700; }
+.about-milestone-topline>svg { box-sizing:content-box;padding:10px;background:var(--brand-surface);border-radius:12px;stroke-width:1.5; }
+.about-milestone-card h3 { color:var(--brand-primary);margin:0 0 16px;font-size:clamp(1.3rem,2vw,1.75rem);line-height:1.3;letter-spacing:-.025em;overflow-wrap:break-word; }
+.about-milestone-card>p { margin:0 0 24px;color:var(--brand-text);font-size:.95rem;line-height:1.7; }
+.about-milestone-tags { display:flex;flex-wrap:wrap;gap:8px;padding-top:18px;border-top:1px solid var(--brand-border); }
+.about-milestone-tags>span { padding:5px 10px;background:var(--brand-surface);border:1px solid var(--brand-border);border-radius:100px;color:var(--brand-secondary);font-size:.7rem;line-height:1.4; }
+.about-company-content .legacy-content { width:100%;max-width:none; }
+.about-company-content .legacy-content>:first-child { margin-top:0; }
+.about-company-content .legacy-content>section { padding:0;margin:0; }
+.about-company-content .legacy-content>section+section { margin-top:40px;padding-top:40px;border-top:1px solid var(--brand-border); }
+.about-company-content .legacy-content>section>:first-child { margin-top:0; }
+.about-company-content .legacy-content>section>:last-child { margin-bottom:0; }
+.about-company-content .legacy-content ul { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;list-style:none;padding:0;margin:0; }
+.about-company-content .legacy-content li { min-width:0;padding:24px;border:1px solid var(--brand-border);background:var(--brand-surface); }
+.about-company-content .legacy-content li p { margin:0; }
+@media(max-width:760px) {
+  .about-company-content .legacy-content ul { grid-template-columns:1fr; }
+  .about-journey .section-heading { text-align:left; }
+  .about-journey .section-heading>p { margin-left:0; }
+  .about-timeline { margin-top:40px; }
+  .about-timeline::before,.about-timeline::after { left:17px; }
+  .about-timeline>li { display:block;padding:8px 0 32px 52px; }
+  .about-timeline>li::before { top:28px;left:17px;right:auto;width:35px; }
+  .about-timeline>li:nth-child(even)::before { left:17px; }
+  .about-milestone-node { left:17px;top:11px;width:34px;height:34px; }
+  .about-milestone-node svg { width:16px;height:16px; }
+  .about-milestone-year,.about-timeline>li:nth-child(even) .about-milestone-year { display:block;text-align:left;font-size:2.5rem;padding:0;margin-bottom:20px; }
+  .about-milestone-card { padding:24px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .about-milestone-node,.about-milestone-year,.about-milestone-card { transition:none; }
+}

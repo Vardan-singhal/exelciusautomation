@@ -1,4 +1,5 @@
 import Image from "./SiteImage";
+import { load } from "cheerio";
 import Link from "next/link";
 import { EnquiryButton } from "./EnquiryProvider";
 import { contact, projects, solutions } from "@/data/site";
@@ -14,6 +15,7 @@ import ProjectGallery from "./ProjectGallery";
 import EnquiryForm from "./EnquiryForm";
 import { pageBanners } from "@/data/pageBanners";
 import ProductEquipment from "./ProductEquipment";
+import AboutTimeline from "./AboutTimeline";
 export function RetainedContent({
   html,
   label = "Technical information & specifications",
@@ -83,6 +85,15 @@ export function ProductPage({ slug }: { slug: string }) {
   );
 }
 export function AboutPage() {
+  const aboutContent = load(findPage("about-us")!.html, null, false);
+  aboutContent("img").remove();
+  aboutContent("div").toArray().reverse().forEach(node => {
+    aboutContent(node).replaceWith(aboutContent(node).contents());
+  });
+  aboutContent("section").each((_, node) => {
+    if (!aboutContent(node).text().trim()) aboutContent(node).remove();
+  });
+
   return (
     <>
       <PageHero
@@ -192,11 +203,11 @@ export function AboutPage() {
           </div>
         </div>
       </section>
+      <AboutTimeline />
+      <section className="section container about-company-content" aria-label="More about our company and capabilities">
+        <div className="legacy-content" dangerouslySetInnerHTML={{ __html: aboutContent.html() }} />
+      </section>
       <Advantages />
-      <RetainedContent
-        html={findPage("about-us")!.html}
-        label="More about our company & capabilities"
-      />
       <EnquiryCTA />
     </>
   );
