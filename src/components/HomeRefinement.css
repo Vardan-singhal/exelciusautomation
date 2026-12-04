@@ -46,8 +46,6 @@ body:has(.home-experience) { background:var(--ex-midnight); }
 body:has(.home-experience) .header { position:absolute;inset:0 0 auto;width:100%;z-index:var(--ex-layer-navigation);color:var(--ex-white);background:var(--brand-primary);border-bottom:1px solid var(--ex-border-dark);transition:background var(--ex-duration-standard); }
 body.home-scrolled:has(.home-experience) .header { position:fixed;background:var(--ex-brand); }
 body:has(.home-experience) .header-inner { height:88px;gap:24px; }
-body:has(.home-experience) .brand { background:var(--ex-paper);padding:4px 12px;border-radius:var(--ex-radius); }
-body:has(.home-experience) .brand img { width:80px;height:58px;object-fit:contain;filter:none; }
 body:has(.home-experience) .main-nav>a,body:has(.home-experience) .solutions-nav>button { color:var(--ex-white);font-size:var(--ex-size-support); }
 body:has(.home-experience) .main-nav>a[aria-current],body:has(.home-experience) .main-nav>a:hover { color:var(--ex-accent); }
 body:has(.home-experience) .mega { background:var(--ex-brand);color:var(--ex-white);border-top-color:var(--ex-accent);box-shadow:var(--ex-shadow); }
@@ -302,7 +300,6 @@ body:has(.home-experience) .enquiry-dialog { background:var(--ex-white);border-r
   body:has(.home-experience) { padding-bottom:calc(62px + env(safe-area-inset-bottom)); }
   body:has(.home-experience) .header-inner { height:76px;gap:16px; }
   body:has(.home-experience) .header-cta { display:none; }
-  body:has(.home-experience) .brand img { width:68px;height:48px; }
   .home-experience .hero.hero-slider,.home-experience .hero-artwork,.home-experience .hero-intro { min-height:calc(100svh - 58px); }
   .home-experience .hero-engineering-photo { inset:0;opacity:.4;transform:none; }
   .home-experience .hero-artwork::before { background:linear-gradient(90deg,color-mix(in srgb, var(--brand-primary) 87.84%, transparent),color-mix(in srgb, var(--brand-primary) 50.2%, transparent)),linear-gradient(0deg,var(--brand-primary) 2%,transparent 60%); }
