@@ -14,6 +14,20 @@ export default function Header() {
   const solutionsTrigger = useRef<HTMLButtonElement>(null);
   const mobileTrigger = useRef<HTMLButtonElement>(null);
   useEffect(() => {
+    if (path !== "/" || !ref.current) return;
+    const header = ref.current;
+    const updateHeight = () => {
+      document.body.style.setProperty("--home-header-offset", `${header.getBoundingClientRect().height}px`);
+    };
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(header);
+    updateHeight();
+    return () => {
+      observer.disconnect();
+      document.body.style.removeProperty("--home-header-offset");
+    };
+  }, [path]);
+  useEffect(() => {
     setMobile(false);
     setMega(false);
   }, [path]);

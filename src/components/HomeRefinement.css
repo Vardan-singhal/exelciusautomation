@@ -1,13 +1,13 @@
 /* Homepage composition uses the same brand palette as the interior pages. */
 .home-experience {
   --ink:var(--ex-ink);--muted:var(--ex-muted);--teal:var(--ex-link);--pale:var(--ex-white);
-  background:var(--ex-midnight);color:var(--ex-white);overflow:clip;
+  background:var(--ex-midnight);color:var(--ex-white);overflow:clip;padding-top:var(--home-header-offset,var(--home-header-height));
   font:var(--ex-weight-body) var(--ex-size-body)/var(--ex-leading-body) var(--ex-font);
 }
 .home-experience :is(.hero,.services-overview,.trust-strip,.industries-section,.source-partners,.why,.home-delivered-projects,.enquiry-cta) {
   --brand-focus:var(--brand-accent);
 }
-body:has(.home-experience) { background:var(--ex-midnight); }
+body:has(.home-experience) { --home-header-height:68px;background:var(--ex-midnight); }
 .home-experience .container,body:has(.home-experience) .header-inner,body:has(.home-experience) .footer .container {
   width:min(var(--ex-container),calc(100% - var(--ex-gutter) * 2));margin-inline:auto;
 }
@@ -42,10 +42,19 @@ body:has(.home-experience) { background:var(--ex-midnight); }
 .home-experience :is(.industries-section,.home-delivered-projects,.enquiry-cta) :focus-visible { outline-color:var(--ex-accent); }
 .home-scroll-progress { position:fixed;z-index:var(--ex-layer-progress);inset:0 0 auto;height:2px;background:var(--ex-accent);transform:scaleX(var(--progress,0));transform-origin:left;pointer-events:none; }
 
-/* Hero composition retained; decorative animated circuits removed. */
-body:has(.home-experience) .header { position:absolute;inset:0 0 auto;width:100%;z-index:var(--ex-layer-navigation);color:var(--ex-white);background:var(--brand-primary);border-bottom:1px solid var(--ex-border-dark);transition:background var(--ex-duration-standard); }
+/* Keep the compact navbar above the complete video frame. */
+body:has(.home-experience) .brand img { width:74px;height:56px; }
+@media(min-width:1001px) {
+  body:has(.home-experience) .main-nav>a,
+  body:has(.home-experience) .solutions-nav>button { padding-block:20px; }
+  body:has(.home-experience) .main-nav>a[aria-current="page"]:after { bottom:12px; }
+}
+@media(max-width:760px) {
+  body:has(.home-experience) .brand img { width:64px;height:48px; }
+}
+body:has(.home-experience) .header { position:fixed;inset:0 0 auto;width:100%;z-index:var(--ex-layer-navigation);color:var(--ex-white);background:var(--brand-primary);border-bottom:1px solid var(--ex-border-dark);transition:background var(--ex-duration-standard); }
 body.home-scrolled:has(.home-experience) .header { position:fixed;background:var(--ex-brand); }
-body:has(.home-experience) .header-inner { height:88px;gap:24px; }
+body:has(.home-experience) .header-inner { height:calc(var(--home-header-height) - 1px);gap:24px; }
 body:has(.home-experience) .main-nav>a,body:has(.home-experience) .solutions-nav>button { color:var(--ex-white);font-size:var(--ex-size-support); }
 body:has(.home-experience) .main-nav>a[aria-current],body:has(.home-experience) .main-nav>a:hover { color:var(--ex-accent); }
 body:has(.home-experience) .mega { background:var(--ex-brand);color:var(--ex-white);border-top-color:var(--ex-accent);box-shadow:var(--ex-shadow); }
@@ -334,12 +343,12 @@ body:has(.home-experience) .enquiry-dialog { background:var(--ex-white);border-r
 }
 @media(max-width:1000px) {
   body:has(.home-experience) .menu-toggle { color:var(--ex-white); }
-  body:has(.home-experience) .main-nav { background:var(--ex-brand);max-height:calc(100svh - 88px);overflow-y:auto; }
+  body:has(.home-experience) .main-nav { background:var(--ex-brand);max-height:calc(100svh - var(--home-header-height));overflow-y:auto; }
 }
 @media(max-width:760px) {
   .home-experience { --ex-section-space:48px;--ex-group-space:24px;--ex-gap:16px; }
-  body:has(.home-experience) { padding-bottom:calc(62px + env(safe-area-inset-bottom)); }
-  body:has(.home-experience) .header-inner { height:76px;gap:16px; }
+  body:has(.home-experience) { --home-header-height:60px;padding-bottom:calc(62px + env(safe-area-inset-bottom)); }
+  body:has(.home-experience) .header-inner { height:calc(var(--home-header-height) - 1px);gap:16px; }
   body:has(.home-experience) .header-cta { display:none; }
   .home-experience .hero.hero-slider,.home-experience .hero-artwork,.home-experience .hero-intro { min-height:calc(100svh - 58px); }
   .home-experience .hero-engineering-photo { inset:0;opacity:.4;transform:none; }

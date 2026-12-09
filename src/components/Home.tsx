@@ -1,7 +1,7 @@
 import Image from "./SiteImage";
 import Link from "next/link";
 import { EnquiryButton } from "./EnquiryProvider";
-import { ArrowRight, ArrowUpRight, ChevronDown, CircleCheck, Cpu, Layers, Network, Settings, Wrench } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CircleCheck, Cpu, Layers, Network, Settings, Wrench } from "lucide-react";
 import { solutions, projects } from "@/data/site";
 import home from "@/data/home-content.json";
 import testimonials from "@/data/testimonials.json";
@@ -19,32 +19,7 @@ export default function Home() {
   return (
     <div className="home-experience">
       <HomeExperience />
-      <HeroMedia>
-        <div className="container hero-content">
-          <span className="eyebrow">
-            ENGINEERING POSSIBILITY. DELIVERING RELIABILITY.
-          </span>
-          <h1>{home.primary}</h1>
-          <p>
-            Integrated automation, electrical engineering, highway, tunnel and
-            solar solutions. Designed for reliable performance.
-          </p>
-          <div className="hero-actions">
-            <EnquiryButton className="button">
-              Discuss Your Project
-            </EnquiryButton>
-            <a className="button outline" href="#solutions">
-              Explore Our Solutions
-            </a>
-          </div>
-        </div>
-        <div className="hero-bottom container">
-          <span>INDUSTRIAL AUTOMATION & INFRASTRUCTURE SOLUTIONS</span>
-          <a href="#about" aria-label="Scroll to about Exelcius">
-            SCROLL TO EXPLORE <ChevronDown size={17} />
-          </a>
-        </div>
-      </HeroMedia>
+      <HeroMedia />
       <section className="section services-overview" aria-labelledby="services-overview-heading">
         <div className="container">
           <div className="services-overview-heading">
