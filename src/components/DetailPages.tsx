@@ -14,7 +14,9 @@ import {
 import ProjectGallery from "./ProjectGallery";
 import EnquiryForm from "./EnquiryForm";
 import { pageBanners } from "@/data/pageBanners";
+import { solarProducts } from "@/data/solar-products";
 import ProductEquipment from "./ProductEquipment";
+import ProductReportArticle from "./ProductReportArticle";
 import AboutTimeline from "./AboutTimeline";
 export function RetainedContent({
   html,
@@ -38,6 +40,8 @@ export function RetainedContent({
 export { default as SolutionPage } from "./SolutionPage";
 export function ProductPage({ slug }: { slug: string }) {
   const p = findPage(slug)!;
+  const solarProduct = solarProducts.find(product => product.slug === p.slug);
+  const { detailImage, reportImage } = solarProduct ?? {};
   const related = pages.filter((x) => x.group === p.group && x.slug !== p.slug);
   return (
     <>
@@ -48,14 +52,16 @@ export function ProductPage({ slug }: { slug: string }) {
             : "PRODUCTS & CAPABILITIES"
         }
         title={p.heading}
+        hideBreadcrumbs={Boolean(solarProduct)}
         titleAs={/<h1\b/i.test(p.html) ? "p" : "h1"}
       />
       <div className="container detail-layout">
-        <article
+        {detailImage && <Image {...detailImage} alt={p.heading} className="product-detail-image" />}
+        {reportImage ? <ProductReportArticle html={p.html} report={reportImage} /> : <article
           className="legacy-content"
           dangerouslySetInnerHTML={{ __html: p.html }}
-        />
-        <aside className="detail-aside">
+        />}
+        {!detailImage && <aside className="detail-aside">
           <span className="eyebrow">ENGINEERING SUPPORT</span>
           <p className="display-h2">Find the right fit for your project.</p>
           <p>
@@ -76,7 +82,7 @@ export function ProductPage({ slug }: { slug: string }) {
               {x.heading}
             </Link>
           ))}
-        </aside>
+        </aside>}
       </div>
       <ProductEquipment slug={p.slug} related={related} />
       <SourceFAQs slug={p.slug} />

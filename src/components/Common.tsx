@@ -228,6 +228,7 @@ export function PageHero({
   text,
   image,
   banner,
+  hideBreadcrumbs = false,
   titleAs: Title = "h1",
 }: {
   label: string;
@@ -235,8 +236,17 @@ export function PageHero({
   text?: string;
   image?: string;
   banner?: string;
+  hideBreadcrumbs?: boolean;
   titleAs?: "h1" | "p";
 }) {
+  const breadcrumbs = !hideBreadcrumbs && (
+    <div className="breadcrumbs">
+      <Link href="/">Home</Link>
+      <span>/</span>
+      <span>{label}</span>
+    </div>
+  );
+
   if (banner)
     return (
       <section className="page-hero page-hero-banner">
@@ -250,11 +260,7 @@ export function PageHero({
         />
         <div className="page-banner-copy">
           <div className="container">
-            <div className="breadcrumbs">
-              <Link href="/">Home</Link>
-              <span>/</span>
-              <span>{label}</span>
-            </div>
+            {breadcrumbs}
             <div className="page-banner-accessible-copy">
               <span className="eyebrow">{label}</span>
               <Title className="page-hero-title">{title}</Title>
@@ -268,11 +274,7 @@ export function PageHero({
     <section className={"page-hero" + (image ? " has-image" : "")}>
       {image && <Image src={image} alt="" fill sizes="100vw" priority />}
       <div className="container">
-        <div className="breadcrumbs">
-          <Link href="/">Home</Link>
-          <span>/</span>
-          <span>{label}</span>
-        </div>
+        {breadcrumbs}
         <span className="eyebrow">{label}</span>
         <Title className="page-hero-title">{title}</Title>
         {text && <p>{text}</p>}

@@ -60,6 +60,59 @@ body :is(.about-intro, .two-column, .contact-layout, .industries-layout, .projec
 }
 body .detail-layout { padding-block: var(--site-section-space); }
 body .detail-aside { top: 112px; padding: 24px; }
+.detail-layout:has(> .product-detail-image) {
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 36vw, 420px);
+}
+.detail-layout > .product-detail-image {
+  grid-area: 1 / 2;
+  align-self: start;
+  position: sticky;
+  top: 112px;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100svh - 136px);
+  object-fit: contain;
+}
+.product-report-dialog {
+  width: min(649px, calc(100% - 32px));
+  max-height: calc(100svh - 32px);
+  padding: 0 16px 16px;
+  border: 1px solid var(--brand-border);
+  background: var(--brand-white);
+  color: var(--brand-primary);
+  overscroll-behavior: contain;
+}
+.product-report-dialog::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+.product-report-dialog-header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 12px;
+  background: var(--brand-white);
+}
+.product-report-dialog-header h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+.product-report-dialog-header button {
+  padding: 6px 12px;
+  border: 1px solid var(--brand-border);
+  background: var(--brand-white);
+  color: var(--brand-primary);
+  cursor: pointer;
+}
+.product-report-dialog img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--brand-border);
+}
 body .leadership > div { grid-template-columns: 140px minmax(0, 1fr); gap: 24px; }
 body .leadership img { width: 140px; height: 190px; }
 body .leadership .eyebrow { margin-top: 0; }
@@ -151,6 +204,13 @@ body .solutions-page .related-projects { align-items: stretch; }
   body .section-heading-row { flex-direction: column; align-items: flex-start; gap: 16px; }
   body :is(.about-intro, .two-column, .industries-layout, .project-overview, .detail-layout, .solution-detail) { grid-template-columns: 1fr; }
   body .detail-aside { position: static; }
+  .detail-layout:has(> .product-detail-image) { display: flex; flex-direction: column; }
+  .detail-layout > .product-detail-image {
+    top: 81px;
+    z-index: 1;
+    max-height: 32svh;
+    background: var(--brand-white);
+  }
   body .solutions-page .solution-body-layout { grid-template-columns: 1fr; gap: 32px; }
   body .solutions-page .solution-primary { display: contents; }
   body .solutions-page .solution-technical { order: 2; min-width: 0; }

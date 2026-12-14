@@ -69,6 +69,10 @@
 .solutions-page .solution-equipment { padding-block: var(--solution-space); background: var(--brand-surface); border-top: 1px solid var(--line); }
 .solutions-page .solution-equipment .section-heading { max-width: none; margin-bottom: 40px; }
 .solutions-page .solution-product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.solutions-page .solution-product-links { margin-bottom: clamp(32px, 5vw, 64px); }
+.solutions-page .solution-product-links h2 { margin: 0 0 24px; font-size: clamp(1.6rem, 2.5vw, 2.3rem); }
+.solutions-page .solution-product-links .solution-product { justify-content: center; padding: 18px; border-top: 3px solid var(--brand-accent); color: var(--brand-primary); font-weight: 600; overflow-wrap: anywhere; }
+.solutions-page .solution-product-links a:focus-visible { outline: 2px solid var(--brand-focus); outline-offset: 3px; }
 .solutions-page .solution-product-grid-text { margin-top: 24px; }
 .solutions-page .solution-application-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-block: 28px; }
 .solutions-page .solution-application-list > p { padding: 20px 24px; border: 1px solid var(--line); background: var(--brand-white); margin: 0; }

@@ -11,6 +11,7 @@ import { categories } from "@/data/category-navigation.json";
 import { tunnelSystems } from "@/data/tunnel-automation";
 import { highwayProducts } from "@/data/highway-products";
 import { electricalProducts } from "@/data/electrical-products";
+import { solarProducts } from "@/data/solar-products";
 import "./Solutions.css";
 
 const digitalProducts = ["Condition Monitoring", "Device Verification", "Smarter Maintenance"];
@@ -19,9 +20,14 @@ export default function SolutionPage({ solution }: { solution: (typeof solutions
   const idx = solutions.indexOf(solution);
   const isTunnel = solution.href === "/tunnel-automation";
   const isHighway = solution.href === "/highway-electrical-automation-service-providers";
+  const isSolar = solution.href === "/solar-solution-providers";
   const p = findPage(solution.href.slice(1))!;
   const relevantProjects = projects.filter(project => isTunnel ? project.id === "tunnel-systems" : project.solution === idx);
   const navigationGroups = categories.filter(category => solution.groups.includes(category.id));
+  const solarNavigation = isSolar
+    ? navigationGroups.find(category => category.id === "solar-solutions")
+    : undefined;
+  const sidebarGroups = isSolar ? [] : navigationGroups;
   return (
     <SolutionReveal variant={idx}>
       <PageHero label="OUR SOLUTIONS" banner={isHighway ? undefined : pageBanners[solution.href]}
@@ -41,15 +47,25 @@ export default function SolutionPage({ solution }: { solution: (typeof solutions
               </div>
             </div>
           </section>
-          <SolutionContent html={p.html} slug={p.slug} title={solution.title} />
+          <SolutionContent html={p.html} slug={p.slug} title={solution.title} beforeFaq={solarNavigation && (
+            <nav className="solution-product-links" aria-labelledby="solar-product-links-heading">
+              <h2 id="solar-product-links-heading">{solarNavigation.title}</h2>
+              <div className="solution-product-grid">
+                {solarNavigation.items.map(item => (
+                  <Link className="solution-product" key={item.slug} href={"/" + item.slug}>{item.label}</Link>
+                ))}
+              </div>
+            </nav>
+          )} />
         </div>
         <aside className="solution-navigation" aria-labelledby="solution-navigation-heading">
           <span className="eyebrow">EXPLORE THIS SOLUTION</span>
           <h2 id="solution-navigation-heading">{isTunnel ? "Tunnel Systems" : "Products & Systems"}</h2>
           <p>Explore our {solution.title.toLowerCase()} range.</p>
           <nav aria-label={`${solution.title} products and systems`}>
+            {isSolar && <ul>{solarProducts.map(product => <li key={product.slug}><Link href={product.url}>{product.heading}</Link></li>)}</ul>}
             {isTunnel && <ul>{tunnelSystems.map(system => <li key={system.id}><Link href={"#" + system.id}>{system.title}</Link></li>)}</ul>}
-            {navigationGroups.map(category => (
+            {sidebarGroups.map(category => (
               <div className="solution-navigation-group" key={category.id}>
                 {navigationGroups.length > 1 && <h3>{category.title}</h3>}
                 <ul>{category.items.map(item => <li key={item.slug}><Link href={"/" + item.slug}>{item.label}</Link></li>)}</ul>
