@@ -347,7 +347,7 @@ export function BlogPage({ slug, blog }: { slug: string; blog?: NonNullable<Retu
   return (
     <>
       <PageHero label="ENGINEERING INSIGHTS" title={b.title} />
-      <article className="article container">
+      <article className={b.image ? "article container article-with-image" : "article container"}>
         <div className="article-meta">
           <span>{b.admin_name}</span>
           <time dateTime={b.blog_date}>{b.blog_date}</time>
@@ -359,7 +359,7 @@ export function BlogPage({ slug, blog }: { slug: string; blog?: NonNullable<Retu
               src={b.image}
               alt={b.title}
               fill
-              sizes="(max-width:760px) 100vw, 900px"
+              sizes="(max-width:760px) 100vw, (max-width:1280px) 34vw, 380px"
               priority
             />
           </div>

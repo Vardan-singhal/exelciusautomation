@@ -15,6 +15,12 @@ export default function SolutionContent({ html, slug, title, beforeFaq }: {
       ? { ...section, media: "" }
       : section,
   );
+  if (slug === "highway-electrical-automation-service-providers") {
+    return (
+      <article className="solution-technical legacy-content highway-article" aria-label={title + " details"}
+        dangerouslySetInnerHTML={{ __html: sections.map(section => section.media + section.html).join("") }} />
+    );
+  }
   const firstFaq = sections.findIndex(section => section.kind === "faq");
 
   return (

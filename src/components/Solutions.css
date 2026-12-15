@@ -42,6 +42,10 @@
 .solutions-page .solution-chapter-copy > ul > li { margin: 0; padding: 24px 26px; background: var(--brand-white); border: 1px solid var(--line); border-left: 3px solid var(--teal); min-width: 0; }
 .solutions-page .solution-chapter:nth-child(odd) .solution-chapter-copy > ul > li { background: var(--brand-surface); }
 .solutions-page .solution-chapter-copy > ul > li > p { margin: 0; }
+.solutions-page .highway-article { padding: clamp(20px, 3vw, 42px) 0; }
+.solutions-page .highway-article > h1 { margin-top: 0; }
+.solutions-page .highway-article > ul { list-style: disc; }
+.solutions-page .highway-article > ol { list-style: decimal; }
 .solutions-page .solution-chapter-with-media .solution-chapter-inner { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: start; gap: clamp(32px, 5vw, 72px); }
 .solutions-page .solution-source-media { min-width: 0; display: grid; gap: 22px; align-content: start; }
 .solutions-page .solution-source-media img { display: block; width: 100%; height: auto; max-height: 480px; object-fit: contain; padding: 20px; background: var(--brand-white); border: 1px solid var(--line); }
