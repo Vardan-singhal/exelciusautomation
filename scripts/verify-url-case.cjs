@@ -9,7 +9,7 @@ const { NextRequest } = require('next/server');
 const { unstable_doesMiddlewareMatch } = require('next/experimental/testing/server');
 
 // Exercise the actual TypeScript modules without starting a Next.js server.
-function loadTypeScript(filename) {
+function loadTypeScript(filename, env = {}) {
   const absolute = path.resolve(filename);
   const localRequire = createRequire(absolute);
   const mod = { exports: {} };
@@ -27,7 +27,7 @@ function loadTypeScript(filename) {
     }
     return localRequire(name);
   }
-  vm.runInNewContext('(function(require,module,exports){' + code + '\n})', { URL })(resolve, mod, mod.exports);
+  vm.runInNewContext('(function(require,module,exports){' + code + '\n})', { URL, process: { env } })(resolve, mod, mod.exports);
   return mod.exports;
 }
 const { proxy, config } = loadTypeScript('src/proxy.ts');
@@ -70,4 +70,23 @@ for (const asset of ['/images/new_banners/hero%20section%20-2.png.webp', '/image
   assert.equal(proxy(new NextRequest(origin + asset)).headers.get('location'), null, 'Preserve asset/API path: ' + asset);
 }
 for (const asset of ['/images/banner/test.webp', '/_next/static/Test.js', '/api/Test']) assert.equal(matched(asset), false);
+const { proxy: wwwProxy } = loadTypeScript('src/proxy.ts', { REDIRECT_TO_WWW: 'true' });
+const wwwOrigin = 'https://www.exelciusautomation.com';
+for (const alias of [origin, 'https://exelciusautomation.com']) {
+  for (const [from, to] of [
+    ['/', '/'],
+    ['/lithium-ion-battery-manufacturers-in-india', '/lithium-ion-battery-manufacturers-in-india'],
+    ['/SCADA?ref=Email', '/scada?ref=Email'],
+  ]) {
+    assert.ok(matched(alias + from));
+    const response = wwwProxy(new NextRequest(alias + from));
+    assert.equal(response.status, 308);
+    assert.equal(response.headers.get('location'), wwwOrigin + to);
+    assert.equal(wwwProxy(new NextRequest(wwwOrigin + to)).headers.get('location'), null);
+  }
+  assert.equal(wwwProxy(new NextRequest(alias + '/blog.php?slug=SCADA')).headers.get('location'), null);
+}
+assert.equal(proxy(new NextRequest(origin + '/')).headers.get('location'), null);
+assert.equal(wwwProxy(new NextRequest('http://localhost:3000/scada')).headers.get('location'), null);
+assert.equal(wwwProxy(new NextRequest('http://localhost:3000/scada', { headers: { host: 'exelciusautomation.com' } })).headers.get('location'), wwwOrigin + '/scada');
 console.log(`Case-insensitive routing checks passed for ${checked} pages/blogs, PHP aliases, query strings, encoded paths, canonical URLs, asset exclusions and redirect-loop prevention.`);

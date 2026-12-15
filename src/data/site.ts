@@ -1,7 +1,7 @@
 import contactData from "./contact.json";
 import { tunnelSolution } from "./tunnel-automation";
 export const contact = contactData;
-export const siteUrl = "https://www.exelciusautomation.com";
+export { siteUrl } from "../lib/page-urls";
 export const heroVideo = {
   path: "/videos/exelcius-industrial-hero.mp4",
   enabled: false,
