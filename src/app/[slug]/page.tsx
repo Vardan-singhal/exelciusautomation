@@ -29,6 +29,7 @@ type Props = {
 export async function generateMetadata({ params, searchParams }: Props) {
   let { slug } = await params;
   const query = await searchParams;
+  if (slug.toLowerCase() === "blog.php" && query.slug !== undefined) notFound();
   slug = slug.replace(/\.php$/i, "");
   const blogQuery = slug === "blog" && !!query.slug;
   const homeQuery = slug === "page" && (!query.slug || query.slug === "index");
@@ -40,6 +41,7 @@ export async function generateMetadata({ params, searchParams }: Props) {
 export default async function Page({ params, searchParams }: Props) {
   let { slug } = await params;
   const query = await searchParams;
+  if (slug.toLowerCase() === "blog.php" && query.slug !== undefined) notFound();
   slug = slug.replace(/\.php$/i, "");
   const blogQuery = slug === "blog" && !!query.slug;
   const homeQuery = slug === "page" && (!query.slug || query.slug === "index");
@@ -66,7 +68,7 @@ export default async function Page({ params, searchParams }: Props) {
             </Link>
           ))}
           {blogs.map((b) => (
-            <Link key={b.slug} href={"/blog.php?slug=" + b.slug}>
+            <Link key={b.slug} href={(findPage(b.slug) ? "/blog?slug=" : "/") + b.slug.toLowerCase()}>
               {b.title}
             </Link>
           ))}

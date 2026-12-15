@@ -52,6 +52,14 @@ async function check(route, alias = false) {
         issues.push({ type: "asset route status", route, status: r.status });
       return;
     }
+    const requestUrl = new URL(route, base);
+    if (requestUrl.pathname === "/blog.php" && requestUrl.searchParams.has("slug")) {
+      await r.text();
+      results.push({ route, status: r.status });
+      if (r.status !== 404)
+        issues.push({ type: "legacy blog route status", route, status: r.status });
+      return;
+    }
     const html = await r.text();
     const $ = cheerio.load(html);
     const pathname = new URL(route, base).pathname;

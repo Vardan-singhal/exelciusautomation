@@ -72,7 +72,7 @@ export function ProductPage({ slug }: { slug: string }) {
             Discuss Your Project
           </EnquiryButton>
           {findBlog(slug) && (
-            <Link className="text-link" href={"/blog.php?slug=" + slug}>
+            <Link className="text-link" href={"/blog?slug=" + slug.toLowerCase()}>
               Read the related insight
             </Link>
           )}

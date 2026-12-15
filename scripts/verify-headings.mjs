@@ -12,7 +12,7 @@ const footer = outline(load(fs.readFileSync("../Previous/frame/footer.php", "utf
 const cases = [
   ...pages.map(page => ({ route: page.url, key: page.slug })),
   ...pages.filter(page => page.slug).map(page => ({ route: "/" + page.slug + ".php", key: page.slug })),
-  ...blogs.map(blog => ({ route: "/blog.php?slug=" + blog.slug, key: "blog:" + blog.slug })),
+  ...blogs.map(blog => ({ route: "/blog?slug=" + blog.slug, key: "blog:" + blog.slug })),
   ...blogs.filter(blog => !pages.some(page => page.slug === blog.slug)).map(blog => ({ route: "/" + blog.slug, key: "blog:" + blog.slug })),
   ...pages.map(page => ({ route: "/page.php?slug=" + (page.slug || "index"), key: page.slug })),
 ];

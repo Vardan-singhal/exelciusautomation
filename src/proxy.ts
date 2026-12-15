@@ -15,6 +15,13 @@ export function proxy(request: NextRequest) {
   }
 
   target.pathname = pathname.toLowerCase();
+  if (/^\/blog\.php\/?$/.test(target.pathname) && target.searchParams.has("slug")) {
+    return NextResponse.next();
+  }
+  if (pathname === "/blog.php") {
+    target.pathname = "/blogs";
+    return NextResponse.redirect(target, 302);
+  }
   if (/^\/(?:blog|page)(?:\.php)?\/?$/.test(target.pathname)) {
     const slug = target.searchParams.get("slug");
     if (slug) target.searchParams.set("slug", slug.toLowerCase());

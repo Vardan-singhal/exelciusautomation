@@ -8,12 +8,6 @@ const config: NextConfig = {
       { source: "/index.php", destination: "/", statusCode: 301 },
       { source: "/:path+/", destination: "/:path+", statusCode: 301 },
       {
-        source: "/blog.php",
-        destination: "/blogs",
-        statusCode: 302,
-        missing: [{ type: "query", key: "slug" }],
-      },
-      {
         source: "/blog",
         destination: "/blogs",
         statusCode: 302,

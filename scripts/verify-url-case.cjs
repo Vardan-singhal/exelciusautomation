@@ -21,6 +21,10 @@ function loadTypeScript(filename) {
       const target = path.resolve('src', name.slice(2));
       return name.endsWith('.json') || name.endsWith('.mjs') ? localRequire(target) : loadTypeScript(target + '.ts');
     }
+    if (name.startsWith('.')) {
+      const target = path.resolve(path.dirname(absolute), name + '.ts');
+      if (fs.existsSync(target)) return loadTypeScript(target);
+    }
     return localRequire(name);
   }
   vm.runInNewContext('(function(require,module,exports){' + code + '\n})', { URL })(resolve, mod, mod.exports);
@@ -40,7 +44,8 @@ function redirect(from, to) {
 }
 redirect('/Industrial-Automation-Service-Providers', '/industrial-automation-service-providers');
 redirect('/ABOUT-US?utm_source=Google', '/about-us?utm_source=Google');
-redirect('/BLOG.PHP?slug=WHO-ARE-THE-BEST-INDUSTRIAL-AUTOMATION-SERVICE-PROVIDERS&ref=Email', '/blog.php?slug=who-are-the-best-industrial-automation-service-providers&ref=Email');
+redirect('/BLOG?slug=WHO-ARE-THE-BEST-INDUSTRIAL-AUTOMATION-SERVICE-PROVIDERS&ref=Email', '/blog?slug=who-are-the-best-industrial-automation-service-providers&ref=Email');
+assert.equal(proxy(new NextRequest(origin + '/BLOG.PHP?slug=SCADA')).headers.get('location'), null);
 redirect('/PAGE.PHP?slug=SCADA', '/page.php?slug=scada');
 redirect('/%49ndustrial-Automation-Service-Providers', '/industrial-automation-service-providers');
 redirect('/SITEMAP.HTML', '/sitemap.html');
