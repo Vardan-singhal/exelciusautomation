@@ -8,7 +8,8 @@ import { usePathname } from "next/navigation";
 import CategoryNavigation from "./CategoryNavigation";
 export default function Header() {
   const [mobile, setMobile] = useState(false),
-    [mega, setMega] = useState(false);
+    [mega, setMega] = useState<"closed" | "hover" | "click">("closed");
+  const solutionsOpen = mega !== "closed";
   const path = usePathname();
   const ref = useRef<HTMLElement>(null);
   const solutionsTrigger = useRef<HTMLButtonElement>(null);
@@ -29,7 +30,7 @@ export default function Header() {
   }, [path]);
   useEffect(() => {
     setMobile(false);
-    setMega(false);
+    setMega("closed");
   }, [path]);
   useEffect(() => {
     if (!mobile) return;
@@ -51,7 +52,7 @@ export default function Header() {
   }, [mobile]);
   useEffect(() => {
     function dismiss(e: MouseEvent) {
-      if (!ref.current?.contains(e.target as Node)) setMega(false);
+      if (!ref.current?.contains(e.target as Node)) setMega("closed");
     }
     document.addEventListener("click", dismiss);
     return () => document.removeEventListener("click", dismiss);
@@ -62,10 +63,10 @@ export default function Header() {
       ref={ref}
       onKeyDown={(e) => {
         if (e.key === "Escape") {
-          if (mega) solutionsTrigger.current?.focus();
+          if (solutionsOpen) solutionsTrigger.current?.focus();
           else if (mobile) mobileTrigger.current?.focus();
           setMobile(false);
-          setMega(false);
+          setMega("closed");
         }
       }}
     >
@@ -86,7 +87,7 @@ export default function Header() {
           onClick={(event) => {
             if ((event.target as HTMLElement).closest("a")) {
               setMobile(false);
-              setMega(false);
+              setMega("closed");
             }
           }}
         >
@@ -94,16 +95,28 @@ export default function Header() {
             Home
           </Link>
           <Link href="/about-us">About Us</Link>
-          <div className="solutions-nav">
+          <div
+            className="solutions-nav"
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse" && window.matchMedia("(width > 1000px)").matches) {
+                setMega((current) => current === "closed" ? "hover" : current);
+              }
+            }}
+            onPointerLeave={(event) => {
+              if (event.pointerType === "mouse") {
+                setMega((current) => current === "hover" ? "closed" : current);
+              }
+            }}
+          >
             <button
               ref={solutionsTrigger}
-              aria-expanded={mega}
+              aria-expanded={solutionsOpen}
               aria-controls="solutions-menu"
-              onClick={() => setMega(!mega)}
+              onClick={() => setMega((current) => current === "click" ? "closed" : "click")}
             >
               Solutions <ChevronDown size={14} />
             </button>
-            <div id="solutions-menu" className="mega" hidden={!mega}>
+            <div id="solutions-menu" className="mega" hidden={!solutionsOpen}>
               <div>
                 <span className="eyebrow">CONNECTED CAPABILITIES</span>
                 <p className="display-h3 mega-title">Engineering for the whole system.</p>

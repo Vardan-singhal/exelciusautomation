@@ -1,4 +1,7 @@
 import type legacyPages from "./legacy.json";
+import { batteryHtml, batteryReportImage } from "./solar-battery-120-ah";
+import { batteryHtml230, batteryReportImage230 } from "./solar-battery-230-ah";
+import { batteryHtml310, batteryReportImage310 } from "./solar-battery-310-ah";
 import { html35, reportImage35 } from "./solar-inverter-3-5";
 import { siteUrl } from "./site";
 
@@ -172,6 +175,34 @@ const html = `
   <li>Transfer-time data</li>
 </ul>`;
 
+const batteryHeading = "25.6 V 120 Ah LiFePO₄ Battery";
+const batterySlug = "25-6-v-120-ah-lifepo4-battery";
+const batteryUrl = "/" + batterySlug;
+const batteryDescription = "Model EA-120-25.6V is a rechargeable 120 Ah lithium iron phosphate battery with 3.072 kWh of nominal energy and an integrated BMS for compatible 24 V-class solar PV and backup power systems.";
+const batteryDetailImage = {
+  src: "/new-images/Solar%20and%20Energy%20solutions/120AH_25.6.webp",
+  width: 1097,
+  height: 1434,
+};
+const batteryHeading230 = "48 V 230 Ah LiFePO₄ Battery";
+const batterySlug230 = "48-v-230-ah-lifepo4-battery";
+const batteryUrl230 = "/" + batterySlug230;
+const batteryDescription230 = "Model EA-230-48V is a rechargeable 230 Ah lithium iron phosphate battery with 11.04 kWh of nominal energy and an integrated BMS for compatible 48 V-class solar PV and backup power systems.";
+const batteryDetailImage230 = {
+  src: "/new-images/Solar%20and%20Energy%20solutions/48V.webp",
+  width: 1456,
+  height: 1080,
+};
+const batteryHeading310 = "25.6 V 310 Ah LiFePO₄ Battery";
+const batterySlug310 = "25-6-v-310-ah-lifepo4-battery";
+const batteryUrl310 = "/" + batterySlug310;
+const batteryDescription310 = "Model EA-310-25.6V is a rechargeable 310 Ah lithium iron phosphate battery with 7.936 kWh of nominal energy and an integrated BMS for compatible 24 V-class solar PV and backup power systems.";
+const batteryDetailImage310 = {
+  src: "/new-images/Solar%20and%20Energy%20solutions/310AH.webp",
+  width: 1319,
+  height: 1193,
+};
+
 type SolarProduct = (typeof legacyPages)[number] & {
   detailImage?: { src: string; width: number; height: number };
   reportImage?: { src: string; width: number; height: number; alt: string };
@@ -231,5 +262,86 @@ export const solarProducts: SolarProduct[] = [
     presentation: "Product detail with electrical specifications and test results",
     retain: "Product specifications, test results, and load selection and ordering requirements",
     html: html35,
+  },
+  {
+    slug: batterySlug,
+    file: batterySlug,
+    url: batteryUrl,
+    title: batteryHeading + " | Exelcius Automation",
+    description: batteryDescription,
+    canonical: siteUrl + batteryUrl,
+    keywords: "25.6 V 120 Ah LiFePO4 battery, EA-120-25.6V, solar energy storage battery",
+    heading: batteryHeading,
+    group: "solar-solutions",
+    dbId: "",
+    content: batteryHtml,
+    staticText: batteryDescription,
+    images: [batteryDetailImage.src, batteryReportImage],
+    detailImage: batteryDetailImage,
+    reportImage: {
+      src: batteryReportImage,
+      width: 593,
+      height: 797,
+      alt: "Delhi Test House test report summary for the EA-120-25.6V LiFePO₄ battery",
+    },
+    links: [],
+    schemas: [],
+    presentation: "Product detail with battery specifications and test results",
+    retain: "Battery specifications, test results, and system selection and installation requirements",
+    html: batteryHtml,
+  },
+  {
+    slug: batterySlug230,
+    file: batterySlug230,
+    url: batteryUrl230,
+    title: batteryHeading230 + " | Exelcius Automation",
+    description: batteryDescription230,
+    canonical: siteUrl + batteryUrl230,
+    keywords: "48 V 230 Ah LiFePO4 battery, EA-230-48V, solar energy storage battery",
+    heading: batteryHeading230,
+    group: "solar-solutions",
+    dbId: "",
+    content: batteryHtml230,
+    staticText: batteryDescription230,
+    images: [batteryDetailImage230.src, batteryReportImage230],
+    detailImage: batteryDetailImage230,
+    reportImage: {
+      src: batteryReportImage230,
+      width: 591,
+      height: 795,
+      alt: "Delhi Test House test report summary for the EA-230-48V LiFePO₄ battery",
+    },
+    links: [],
+    schemas: [],
+    presentation: "Product detail with battery specifications and test results",
+    retain: "Battery specifications, test results, and system selection and installation requirements",
+    html: batteryHtml230,
+  },
+  {
+    slug: batterySlug310,
+    file: batterySlug310,
+    url: batteryUrl310,
+    title: batteryHeading310 + " | Exelcius Automation",
+    description: batteryDescription310,
+    canonical: siteUrl + batteryUrl310,
+    keywords: "25.6 V 310 Ah LiFePO4 battery, EA-310-25.6V, solar energy storage battery",
+    heading: batteryHeading310,
+    group: "solar-solutions",
+    dbId: "",
+    content: batteryHtml310,
+    staticText: batteryDescription310,
+    images: [batteryDetailImage310.src, batteryReportImage310],
+    detailImage: batteryDetailImage310,
+    reportImage: {
+      src: batteryReportImage310,
+      width: 595,
+      height: 792,
+      alt: "Delhi Test House test report summary for the EA-310-25.6V LiFePO₄ battery",
+    },
+    links: [],
+    schemas: [],
+    presentation: "Product detail with battery specifications and test results",
+    retain: "Battery specifications, test results, and system selection and installation requirements",
+    html: batteryHtml310,
   },
 ];

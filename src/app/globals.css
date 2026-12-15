@@ -316,6 +316,15 @@ p {
 .mega[hidden] {
   display: none;
 }
+@media (width > 1000px) {
+  .main-nav,
+  .solutions-nav {
+    align-self: stretch;
+  }
+  .solutions-nav {
+    display: flex;
+  }
+}
 .mega h3 {
   font-size: 2rem;
 }
