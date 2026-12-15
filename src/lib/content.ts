@@ -9,6 +9,7 @@ import { siteUrl, solutions } from "@/data/site";
 import { imageHtml, imageSrc, imageData } from "./image-urls.mjs";
 import { tunnelPage } from "@/data/tunnel-automation";
 import { solarProducts } from "@/data/solar-products";
+import { normalizePageLinks, pageHref } from "./page-urls";
 type SourcePresentation = {
   images: { src: string; alt: string; width?: number; height?: number; unavailable?: boolean }[];
   subtitle?: string;
@@ -29,10 +30,14 @@ export const pages = rawPages.map((page) => ({
   ...page,
   heading: (sourceHeadings as Record<string, { primary: string }>)[page.slug].primary,
   html: imageHtml(retainedPresentation(page.slug) + page.html),
-})).concat(tunnelPage, solarProducts);
+})).concat(tunnelPage, solarProducts).map(page => ({
+  ...page,
+  url: pageHref(page.url),
+  html: normalizePageLinks(page.html),
+}));
 export const blogs = rawBlogs.map((blog) => ({
   ...blog,
-  html: imageHtml(blog.html),
+  html: normalizePageLinks(imageHtml(blog.html)),
 }));
 export function getBlogExcerpt(blog: (typeof blogs)[number]) {
   const text = blog.description

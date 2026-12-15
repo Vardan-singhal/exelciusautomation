@@ -9,7 +9,7 @@ export function equipmentLinks(slug: string, related: RelatedPage[]) {
   const category = categories.find(category => category.id === group);
   const links = new Map<string, { slug: string; href: string; label: string }>();
   for (const item of category?.sidebarItems || []) {
-    if (item.slug !== slug) links.set(item.slug, { slug: item.slug, href: "/" + item.slug, label: item.label });
+    if (item.slug !== slug) links.set(item.slug, { slug: item.slug, href: "/" + item.slug.toLowerCase(), label: item.label });
   }
   for (const page of related) {
     if (page.slug !== slug && !links.has(page.slug)) links.set(page.slug, { slug: page.slug, href: page.url, label: page.heading });

@@ -158,8 +158,8 @@ export function Footer() {
           </div>
           <div>
             <h3>Products</h3>
-            <Link href="/Programmable-Logic-Controllers">Industrial Automation</Link>
-            <Link href="/MS-Poles">Infrastructure Solutions</Link>
+            <Link href="/programmable-logic-controllers">Industrial Automation</Link>
+            <Link href="/ms-poles">Infrastructure Solutions</Link>
             <Link href="/ups">Electrical Solutions</Link>
             <Link href="/field-instruments">Field Instruments</Link>
             <Link href="/highway-electrical-automation-service-providers">Highway Solutions</Link>

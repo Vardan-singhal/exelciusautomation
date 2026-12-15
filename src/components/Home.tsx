@@ -227,7 +227,7 @@ export default function Home() {
       <section className="section container home-blog-section">
         <div className="section-heading-row"><div className="section-heading"><span className="eyebrow">ENGINEERING KNOWLEDGE</span><h3 className="section-title">Our Blogs</h3></div><Link href="/blogs" className="text-link">View All Blogs</Link></div>
         <div className="blog-grid source-home-blogs" tabIndex={0} aria-label="Latest blogs; scroll to explore all eight posts">{latestBlogs.map((blog) => (
-          <Link className="blog-card" href={"/" + blog.slug} key={blog.slug}>
+          <Link className="blog-card" href={"/" + blog.slug.toLowerCase()} key={blog.slug}>
             <div className="blog-image"><Image src={blog.image} alt={blog.title} fill sizes="(max-width:760px) 100vw,33vw" /></div>
             <h4>{blog.title}</h4><p className="blog-excerpt">{getBlogExcerpt(blog)}</p><time dateTime={blog.blog_date}>{blog.blog_date}</time><span className="text-link">Read Blog</span>
           </Link>

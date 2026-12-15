@@ -293,7 +293,7 @@ export function BlogsPage() {
           {[...blogs]
             .sort((a, b) => b.blog_date.localeCompare(a.blog_date) || Number(b.id) - Number(a.id))
             .map((b) => (
-              <Link className="blog-card" href={"/" + b.slug} key={b.slug}>
+              <Link className="blog-card" href={"/" + b.slug.toLowerCase()} key={b.slug}>
                 {b.image && (
                   <div className="blog-image">
                     <Image

@@ -12,6 +12,7 @@ import { tunnelSystems } from "@/data/tunnel-automation";
 import { highwayProducts } from "@/data/highway-products";
 import { electricalProducts } from "@/data/electrical-products";
 import { solarProducts } from "@/data/solar-products";
+import { pageHref } from "@/lib/page-urls";
 import "./Solutions.css";
 
 const digitalProducts = ["Condition Monitoring", "Device Verification", "Smarter Maintenance"];
@@ -53,7 +54,7 @@ export default function SolutionPage({ solution }: { solution: (typeof solutions
               <h2 id="solar-product-links-heading">{solarNavigation.title}</h2>
               <div className="solution-product-grid">
                 {solarNavigation.items.map(item => (
-                  <Link className="solution-product" key={item.slug} href={"/" + item.slug}>{item.label}</Link>
+                  <Link className="solution-product" key={item.slug} href={"/" + item.slug.toLowerCase()}>{item.label}</Link>
                 ))}
               </div>
             </nav>
@@ -64,7 +65,7 @@ export default function SolutionPage({ solution }: { solution: (typeof solutions
           <h2 id="solution-navigation-heading">{isIndustrial ? solution.title : isTunnel ? "Tunnel Systems" : "Products & Systems"}</h2>
           <p>{isIndustrial ? "Explore the products and system of industrial automation." : `Explore our ${solution.title.toLowerCase()} range.`}</p>
           <nav aria-label={`${solution.title} products and systems`}>
-            {isSolar && <ul>{solarProducts.map(product => <li key={product.slug}><Link href={product.url}>{product.heading}</Link></li>)}</ul>}
+            {isSolar && <ul>{solarProducts.map(product => <li key={product.slug}><Link href={pageHref(product.url)}>{product.heading}</Link></li>)}</ul>}
             {isTunnel && <ul>{tunnelSystems.map(system => <li key={system.id}><Link href={"#" + system.id}>{system.title}</Link></li>)}</ul>}
             {sidebarGroups.map(category => (
               <div className="solution-navigation-group" key={category.id}>
@@ -72,7 +73,7 @@ export default function SolutionPage({ solution }: { solution: (typeof solutions
                 <ul>
                   {category.items.map(item => (
                     <li key={item.slug}>
-                      <Link href={"/" + (isIndustrial ? item.slug.toLowerCase() : item.slug)}>{item.label}</Link>
+                      <Link href={"/" + item.slug.toLowerCase()}>{item.label}</Link>
                     </li>
                   ))}
                 </ul>
@@ -92,7 +93,7 @@ export default function SolutionPage({ solution }: { solution: (typeof solutions
             {isHighway && <div className="solution-navigation-group">
               <h3>Highway Products &amp; Installation</h3>
               <ul>{highwayProducts.map(item => <li key={item.label}>
-                {item.href ? <Link href={item.href}>{item.label}</Link> : <span className="solution-navigation-item">{item.label}</span>}
+                {item.href ? <Link href={pageHref(item.href)}>{item.label}</Link> : <span className="solution-navigation-item">{item.label}</span>}
               </li>)}</ul>
             </div>}
           </nav>
