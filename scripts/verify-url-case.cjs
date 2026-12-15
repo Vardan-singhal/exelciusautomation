@@ -6,10 +6,10 @@ const assert = require('node:assert/strict');
 const ts = require('typescript');
 globalThis.AsyncLocalStorage ??= require('node:async_hooks').AsyncLocalStorage;
 const { NextRequest } = require('next/server');
-const { unstable_doesMiddlewareMatch } = require('next/experimental/testing/server');
+const { unstable_doesMiddlewareMatch, unstable_getResponseFromNextConfig } = require('next/experimental/testing/server');
 
 // Exercise the actual TypeScript modules without starting a Next.js server.
-function loadTypeScript(filename, env = {}) {
+function loadTypeScript(filename) {
   const absolute = path.resolve(filename);
   const localRequire = createRequire(absolute);
   const mod = { exports: {} };
@@ -27,7 +27,7 @@ function loadTypeScript(filename, env = {}) {
     }
     return localRequire(name);
   }
-  vm.runInNewContext('(function(require,module,exports){' + code + '\n})', { URL, process: { env } })(resolve, mod, mod.exports);
+  vm.runInNewContext('(function(require,module,exports){' + code + '\n})', { URL })(resolve, mod, mod.exports);
   return mod.exports;
 }
 const { proxy, config } = loadTypeScript('src/proxy.ts');
@@ -70,23 +70,30 @@ for (const asset of ['/images/new_banners/hero%20section%20-2.png.webp', '/image
   assert.equal(proxy(new NextRequest(origin + asset)).headers.get('location'), null, 'Preserve asset/API path: ' + asset);
 }
 for (const asset of ['/images/banner/test.webp', '/_next/static/Test.js', '/api/Test']) assert.equal(matched(asset), false);
-const { proxy: wwwProxy } = loadTypeScript('src/proxy.ts', { REDIRECT_TO_WWW: 'true' });
-const wwwOrigin = 'https://www.exelciusautomation.com';
-for (const alias of [origin, 'https://exelciusautomation.com']) {
-  for (const [from, to] of [
-    ['/', '/'],
-    ['/lithium-ion-battery-manufacturers-in-india', '/lithium-ion-battery-manufacturers-in-india'],
-    ['/SCADA?ref=Email', '/scada?ref=Email'],
-  ]) {
-    assert.ok(matched(alias + from));
-    const response = wwwProxy(new NextRequest(alias + from));
+
+async function checkProductionHost() {
+  const nextConfig = loadTypeScript('next.config.ts').default;
+  const { pageHref, siteUrl } = loadTypeScript('src/lib/page-urls.ts');
+  for (const path of ['/', '/lithium-ion-battery-manufacturers-in-india', '/gallery?view=projects&ref=Email']) {
+    const response = await unstable_getResponseFromNextConfig({
+      url: 'https://exelciusautomation.com' + path,
+      nextConfig,
+    });
     assert.equal(response.status, 308);
-    assert.equal(response.headers.get('location'), wwwOrigin + to);
-    assert.equal(wwwProxy(new NextRequest(wwwOrigin + to)).headers.get('location'), null);
+    assert.equal(response.headers.get('location'), siteUrl + path);
   }
-  assert.equal(wwwProxy(new NextRequest(alias + '/blog.php?slug=SCADA')).headers.get('location'), null);
+  for (const host of [siteUrl, origin, 'http://localhost:3000']) {
+    const response = await unstable_getResponseFromNextConfig({ url: host + '/scada', nextConfig });
+    assert.equal(response.headers.get('location'), null, host);
+  }
+  assert.equal(pageHref('http://exelciusautomation.com/'), siteUrl + '/');
+  assert.equal(pageHref('https://exelciusautomation.com/SCADA/?ref=Email#Specs'), siteUrl + '/scada?ref=Email#Specs');
+  assert.equal(pageHref(origin + '/SCADA'), origin + '/scada');
+  console.log('Production www redirects and same-site page URLs verified.');
 }
-assert.equal(proxy(new NextRequest(origin + '/')).headers.get('location'), null);
-assert.equal(wwwProxy(new NextRequest('http://localhost:3000/scada')).headers.get('location'), null);
-assert.equal(wwwProxy(new NextRequest('http://localhost:3000/scada', { headers: { host: 'exelciusautomation.com' } })).headers.get('location'), wwwOrigin + '/scada');
+
+checkProductionHost().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
 console.log(`Case-insensitive routing checks passed for ${checked} pages/blogs, PHP aliases, query strings, encoded paths, canonical URLs, asset exclusions and redirect-loop prevention.`);

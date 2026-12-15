@@ -74,7 +74,7 @@ export default function Header() {
         <Link href="/" className="brand" aria-label="Exelcius Automation home">
           <Image
             src="/images/logo/logo.webp"
-            alt="Exelcius Automation"
+            alt="Exelcius Automation Logo"
             width={106}
             height={76}
             priority

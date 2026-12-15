@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import EnquiryProvider from "@/components/EnquiryProvider";
 import NavigationScroll from "@/components/NavigationScroll";
 import { imageSrc } from "@/lib/image-urls.mjs";
+import { siteUrl } from "@/lib/page-urls";
 import { Footer } from "@/components/Common";
 import "./brand-theme.css";
 import "./globals.css";
@@ -12,7 +13,7 @@ import "@/components/SourceHeadings.css";
 import "@/components/CategoryNavigation.css";
 import "./alignment.css";
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.exelciusautomation.com"),
+  metadataBase: new URL(siteUrl),
   icons: { icon: { url: imageSrc("/images/favicon.ico"), type: "image/webp" } },
 };
 const roboto = localFont({

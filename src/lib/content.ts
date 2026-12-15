@@ -77,7 +77,7 @@ export function getCanonical(slug: string, blogQuery = false) {
     siteUrl,
   );
   canonical.pathname = canonical.pathname.toLowerCase();
-  return canonical.href;
+  return pageHref(canonical.href);
 }
 export function getMetadata(slug: string, blogQuery = false): Metadata {
   if (slug === "sitemap.html")
@@ -118,7 +118,7 @@ export function getMetadata(slug: string, blogQuery = false): Metadata {
             title: og["og:title"] || config?.og_title || title,
             description:
               og["og:description"] || config?.og_description || undefined,
-            url: og["og:url"] || canonical,
+            url: og["og:url"] ? pageHref(og["og:url"]) : canonical,
             type: og["og:type"] === "article" ? "article" : "website",
             images: og["og:image"]
               ? [imageSrc(og["og:image"])]

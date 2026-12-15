@@ -128,7 +128,7 @@ export function Footer() {
             <Link href="/" aria-label="Exelcius Automation home">
               <Image
                 src="/images/logo/logo.webp"
-                alt="Exelcius Automation"
+                alt="logo"
                 width={100}
                 height={76}
               />

@@ -1,10 +1,18 @@
 import type { NextConfig } from "next";
+import { siteUrl } from "./src/lib/page-urls";
+
 const config: NextConfig = {
   trailingSlash: false,
   skipTrailingSlashRedirect: true,
   poweredByHeader: false,
   async redirects() {
     return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "exelciusautomation\\.com" }],
+        destination: siteUrl + "/:path*",
+        permanent: true,
+      },
       { source: "/index.php", destination: "/", statusCode: 301 },
       { source: "/:path+/", destination: "/:path+", statusCode: 301 },
       {

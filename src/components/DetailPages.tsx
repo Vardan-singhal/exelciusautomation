@@ -130,7 +130,7 @@ export function AboutPage() {
         <div className="about-photo">
           <Image
             src="/images/gallery-img/8.jpg"
-            alt="The Exelcius Automation team"
+            alt="Exelcius Team Celebration"
             fill
             sizes="(max-width:760px) 100vw, 45vw"
           />
@@ -388,12 +388,12 @@ export function GalleryPage({
                 <Image
                   src={p.image}
                   alt={
-                    p.name +
-                    (p.id === "tunnel-systems"
-                      ? " — indicative technical screen"
-                      : p.id === "hindalco"
-                        ? " — testimonial portrait"
-                        : " — source photograph")
+                    p.id === "hindalco"
+                      ? "Ravi Kumar Gupta"
+                      : p.name +
+                        (p.id === "tunnel-systems"
+                          ? " — indicative technical screen"
+                          : " — source photograph")
                   }
                   width={800}
                   height={650}
@@ -466,9 +466,9 @@ export function GalleryPage({
                       "Company premises",
                       "Electrical panel assembly",
                       "Control panels in the workshop",
-                      "Exelcius team gathering",
-                      "Company team photograph",
-                      "Exelcius team at the office",
+                      "Exelcius Team Celebration",
+                      "Exelcius Team Celebration",
+                      "Exelcius Team Moment",
                     ][i]
                   }
                   width={700}
