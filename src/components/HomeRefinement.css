@@ -88,7 +88,13 @@ body:has(.home-experience) .mega { background:var(--ex-brand);color:var(--ex-whi
 
 /* Capabilities and credibility share a compact band. */
 .home-experience .services-overview,.home-experience .trust-strip { background:var(--ex-brand);color:var(--ex-white);border:0; }
-.home-experience .services-overview .section-title { color:var(--ex-white); }
+.home-experience .services-overview-heading { align-items:start; }
+.home-experience .services-overview-heading>* { flex:1;min-width:0; }
+.home-experience .services-overview-heading .eyebrow { font-size:clamp(.875rem, 1.6vw, 1.25rem);font-weight:600;letter-spacing:normal; }
+.home-experience .services-overview-heading .section-title {
+  max-width:24ch;color:var(--ex-white);font-size:clamp(1.875rem, 3.2vw, 2.5rem);font-weight:600;line-height:1.32;letter-spacing:normal;
+}
+.home-experience .services-overview-heading>p { max-width:none;color:var(--ex-white);font-size:clamp(1.125rem, 1.9vw, 1.5rem);line-height:1.4; }
 .home-experience .services-overview-viewport { overflow:visible; }
 .home-experience .services-overview-track { width:100%;display:block;animation:none; }
 .home-experience .services-overview-group { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:0; }

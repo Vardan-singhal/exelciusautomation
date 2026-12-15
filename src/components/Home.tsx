@@ -24,25 +24,23 @@ export default function Home() {
         <div className="container">
           <div className="services-overview-heading">
             <div className="section-heading">
-              <span className="eyebrow">WHAT WE DO</span>
-              <h2 className="section-title" id="services-overview-heading">Our Engineering Expertise</h2>
+              <span className="eyebrow">OUR ENGINEERING EXPERTISE</span>
+              <h1 className="section-title" id="services-overview-heading">Electrical &amp; Automation Solutions for Industries and Infrastructure</h1>
             </div>
-            <p>Connected engineering services for industrial operations, essential infrastructure and reliable energy systems.</p>
+            <p>Exelcius Automation is a trusted industrial and electrical automation company, providing highway electrical automation services, integrated engineering solutions, intelligent control systems and reliable solar solutions across India.</p>
           </div>
-          <div className="services-overview-viewport" aria-label="Services overview carousel; hover to pause">
+          <div className="services-overview-viewport">
             <div className="services-overview-track">
-              {[false, true].map((duplicate) => (
-                <div className="services-overview-group" key={duplicate ? "duplicate" : "original"} aria-hidden={duplicate || undefined} inert={duplicate ? true : undefined}>
-                  {solutions.map((service, index) => (
-                    <Link className="services-overview-card" href={service.href} key={service.href}>
-                      <span className="services-overview-number">{String(index + 1).padStart(2, "0")}</span>
-                      <h3>{service.title}</h3>
-                      <p>{service.description}</p>
-                      <span className="services-overview-link">Explore service <ArrowUpRight size={18} aria-hidden="true" /></span>
-                    </Link>
-                  ))}
-                </div>
-              ))}
+              <div className="services-overview-group">
+                {solutions.map((service, index) => (
+                  <Link className="services-overview-card" href={service.href} key={service.href}>
+                    <span className="services-overview-number">{String(index + 1).padStart(2, "0")}</span>
+                    <h3>{service.title}</h3>
+                    <p>{service.description}</p>
+                    <span className="services-overview-link">Explore service <ArrowUpRight size={18} aria-hidden="true" /></span>
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
         </div>
