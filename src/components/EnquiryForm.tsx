@@ -1,12 +1,15 @@
 ﻿"use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { whatsapp } from "@/data/site";
 import { categories } from "@/data/category-navigation.json";
 import { enquiryEmail } from "@/lib/enquiry";
 
-export default function EnquiryForm({ id = "enquiry", compact = false }: { id?: string; compact?: boolean }) {
+export default function EnquiryForm({ id = "enquiry", compact = false, settings }: { id?: string; compact?: boolean; settings?: { email: string; whatsapp: string; online: boolean } }) {
   const [draft, setDraft] = useState("");
   const [error, setError] = useState("");
+  const [saved, setSaved] = useState(false);
+  const [pending, setPending] = useState(false);
+  const requestId = useRef("");
   const messageField = <label className="full">
     Message <span>*</span>
     <textarea name="message" rows={compact ? 3 : 4} required maxLength={5000} placeholder="Tell us about your requirements" />
@@ -40,19 +43,37 @@ export default function EnquiryForm({ id = "enquiry", compact = false }: { id?: 
       id={id}
       className={`enquiry-form${compact ? " is-compact" : ""}`}
       aria-labelledby={`${id}-heading`}
-      onChange={() => { setDraft(""); setError(""); }}
+      onChange={() => { setDraft(""); setError(""); setSaved(false); requestId.current = ""; }}
       onInvalidCapture={event => {
         const disclosure = (event.target as HTMLElement).closest('details');
         if (disclosure) disclosure.open = true;
       }}
-      onSubmit={(event) => {
+      onSubmit={async (event) => {
         event.preventDefault();
+        const data = new FormData(event.currentTarget);
         try {
-          setDraft(enquiryEmail(new FormData(event.currentTarget), window.location.href));
+          setDraft(enquiryEmail(data, window.location.href, settings?.email));
           setError("");
         } catch {
           setDraft("");
           setError("We couldn't prepare the email draft. Please try again or contact us on WhatsApp.");
+          return;
+        }
+        if (settings?.online) {
+          requestId.current ||= crypto.randomUUID();
+          data.set("kind", "inquiry");
+          data.set("source", window.location.pathname);
+          data.set("requestId", requestId.current);
+          setPending(true);
+          try {
+            const result = await fetch("/api/submissions", { method: "POST", body: data });
+            if (!result.ok) throw new Error();
+            setSaved(true);
+          } catch {
+            setError("The online enquiry could not be saved. You can still send the email draft.");
+          } finally {
+            setPending(false);
+          }
         }
       }}
     >
@@ -72,12 +93,13 @@ export default function EnquiryForm({ id = "enquiry", compact = false }: { id?: 
         {compact ? <>{messageField}<details className="additional-enquiry-fields full"><summary>Additional project details (optional)</summary><div className="form-grid">{additionalFields}</div></details></> : <>{additionalFields}{messageField}</>}
       </div>
       <p className="form-note">
-        Prepare your enquiry, then open the email draft to review and send.
-        You can also <a href={whatsapp}>enquire on WhatsApp</a>.
+        {settings?.online ? "Submit your enquiry online or use the email draft if online submission is unavailable. " : "Prepare your enquiry, then open the email draft to review and send. "}
+        You can also <a href={settings?.whatsapp || whatsapp}>enquire on WhatsApp</a>.
       </p>
-      <button className="button" type="submit">Prepare Enquiry Email</button>
+      <button className="button" type="submit" disabled={pending}>{pending ? "Saving enquiry…" : settings?.online ? "Submit Enquiry" : "Prepare Enquiry Email"}</button>
       {error && <p role="alert">{error}</p>}
-      {draft && (
+      {saved && <p role="status">Your enquiry was submitted.</p>}
+      {draft && !saved && (
         <div className="draft-ready" role="status">
           <strong>Your email draft is ready.</strong>
           <p>Open it in your email app, review your details and send it to our team.</p>

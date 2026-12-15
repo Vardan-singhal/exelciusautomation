@@ -3,6 +3,8 @@ import Link from "next/link";
 import { EnquiryButton } from "./EnquiryProvider";
 import ClientSlider from "./ClientSlider";
 import { getSchemas } from "@/lib/content";
+import { publicContact } from "@/lib/admin/content";
+import { enquiryWhatsApp } from "@/lib/enquiry";
 export function SourceFAQs({ slug }: { slug: string }) {
   const faqs = getSchemas(slug)
     .filter((s) => s["@type"] === "FAQPage")
@@ -39,12 +41,7 @@ import {
   MessageCircle,
   Phone,
 } from "lucide-react";
-import {
-  advantages,
-  contact,
-  phone,
-  whatsapp,
-} from "@/data/site";
+import { advantages } from "@/data/site";
 export function SectionHeading({
   label,
   title,
@@ -64,7 +61,9 @@ export function SectionHeading({
     </div>
   );
 }
-export function EnquiryCTA() {
+export async function EnquiryCTA() {
+  const settings = await publicContact();
+  const phone = settings.phone_primary.replace(/[^+\d]/g, "");
   return (
     <section className="enquiry-cta">
       <div className="container cta-inner">
@@ -119,7 +118,10 @@ export function Advantages() {
     </section>
   );
 }
-export function Footer() {
+export async function Footer() {
+  const contact = await publicContact();
+  const phone = contact.phone_primary.replace(/[^+\d]/g, "");
+  const whatsapp = enquiryWhatsApp(contact.whatsapp_number);
   return (
     <>
       <footer className="footer">
@@ -226,6 +228,7 @@ export function PageHero({
   label,
   title,
   text,
+  descriptionHtml,
   image,
   banner,
   hideBreadcrumbs = false,
@@ -234,11 +237,15 @@ export function PageHero({
   label: string;
   title: string;
   text?: string;
+  descriptionHtml?: string;
   image?: string;
   banner?: string;
   hideBreadcrumbs?: boolean;
   titleAs?: "h1" | "p";
 }) {
+  const description = descriptionHtml
+    ? <div className="legacy-content page-hero-description" dangerouslySetInnerHTML={{ __html: descriptionHtml }} />
+    : text && <p>{text}</p>;
   const breadcrumbs = !hideBreadcrumbs && (
     <div className="breadcrumbs">
       <Link href="/">Home</Link>
@@ -264,8 +271,9 @@ export function PageHero({
             <div className="page-banner-accessible-copy">
               <span className="eyebrow">{label}</span>
               <Title className="page-hero-title">{title}</Title>
-              {text && <p>{text}</p>}
+              {!descriptionHtml && description}
             </div>
+            {descriptionHtml && description}
           </div>
         </div>
       </section>
@@ -277,7 +285,7 @@ export function PageHero({
         {breadcrumbs}
         <span className="eyebrow">{label}</span>
         <Title className="page-hero-title">{title}</Title>
-        {text && <p>{text}</p>}
+        {description}
       </div>
     </section>
   );

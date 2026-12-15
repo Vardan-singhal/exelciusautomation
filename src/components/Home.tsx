@@ -5,7 +5,9 @@ import { ArrowRight, ArrowUpRight, CircleCheck, Cpu, Layers, Network, Settings, 
 import { solutions, projects } from "@/data/site";
 import home from "@/data/home-content.json";
 import testimonials from "@/data/testimonials.json";
-import { blogs, getBlogExcerpt } from "@/lib/content";
+import { getBlogExcerpt } from "@/lib/content";
+import { publicBlogs } from "@/lib/admin/content";
+import { normalizePageLinks } from "@/lib/page-urls";
 import { ClientLogoStrip, EnquiryCTA, SourceFAQs } from "./Common";
 import HeroMedia from "./HeroMedia";
 import CertificatesSection from "./CertificatesSection";
@@ -14,8 +16,8 @@ import HomeProjectCarousel from "./HomeProjectCarousel";
 import "./HomeDesignTokens.css";
 import "./HomeRefinement.css";
 
-export default function Home() {
-  const latestBlogs = [...blogs].sort((a, b) => b.blog_date.localeCompare(a.blog_date) || Number(b.id) - Number(a.id)).slice(0, 8);
+export default async function Home({ fields }: { fields?: Record<string, string> }) {
+  const latestBlogs = [...await publicBlogs()].sort((a, b) => b.blog_date.localeCompare(a.blog_date) || Number(b.id) - Number(a.id)).slice(0, 8);
   return (
     <div className="home-experience">
       <HomeExperience />
@@ -25,10 +27,11 @@ export default function Home() {
           <div className="services-overview-heading">
             <div className="section-heading">
               <span className="eyebrow">OUR ENGINEERING EXPERTISE</span>
-              <h1 className="section-title" id="services-overview-heading">Electrical &amp; Automation Solutions for Industries and Infrastructure</h1>
+              <h1 className="section-title" id="services-overview-heading">{fields?.heading || "Electrical & Automation Solutions for Industries and Infrastructure"}</h1>
             </div>
-            <p>Exelcius Automation is a trusted industrial and electrical automation company, providing highway electrical automation services, integrated engineering solutions, intelligent control systems and reliable solar solutions across India.</p>
+            <p>{fields?.subtitle || "Exelcius Automation is a trusted industrial and electrical automation company, providing highway electrical automation services, integrated engineering solutions, intelligent control systems and reliable solar solutions across India."}</p>
           </div>
+          {fields?.content && <div className="legacy-content" dangerouslySetInnerHTML={{ __html: normalizePageLinks(fields.content) }} />}
           <div className="services-overview-viewport">
             <div className="services-overview-track">
               <div className="services-overview-group">

@@ -17,13 +17,13 @@ import "./Solutions.css";
 
 const digitalProducts = ["Condition Monitoring", "Device Verification", "Smarter Maintenance"];
 
-export default function SolutionPage({ solution }: { solution: (typeof solutions)[number] }) {
+export default function SolutionPage({ solution, page, fields }: { solution: (typeof solutions)[number]; page?: NonNullable<ReturnType<typeof findPage>>; fields?: Record<string, string> }) {
   const idx = solutions.indexOf(solution);
   const isIndustrial = solution.href === "/industrial-automation-service-providers";
   const isTunnel = solution.href === "/tunnel-automation";
   const isHighway = solution.href === "/highway-electrical-automation-service-providers";
   const isSolar = solution.href === "/solar-solution-providers";
-  const p = findPage(solution.href.slice(1))!;
+  const p = page ?? findPage(solution.href.slice(1))!;
   const relevantProjects = projects.filter(project => isTunnel ? project.id === "tunnel-systems" : project.solution === idx);
   const navigationGroups = categories.filter(category => solution.groups.includes(category.id));
   const solarNavigation = isSolar
@@ -32,20 +32,20 @@ export default function SolutionPage({ solution }: { solution: (typeof solutions
   const sidebarGroups = isSolar ? [] : navigationGroups;
   return (
     <SolutionReveal variant={idx}>
-      <PageHero label="OUR SOLUTIONS" banner={isHighway ? undefined : pageBanners[solution.href]}
+      <PageHero label="OUR SOLUTIONS" banner={fields?.banner_image || (isHighway ? undefined : pageBanners[solution.href])}
         image={isHighway ? solution.cardImage : undefined} title={p.heading}
-        titleAs={/<h1\b/i.test(p.html) ? "p" : "h1"} text={solution.description} />
+        titleAs={/<h1\b/i.test(p.html) ? "p" : "h1"} text={fields?.subtitle || solution.description} />
       <div className="container solution-body-layout">
         <div className="solution-primary">
           <section className="solution-overview" data-solution-reveal>
             <div className="solution-overview-grid">
               <div className="solution-overview-copy">
                 <SectionHeading label="ENGINEERED AROUND YOUR REQUIREMENTS" title={solution.short} />
-                <ul className="capability-list">{solution.capabilities.map(capability => <li key={capability}>{capability}</li>)}</ul>
+                <ul className="capability-list">{(fields?.features?.split(/\r?\n/).filter(Boolean) || solution.capabilities).map(capability => <li key={capability}>{capability}</li>)}</ul>
                 <EnquiryButton className="button">Discuss Your Project</EnquiryButton>
               </div>
               <div className="solution-overview-image">
-                <Image src={solution.image} alt={solution.title + " equipment"} fill sizes="(max-width: 760px) 100vw, (max-width: 1100px) 55vw, 400px" />
+                <Image src={fields?.product_image || solution.image} alt={solution.title + " equipment"} fill sizes="(max-width: 760px) 100vw, (max-width: 1100px) 55vw, 400px" />
               </div>
             </div>
           </section>

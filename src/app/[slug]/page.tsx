@@ -13,51 +13,53 @@ import { solutions } from "@/data/site";
 import {
   findPage,
   findBlog,
-  getCanonical,
-  getMetadata,
   getSchemas,
   jsonLd,
-  pages,
-  blogs,
 } from "@/lib/content";
+import { blogView, managedCanonical, managedMetadata, managedSchema, pageView, publicBlogs, publicContent, publicPages } from "@/lib/admin/content";
 import Link from "next/link";
 import Home from "@/components/Home";
 type Props = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ slug?: string; project?: string; view?: string }>;
 };
-export async function generateMetadata({ params, searchParams }: Props) {
+async function resolveRoute({ params, searchParams }: Props) {
   let { slug } = await params;
   const query = await searchParams;
   if (slug.toLowerCase() === "blog.php" && query.slug !== undefined) notFound();
   slug = slug.replace(/\.php$/i, "");
   const blogQuery = slug === "blog" && !!query.slug;
   const homeQuery = slug === "page" && (!query.slug || query.slug === "index");
-  if (["blog", "page"].includes(slug) && query.slug) slug = query.slug;
+  if (["blog", "page"].includes(slug) && typeof query.slug === "string" && query.slug) slug = query.slug;
   if (homeQuery) slug = "";
   slug = findPage(slug)?.slug || findBlog(slug)?.slug || slug;
-  return getMetadata(slug, blogQuery);
+  const pageRecord = blogQuery ? undefined : await publicContent("page", slug);
+  const page = blogQuery ? undefined : pageView(slug, pageRecord);
+  const blogRecord = !page && !pageRecord ? await publicContent("blog", slug) : undefined;
+  const blog = !page && !pageRecord ? blogView(slug, blogRecord) : undefined;
+  const record = pageRecord ?? blogRecord;
+  if (record && record.status !== "published") notFound();
+  return { slug, query, blogQuery, page, blog, record };
 }
-export default async function Page({ params, searchParams }: Props) {
-  let { slug } = await params;
-  const query = await searchParams;
-  if (slug.toLowerCase() === "blog.php" && query.slug !== undefined) notFound();
-  slug = slug.replace(/\.php$/i, "");
-  const blogQuery = slug === "blog" && !!query.slug;
-  const homeQuery = slug === "page" && (!query.slug || query.slug === "index");
-  if (["blog", "page"].includes(slug) && query.slug) slug = query.slug;
-  if (homeQuery) slug = "";
-  slug = findPage(slug)?.slug || findBlog(slug)?.slug || slug;
+export async function generateMetadata(props: Props) {
+  const { slug, blogQuery, record } = await resolveRoute(props);
+  return managedMetadata(slug, blogQuery, record);
+}
+
+export default async function Page(props: Props) {
+  const { slug, query, blogQuery, page, blog, record } = await resolveRoute(props);
+  const fields = record?.fields;
   let content;
-  if (!slug) content = <Home />;
-  else if (blogQuery && findBlog(slug)) content = <BlogPage slug={slug} />;
-  else if (slug === "about-us") content = <AboutPage />;
-  else if (slug === "contact") content = <ContactPage />;
-  else if (slug === "career") content = <CareerPage />;
-  else if (slug === "blogs") content = <BlogsPage />;
+  if (!slug) content = <Home fields={fields} />;
+  else if (blogQuery && blog) content = <BlogPage slug={slug} blog={blog} />;
+  else if (slug === "about-us") content = <AboutPage page={page} fields={fields} />;
+  else if (slug === "contact") content = <ContactPage page={page} fields={fields} />;
+  else if (slug === "career") content = <CareerPage page={page} fields={fields} />;
+  else if (slug === "blogs") content = <BlogsPage page={page} fields={fields} />;
   else if (slug === "gallery")
-    content = <GalleryPage project={query.project} view={query.view} />;
-  else if (slug === "sitemap.html")
+    content = <GalleryPage project={query.project} view={query.view} page={page} fields={fields} />;
+  else if (slug === "sitemap.html") {
+    const [pages, blogs] = await Promise.all([publicPages(), publicBlogs()]);
     content = (
       <section className="section container">
         <h1>Website sitemap</h1>
@@ -75,15 +77,16 @@ export default async function Page({ params, searchParams }: Props) {
         </div>
       </section>
     );
-  else {
+  } else {
     const solution = solutions.find((s) => s.href === "/" + slug);
-    if (solution) content = <SolutionPage solution={solution} />;
-    else if (findPage(slug)) content = <ProductPage slug={slug} />;
-    else if (findBlog(slug)) content = <BlogPage slug={slug} />;
+    if (solution) content = <SolutionPage solution={solution} page={page} fields={fields} />;
+    else if (page) content = <ProductPage slug={slug} page={page} fields={fields} />;
+    else if (blog) content = <BlogPage slug={slug} blog={blog} />;
     else notFound();
   }
   const schemas = blogQuery ? [] : getSchemas(slug);
-  const blog = blogQuery || !findPage(slug) ? findBlog(slug) : undefined;
+  const schema = managedSchema(slug, record);
+  if (schema) schemas.push(schema);
   if (blog && !schemas.some((s) => s["@type"] === "Article"))
     schemas.push({
       "@context": "https://schema.org",
@@ -98,7 +101,7 @@ export default async function Page({ params, searchParams }: Props) {
     });
   return (
     <>
-      <link rel="canonical" href={getCanonical(slug, blogQuery)} />
+      <link rel="canonical" href={managedCanonical(slug, blogQuery, record)} />
       {schemas.map((s, i) => (
         <script
           key={i}

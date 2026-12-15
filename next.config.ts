@@ -25,7 +25,7 @@ const config: NextConfig = {
   },
   images: { formats: ["image/webp"], unoptimized: true },
   async rewrites() {
-    return [
+    const assets = [
       {
         source: "/images/certificate/3.pdf",
         destination: "/images/certificate/certificate3.pdf",
@@ -37,6 +37,11 @@ const config: NextConfig = {
         destination: "/:imagePath.webp",
       },
     ];
+    return {
+      beforeFiles: [{ source: "/sitemap.xml", destination: "/managed-sitemap.xml" }],
+      afterFiles: assets,
+      fallback: [],
+    };
   },
 };
 export default config;

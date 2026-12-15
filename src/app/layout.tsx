@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Suspense } from "react";
 import Header from "@/components/Header";
-import EnquiryProvider from "@/components/EnquiryProvider";
+import SiteFrame from "@/components/SiteFrame";
 import NavigationScroll from "@/components/NavigationScroll";
 import { imageSrc } from "@/lib/image-urls.mjs";
 import { siteUrl } from "@/lib/page-urls";
 import { Footer } from "@/components/Common";
+import { publicContact, publicNavigation } from "@/lib/admin/content";
+import { databaseConfigured } from "@/lib/admin/db";
+import { enquiryWhatsApp } from "@/lib/enquiry";
 import "./brand-theme.css";
 import "./globals.css";
 import "@/components/SourceHeadings.css";
@@ -22,25 +25,20 @@ const roboto = localFont({
   display: "swap",
   variable: "--font-roboto",
 });
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const [contact, extraLinks] = await Promise.all([publicContact(), publicNavigation()]);
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body className={roboto.variable}>
-        <a className="skip-link" href="#main-content">
-          Skip to content
-        </a>
-        <EnquiryProvider>
-          <Header />
-          <main id="main-content">{children}</main>
-          <Suspense fallback={null}>
-            <NavigationScroll />
-          </Suspense>
-          <Footer />
-        </EnquiryProvider>
+        <SiteFrame header={<Header extraLinks={extraLinks} />} footer={<Footer />}
+          scroll={<Suspense fallback={null}><NavigationScroll /></Suspense>}
+          enquiry={{ email: contact.email_sales, whatsapp: enquiryWhatsApp(contact.whatsapp_number), online: databaseConfigured() }}>
+          {children}
+        </SiteFrame>
       </body>
     </html>
   );

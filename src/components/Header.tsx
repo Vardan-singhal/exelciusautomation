@@ -6,7 +6,7 @@ import { EnquiryButton } from "./EnquiryProvider";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import CategoryNavigation from "./CategoryNavigation";
-export default function Header() {
+export default function Header({ extraLinks = [] }: { extraLinks?: { href: string; label: string }[] }) {
   const [mobile, setMobile] = useState(false),
     [mega, setMega] = useState<"closed" | "hover" | "click">("closed");
   const solutionsOpen = mega !== "closed";
@@ -132,6 +132,7 @@ export default function Header() {
           <Link href="/gallery">Gallery</Link>
           <Link href="/blogs">Blogs</Link>
           <Link href="/contact">Contact</Link>
+          {extraLinks.filter(link => !["/about-us", "/gallery", "/blogs", "/contact"].includes(link.href)).map(link => <Link key={link.href} href={link.href}>{link.label}</Link>)}
         </nav>
         <EnquiryButton className="button header-cta">
           Discuss Your Project

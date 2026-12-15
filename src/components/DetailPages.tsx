@@ -3,7 +3,11 @@ import { load } from "cheerio";
 import Link from "next/link";
 import { EnquiryButton } from "./EnquiryProvider";
 import { contact, projects, solutions } from "@/data/site";
-import { pages, blogs, findBlog, findPage, getBlogExcerpt } from "@/lib/content";
+import { findBlog, findPage, getBlogExcerpt } from "@/lib/content";
+import { blogView, countBlogView, publicBlogs, publicContact, publicContent, publicPages } from "@/lib/admin/content";
+import { databaseConfigured } from "@/lib/admin/db";
+import { enquiryWhatsApp } from "@/lib/enquiry";
+import CareerApplicationForm from "./CareerApplicationForm";
 import {
   Advantages,
   EnquiryCTA,
@@ -38,11 +42,14 @@ export function RetainedContent({
   ) : null;
 }
 export { default as SolutionPage } from "./SolutionPage";
-export function ProductPage({ slug }: { slug: string }) {
-  const p = findPage(slug)!;
+type ManagedDetailProps = { page?: NonNullable<ReturnType<typeof findPage>>; fields?: Record<string, string> };
+
+export async function ProductPage({ slug, page, fields }: { slug: string } & ManagedDetailProps) {
+  const p = page ?? findPage(slug)!;
   const solarProduct = solarProducts.find(product => product.slug === p.slug);
   const { detailImage, reportImage } = solarProduct ?? {};
-  const related = pages.filter((x) => x.group === p.group && x.slug !== p.slug);
+  const related = (await publicPages()).filter((x) => x.group === p.group && x.slug !== p.slug);
+  const relatedBlog = blogView(slug, await publicContent("blog", slug));
   return (
     <>
       <PageHero
@@ -52,11 +59,14 @@ export function ProductPage({ slug }: { slug: string }) {
             : "PRODUCTS & CAPABILITIES"
         }
         title={p.heading}
+        banner={fields?.banner_image || undefined}
+        text={fields?.subtitle || undefined}
         hideBreadcrumbs={Boolean(solarProduct)}
         titleAs={/<h1\b/i.test(p.html) ? "p" : "h1"}
       />
       <div className="container detail-layout">
-        {detailImage && <Image {...detailImage} alt={p.heading} className="product-detail-image" />}
+        {fields?.product_image ? <Image src={fields.product_image} alt={p.heading} width={950} height={650} className="product-detail-image" /> :
+          detailImage && <Image {...detailImage} alt={p.heading} className="product-detail-image" />}
         {reportImage ? <ProductReportArticle html={p.html} report={reportImage} /> : <article
           className="legacy-content"
           dangerouslySetInnerHTML={{ __html: p.html }}
@@ -71,7 +81,7 @@ export function ProductPage({ slug }: { slug: string }) {
           <EnquiryButton className="button">
             Discuss Your Project
           </EnquiryButton>
-          {findBlog(slug) && (
+          {relatedBlog && (
             <Link className="text-link" href={"/blog?slug=" + slug.toLowerCase()}>
               Read the related insight
             </Link>
@@ -84,14 +94,16 @@ export function ProductPage({ slug }: { slug: string }) {
           ))}
         </aside>}
       </div>
+      {fields?.features && <ul className="container capability-list">{fields.features.split(/\r?\n/).filter(Boolean).map((feature, i) => <li key={i}>{feature}</li>)}</ul>}
       <ProductEquipment slug={p.slug} related={related} />
       <SourceFAQs slug={p.slug} />
       <EnquiryCTA />
     </>
   );
 }
-export function AboutPage() {
-  const aboutContent = load(findPage("about-us")!.html, null, false);
+export function AboutPage({ page, fields }: ManagedDetailProps = {}) {
+  const p = page ?? findPage("about-us")!;
+  const aboutContent = load(p.html, null, false);
   aboutContent("img").remove();
   aboutContent("div").toArray().reverse().forEach(node => {
     aboutContent(node).replaceWith(aboutContent(node).contents());
@@ -104,9 +116,9 @@ export function AboutPage() {
     <>
       <PageHero
         label="ABOUT EXELCIUS"
-        banner={pageBanners["/about-us"]}
-        title={findPage("about-us")!.heading}
-        text="An industrial automation, electrical engineering and infrastructure solutions partner."
+        banner={fields?.banner_image || pageBanners["/about-us"]}
+        title={p.heading}
+        text={fields?.subtitle || "An industrial automation, electrical engineering and infrastructure solutions partner."}
       />
       <section className="section container about-intro">
         <div>
@@ -218,14 +230,17 @@ export function AboutPage() {
     </>
   );
 }
-export function ContactPage() {
+export async function ContactPage({ page, fields }: ManagedDetailProps = {}) {
+  const settings = await publicContact();
+  const p = page ?? findPage("contact")!;
   return (
     <>
       <PageHero
         label="CONTACT OUR TEAM"
-        banner={pageBanners["/contact"]}
-        title={findPage("contact")!.heading}
-        text="Consultation, product selection or a new project — tell us what you have in mind."
+        banner={fields?.banner_image || (settings.contact_banner.replace(/^\//, "") !== contact.contact_banner ? settings.contact_banner : pageBanners["/contact"])}
+        title={fields?.heading || (settings.contact_heading !== contact.contact_heading ? settings.contact_heading : p.heading)}
+        text={fields?.subtitle || (settings.contact_intro !== contact.contact_intro ? settings.contact_intro : "Consultation, product selection or a new project — tell us what you have in mind.")}
+        descriptionHtml={fields?.subtitle ? undefined : settings.contact_intro_html}
       />
       <section className="section container contact-layout">
         <div>
@@ -237,32 +252,33 @@ export function ContactPage() {
           </p>
           <address>
             <strong>Visit us</strong>
-            <p>{contact.address}</p>
-            <a href={contact.map_link} target="_blank" rel="noreferrer">
+            <p>{settings.address}</p>
+            <a href={settings.map_link} target="_blank" rel="noreferrer">
               View location on Google Maps
             </a>
             <strong>Call our team</strong>
-            <a href={"tel:" + contact.phone_primary.replace(/[^+\d]/g, "")}>
-              {contact.phone_primary}
+            <a href={"tel:" + settings.phone_primary.replace(/[^+\d]/g, "")}>
+              {settings.phone_primary}
             </a>
-            <a href={"tel:" + contact.phone_secondary.replace(/[^+\d]/g, "")}>
-              {contact.phone_secondary}
+            <a href={"tel:" + settings.phone_secondary.replace(/[^+\d]/g, "")}>
+              {settings.phone_secondary}
             </a>
             <strong>Email</strong>
-            <a href={"mailto:" + contact.email_sales}>{contact.email_sales}</a>
-            <a href={"mailto:" + contact.email_support}>
-              {contact.email_support}
+            <a href={"mailto:" + settings.email_sales}>{settings.email_sales}</a>
+            <a href={"mailto:" + settings.email_support}>
+              {settings.email_support}
             </a>
             <strong>Working hours</strong>
-            <p>{contact.working_hours}</p>
+            <p>{settings.working_hours}</p>
           </address>
         </div>
-        <EnquiryForm />
+        <EnquiryForm settings={{ email: settings.email_sales, whatsapp: enquiryWhatsApp(settings.whatsapp_number), online: databaseConfigured() }} />
       </section>
+      {fields?.content !== undefined && <div className="container legacy-content" dangerouslySetInnerHTML={{ __html: p.html }} />}
       <section className="container contact-location" aria-label="Office location">
         <div className="contact-map">
           <iframe
-            src={contact.map_embed_url}
+            src={settings.map_embed_url}
             title="Exelcius Automation office location in Noida on Google Maps"
             width="800"
             height="520"
@@ -272,25 +288,27 @@ export function ContactPage() {
           />
           <div className="contact-map-caption">
             <p>Visit our Noida office</p>
-            <a href={contact.map_link} target="_blank" rel="noreferrer">Get directions</a>
+            <a href={settings.map_link} target="_blank" rel="noreferrer">Get directions</a>
           </div>
         </div>
       </section>
     </>
   );
 }
-export function BlogsPage() {
+export async function BlogsPage({ page, fields }: ManagedDetailProps = {}) {
+  const p = page ?? findPage("blogs")!;
+  const posts = await publicBlogs();
   return (
     <>
       <PageHero
         label="BLOGS"
-        banner={pageBanners["/blogs"]}
-        title={findPage("blogs")!.heading}
-        text="Explore automation, electrical systems, infrastructure and energy."
+        banner={fields?.banner_image || pageBanners["/blogs"]}
+        title={p.heading}
+        text={fields?.subtitle || "Explore automation, electrical systems, infrastructure and energy."}
       />
       <section className="section container">
         <div className="blog-grid">
-          {[...blogs]
+          {[...posts]
             .sort((a, b) => b.blog_date.localeCompare(a.blog_date) || Number(b.id) - Number(a.id))
             .map((b) => (
               <Link className="blog-card" href={"/" + b.slug.toLowerCase()} key={b.slug}>
@@ -323,8 +341,9 @@ export function BlogsPage() {
     </>
   );
 }
-export function BlogPage({ slug }: { slug: string }) {
-  const b = findBlog(slug)!;
+export function BlogPage({ slug, blog }: { slug: string; blog?: NonNullable<ReturnType<typeof findBlog>> }) {
+  const b = blog ?? findBlog(slug)!;
+  countBlogView(b.slug);
   return (
     <>
       <PageHero label="ENGINEERING INSIGHTS" title={b.title} />
@@ -357,10 +376,12 @@ export function BlogPage({ slug }: { slug: string }) {
 export function GalleryPage({
   project,
   view,
+  page,
+  fields,
 }: {
   project?: string;
   view?: string;
-}) {
+} & ManagedDetailProps) {
   const p = projects.find((p) => p.id === project);
   if (p)
     return (
@@ -426,12 +447,12 @@ export function GalleryPage({
       <PageHero
         label={view === "projects" ? "OUR PROJECTS" : "PROJECT GALLERY"}
         banner={
-          pageBanners[
+          fields?.banner_image || pageBanners[
             view === "projects" ? "/gallery?view=projects" : "/gallery"
           ]
         }
-        title={findPage("gallery")!.heading}
-        text="Original photographs, delivered systems and project experience from our company portfolio."
+        title={(page ?? findPage("gallery")!).heading}
+        text={fields?.subtitle || "Original photographs, delivered systems and project experience from our company portfolio."}
       />
       <section className="section container">
         {view === "projects" && <ProjectGallery />}
@@ -483,13 +504,17 @@ export function GalleryPage({
     </>
   );
 }
-export function CareerPage() {
+export async function CareerPage({ page, fields }: ManagedDetailProps = {}) {
+  const p = page ?? findPage("career")!;
+  const settings = await publicContact();
+  const online = databaseConfigured();
   return (
     <>
       <PageHero
         label="CAREERS"
-        title={findPage("career")!.heading}
-        text="Engineering, consulting, manufacturing and automation — work on the systems that keep industry moving."
+        title={p.heading}
+        banner={fields?.banner_image || undefined}
+        text={fields?.subtitle || "Engineering, consulting, manufacturing and automation — work on the systems that keep industry moving."}
       />
       <section className="section container two-column">
         <div>
@@ -499,7 +524,7 @@ export function CareerPage() {
           />
           <div
             className="legacy-content"
-            dangerouslySetInnerHTML={{ __html: findPage("career")!.html }}
+            dangerouslySetInnerHTML={{ __html: p.html }}
           />
         </div>
         <div className="career-contact">
@@ -510,16 +535,16 @@ export function CareerPage() {
           </p>
           <a
             href={
-              "mailto:" + contact.email_support + "?subject=Career%20enquiry"
+              "mailto:" + settings.email_support + "?subject=Career%20enquiry"
             }
             className="button"
           >
             Email Your Profile
           </a>
-          <p className="form-note">
+          {online ? <CareerApplicationForm /> : <p className="form-note">
             Your email application opens to prepare your message. No application
             is submitted through this frontend.
-          </p>
+          </p>}
         </div>
       </section>
     </>

@@ -1346,6 +1346,26 @@ p {
 .legacy-content ul p {
   margin: 0;
 }
+.legacy-content ul[data-type="taskList"] {
+  list-style: none;
+  padding-inline-start: 0;
+}
+.legacy-content li[data-type="taskItem"] {
+  display: flex;
+  gap: 8px;
+}
+.legacy-content [data-youtube-video] iframe {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+@media print {
+  .legacy-content [data-page-break] {
+    break-after: page;
+  }
+}
 .detail-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 290px;

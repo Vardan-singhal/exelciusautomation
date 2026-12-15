@@ -13,20 +13,37 @@
     "images:optimize": "node scripts/optimize-images.mjs",
     "images:verify": "node scripts/verify-images.mjs",
     "images:verify-delivery": "node scripts/verify-image-delivery.mjs",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "admin:import": "node --env-file-if-exists=.env scripts/import-legacy-admin.mjs"
   },
   "dependencies": {
+    "@tiptap/core": "^3.35.2",
+    "@tiptap/extension-highlight": "^3.35.2",
+    "@tiptap/extension-image": "^3.35.2",
+    "@tiptap/extension-list": "^3.35.2",
+    "@tiptap/extension-subscript": "^3.35.2",
+    "@tiptap/extension-superscript": "^3.35.2",
+    "@tiptap/extension-table": "^3.35.2",
+    "@tiptap/extension-text-align": "^3.35.2",
+    "@tiptap/extension-text-style": "^3.35.2",
+    "@tiptap/extension-youtube": "^3.35.2",
+    "@tiptap/pm": "^3.35.2",
+    "@tiptap/react": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
     "cheerio": "^1.1.2",
     "lucide-react": "^0.468.0",
+    "mongodb": "^7.10.0",
     "next": "^16.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
+    "sanitize-html": "^2.18.2",
     "sharp": "^0.35.5"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "@types/sanitize-html": "^2.16.2",
     "typescript": "^5.9.0"
   }
 }

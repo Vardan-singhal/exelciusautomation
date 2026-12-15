@@ -14,7 +14,7 @@ export function EnquiryButton({ children, className = "" }: { children: ReactNod
   return <button type="button" className={`enquiry-trigger ${className}`} aria-haspopup="dialog" aria-controls="enquiry-dialog" onClick={() => openEnquiry()}>{children}</button>;
 }
 
-export default function EnquiryProvider({ children }: { children: ReactNode }) {
+export default function EnquiryProvider({ children, enquiry }: { children: ReactNode; enquiry?: { email: string; whatsapp: string; online: boolean } }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [isOpen, setOpen] = useState(false);
   const pathname = usePathname();
@@ -53,7 +53,7 @@ export default function EnquiryProvider({ children }: { children: ReactNode }) {
         }}
       >
         <button className="enquiry-dialog-close" type="button" aria-label="Close enquiry form" onClick={() => setOpen(false)}><X size={22} /></button>
-        <EnquiryForm id="enquiry-popup-form" compact={pathname === "/"} />
+        <EnquiryForm id="enquiry-popup-form" compact={pathname === "/"} settings={enquiry} />
       </dialog>
     </EnquiryContext.Provider>
   );

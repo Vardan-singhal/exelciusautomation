@@ -10,9 +10,13 @@ export const enquiryFields = [
   ["message", "Message"],
 ] as const;
 
-export function enquiryEmail(data: FormData, pageUrl: string) {
+export function enquiryWhatsApp(number: string) {
+  return "https://wa.me/" + number.replace(/\D/g, "") + "?text=" + encodeURIComponent("Hello Exelcius Automation, I would like to discuss an engineering project.");
+}
+
+export function enquiryEmail(data: FormData, pageUrl: string, email = contact.email_sales) {
   const company = String(data.get("company") || "").trim();
   const body = (company ? `Company name: ${company}\n` : "") + enquiryFields.map(([name, label]) => `${label}: ${String(data.get(name) || "").trim()}`).join("\n");
   const subject = "Product enquiry — " + String(data.get("product") || "Project requirement").trim();
-  return `mailto:${contact.email_sales}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body + "\n\nPage: " + pageUrl)}`;
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body + "\n\nPage: " + pageUrl)}`;
 }
