@@ -3,7 +3,7 @@
 import { ObjectId } from "mongodb";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { requireAdmin, signIn, signOut } from "@/lib/admin/auth";
+import { changeAdminCredentials, requireAdmin, signIn, signOut } from "@/lib/admin/auth";
 import { baselineRecord, contentKey } from "@/lib/admin/content";
 import { database } from "@/lib/admin/db";
 import { blogFields, contactFields, fixedPages, pageFields } from "@/lib/admin/editor";
@@ -27,6 +27,25 @@ export async function login(form: FormData) {
 export async function logout() {
   await signOut();
   redirect("/admin/login");
+}
+
+export async function saveAdminCredentials(form: FormData) {
+  const session = await requireAdmin();
+  const settings = "/admin/account-settings?error=";
+  const submittedUsername = form.get("username");
+  const username = typeof submittedUsername === "string" ? submittedUsername.trim() : "";
+  const currentPassword = form.get("currentPassword");
+  const newPassword = form.get("newPassword");
+  const confirmation = form.get("confirmPassword");
+
+  if (!username || username.length > 254 || /[\u0000-\u001f\u007f]/.test(username)) redirect(settings + "username");
+  if (typeof currentPassword !== "string" || !currentPassword || currentPassword.length > 512) redirect(settings + "current-password");
+  if (typeof newPassword !== "string" || newPassword.length > 512 || (newPassword && newPassword.length < 12)) redirect(settings + "new-password");
+  if (confirmation !== newPassword) redirect(settings + "password-match");
+
+  const result = await changeAdminCredentials(session, username, currentPassword, newPassword).catch(() => "unavailable");
+  if (result === "saved") redirect("/admin/login?credentials=updated");
+  redirect(settings + result);
 }
 
 const routeOf = (kind: ContentKind) => kind === "page" ? "/admin/pages" : "/admin/blogs";

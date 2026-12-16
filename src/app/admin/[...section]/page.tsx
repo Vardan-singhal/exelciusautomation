@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowUpRight, BriefcaseBusiness, FileText, Gauge, Inbox, LayoutList, Plus, Settings, Zap } from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, FileText, Gauge, Inbox, LayoutList, Plus, Settings, UserRound, Zap } from "lucide-react";
 import { adminConfigured, adminSession, requireAdmin } from "@/lib/admin/auth";
 import { adminBlogViews, listAdminContent, publicContact } from "@/lib/admin/content";
 import { database } from "@/lib/admin/db";
@@ -8,7 +8,7 @@ import { applicationStatuses, inquiryStatuses, type ContentKind, type ContentRec
 import { blogFields, contactFields, fixedPages, pageFields } from "@/lib/admin/editor";
 import { blogs, findPage, pages } from "@/lib/content";
 import { ObjectId, type Filter } from "mongodb";
-import { archiveContent, login, logout, manageSubmission, saveContact, saveContent } from "../actions";
+import { archiveContent, login, logout, manageSubmission, saveAdminCredentials, saveContact, saveContent } from "../actions";
 import { ImageField, SubmissionDetails } from "../EditorFields";
 import ContentEditor from "../ContentEditor";
 import { richMetadataFields, textForEditor } from "@/lib/admin/rich-text";
@@ -22,6 +22,7 @@ const navigation = [
   ["inquiries", "Form Inquiries", Inbox],
   ["career-applications", "Career Applications", BriefcaseBusiness],
   ["contact-settings", "Contact Settings", Settings],
+  ["account-settings", "Account Settings", UserRound],
 ] as const;
 
 const aliases: Record<string, string> = {
@@ -53,14 +54,15 @@ function Notice({ query }: { query: Query }) {
     {param(query, "saved") && <p className="admin-notice" role="status">Changes saved.</p>}</>;
 }
 
-function Login({ query }: { query: Query }) {
-  const configured = adminConfigured();
+function Login({ query, configured }: { query: Query; configured: boolean }) {
+  const error = param(query, "error");
   return <div className="admin-login"><div className="admin-panel">
     <div className="admin-login-icon"><Zap size={26} /></div>
     <h1>Exelcius Admin</h1>
     <p>Sign in to manage the website.</p>
-    {!configured && <p className="admin-notice admin-error">Configure MongoDB and the admin credentials in the server environment to sign in.</p>}
-    {param(query, "error") && <p className="admin-notice admin-error" role="alert">{param(query, "error") === "unavailable" ? "The admin database is unavailable." : "Sign-in failed. Check your credentials or try again later."}</p>}
+    {!configured && error !== "unavailable" && <p className="admin-notice admin-error">Configure MongoDB and the initial admin credentials in the server environment to sign in.</p>}
+    {error && <p className="admin-notice admin-error" role="alert">{error === "unavailable" ? "The admin database is unavailable." : "Sign-in failed. Check your credentials or try again later."}</p>}
+    {param(query, "credentials") === "updated" && <p className="admin-notice" role="status">Login details updated. Sign in with your updated credentials.</p>}
     <form action={login} className="admin-stack">
       <label>Username<input name="username" autoComplete="username" required maxLength={254} /></label>
       <label>Password<input name="password" type="password" autoComplete="current-password" required maxLength={512} /></label>
@@ -68,6 +70,35 @@ function Login({ query }: { query: Query }) {
     </form>
     <Link href="/">Back to website</Link>
   </div></div>;
+}
+
+function AccountSettings({ username, query }: { username: string; query: Query }) {
+  const error = param(query, "error");
+  const messages: Record<string, string> = {
+    username: "Enter a valid username of up to 254 characters.",
+    "current-password": "Enter the correct current password.",
+    "new-password": "Use 12 to 512 characters for your new password.",
+    "password-match": "The new passwords do not match.",
+    unchanged: "Enter a different username or password.",
+    limited: "Too many attempts. Try again later.",
+    stale: "Your login details changed in another session. Sign in again before making changes.",
+    unavailable: "The login details could not be saved. Try again later.",
+  };
+  return <>
+    <h1>Account Settings</h1>
+    {Object.hasOwn(messages, error) && <p className="admin-notice admin-error" role="alert">{messages[error]}</p>}
+    <form action={saveAdminCredentials} className="admin-panel admin-stack">
+      <label>Login username<input name="username" defaultValue={username} autoComplete="username" required maxLength={254} /></label>
+      <label>Current password<input name="currentPassword" type="password" autoComplete="current-password" required maxLength={512} /></label>
+      <div className="admin-form-grid">
+        <label>New password<input name="newPassword" type="password" autoComplete="new-password" minLength={12} maxLength={512} aria-describedby="new-password-hint" /></label>
+        <label>Confirm new password<input name="confirmPassword" type="password" autoComplete="new-password" minLength={12} maxLength={512} /></label>
+      </div>
+      <p id="new-password-hint">Use at least 12 characters, or leave both password fields blank to keep your current password.</p>
+      <p>Saving a change signs you out on all devices.</p>
+      <div><button className="admin-primary">Save login details</button></div>
+    </form>
+  </>;
 }
 
 function Pagination({ query, total, base }: { query: Query; total: number; base: string }) {
@@ -297,16 +328,16 @@ export default async function AdminPage({ params, searchParams }: {
   }
   if (path === "login") {
     try {
-      if (await adminSession()) redirect("/admin/dashboard");
-    } catch (error) {
-      if (typeof error === "object" && error && "digest" in error) throw error;
-      return <Login query={{ error: "unavailable" }} />;
+      if (!await adminSession()) return <Login query={query} configured={await adminConfigured()} />;
+    } catch {
+      return <Login query={{ error: "unavailable" }} configured={false} />;
     }
-    return <Login query={query} />;
+    redirect("/admin/dashboard");
   }
   const session = await requireAdmin();
   let view;
   if (path === "dashboard") view = <Dashboard key={path} />;
+  else if (path === "account-settings") view = <AccountSettings key={path} username={session.username} query={query} />;
   else if (path === "contact-settings") view = <ContactSettings key={path} query={query} />;
   else if (path === "inquiries" || path === "career-applications") view = <InboxView key={path} career={path === "career-applications"} query={query} />;
   else if (section[0] === "pages" || section[0] === "blogs") {
