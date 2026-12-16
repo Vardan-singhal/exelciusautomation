@@ -1,6 +1,7 @@
 import "server-only";
 import { MongoClient } from "mongodb";
 import { connection } from "next/server";
+import { configureMongoDns } from "./mongodb-dns.mjs";
 
 let client: Promise<MongoClient> | undefined;
 
@@ -12,6 +13,7 @@ export async function database() {
   const uri = process.env.MONGODB_URI?.trim();
   if (!uri) throw new Error("MongoDB is not configured");
   if (!client) {
+    configureMongoDns();
     const pending = new MongoClient(uri, { serverSelectionTimeoutMS: 2500 }).connect();
     client = pending;
     pending.catch(() => { if (client === pending) client = undefined; });

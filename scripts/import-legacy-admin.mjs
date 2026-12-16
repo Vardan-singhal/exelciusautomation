@@ -3,6 +3,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { Binary, MongoClient, ObjectId } from "mongodb";
 import { sqlParse } from "./legacy-sql.mjs";
+import { configureMongoDns } from "../src/lib/admin/mongodb-dns.mjs";
 
 const legacyRoot = await fs.realpath(process.argv[2] || "../Previous");
 const sqlPath = process.argv[3] || path.join(legacyRoot, "jaikvikc_exelcius.sql");
@@ -10,6 +11,7 @@ const uri = process.env.MONGODB_URI?.trim();
 if (!uri) throw new Error("Set MONGODB_URI in the server environment before importing.");
 
 const tables = sqlParse(await fs.readFile(sqlPath, "utf8"));
+configureMongoDns();
 const client = new MongoClient(uri, { serverSelectionTimeoutMS: 5000 });
 const db = client.db(process.env.MONGODB_DB || "exelcius_automation");
 const legacyId = (table, id) => new ObjectId(createHash("sha256").update("exelcius-legacy:" + table + ":" + id).digest("hex").slice(0, 24));
