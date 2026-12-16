@@ -31,7 +31,7 @@ function checkLocalAsset(url, from) {
   if (u.pathname.startsWith("/_next/")) return;
   const file = path.join("public", decodeURIComponent(u.pathname));
   if (!fs.existsSync(file)) issues.push({ type: "missing asset", from, url });
-  else if (!/\.webp$/i.test(u.pathname) || fs.statSync(file).size >= 500000)
+  else if (!/\.webp$/i.test(u.pathname) || fs.statSync(file).size >= 100_000)
     issues.push({
       type: "image format or size violation",
       from,

@@ -9,6 +9,170 @@
   "dimensionsPreserved": true,
   "originals": "audit\\image-originals\\2026-11-27T06-37-30-357Z",
   "externalImagesCached": 4,
+  "deliveryDimensions": {
+    "/images/certificate/4.jpg.webp": {
+      "width": 769,
+      "height": 1098
+    },
+    "/images/certificate/4.webp": {
+      "width": 769,
+      "height": 1098
+    },
+    "/images/certificate/cert_1.jpg.webp": {
+      "width": 546,
+      "height": 772
+    },
+    "/images/certificate/cert_1.webp": {
+      "width": 745,
+      "height": 1053
+    },
+    "/images/certificate/cert_2.jpg.webp": {
+      "width": 745,
+      "height": 1053
+    },
+    "/images/certificate/cert_2.webp": {
+      "width": 745,
+      "height": 1053
+    },
+    "/images/certificate/cert_3.jpg.webp": {
+      "width": 745,
+      "height": 1053
+    },
+    "/images/certificate/cert_3.webp": {
+      "width": 745,
+      "height": 1053
+    },
+    "/images/certificate/cert_4.jpg.webp": {
+      "width": 745,
+      "height": 1053
+    },
+    "/images/certificate/cert_4.webp": {
+      "width": 745,
+      "height": 1053
+    },
+    "/images/certificate/cert_5.jpg.webp": {
+      "width": 745,
+      "height": 1053
+    },
+    "/images/certificate/cert_5.webp": {
+      "width": 745,
+      "height": 1053
+    },
+    "/images/certificate/cert_6.jpg.webp": {
+      "width": 769,
+      "height": 1088
+    },
+    "/images/certificate/cert_6.webp": {
+      "width": 769,
+      "height": 1088
+    },
+    "/images/certificate/cert_7.jpg.webp": {
+      "width": 769,
+      "height": 1088
+    },
+    "/images/certificate/cert_7.webp": {
+      "width": 769,
+      "height": 1088
+    },
+    "/images/certificate/cert_8.jpg.webp": {
+      "width": 769,
+      "height": 1088
+    },
+    "/images/certificate/cert_8.webp": {
+      "width": 769,
+      "height": 1088
+    },
+    "/images/certificate/cert_9.jpg.webp": {
+      "width": 670,
+      "height": 948
+    },
+    "/images/certificate/cert_9.webp": {
+      "width": 670,
+      "height": 948
+    },
+    "/images/product-wise-images/inner-product-img/new/EATON UPS1.jpg.webp": {
+      "width": 2276,
+      "height": 1692
+    }
+  },
+  "supplementalDimensions": {
+    "/images/home page/about.png.webp": {
+      "width": 1536,
+      "height": 1024
+    },
+    "/images/new_banners/hero section -2.png.webp": {
+      "width": 2172,
+      "height": 724
+    },
+    "/images/new_banners/hero section -5.png.webp": {
+      "width": 1774,
+      "height": 887
+    },
+    "/images/new_banners/hero section -6.png.webp": {
+      "width": 2172,
+      "height": 724
+    },
+    "/new-images/Highway Solutions.webp": {
+      "width": 1536,
+      "height": 1024
+    },
+    "/new-images/Solar Solutions.webp": {
+      "width": 1536,
+      "height": 1024
+    },
+    "/new-images/Solar and Energy solutions/120AH_25.6.webp": {
+      "width": 1097,
+      "height": 1434
+    },
+    "/new-images/Solar and Energy solutions/120AH_25.6Vreport.webp": {
+      "width": 593,
+      "height": 797
+    },
+    "/new-images/Solar and Energy solutions/2.5kvainverter.webp": {
+      "width": 1386,
+      "height": 1135
+    },
+    "/new-images/Solar and Energy solutions/2.5kvainverterreport.webp": {
+      "width": 617,
+      "height": 837
+    },
+    "/new-images/Solar and Energy solutions/3.5kvainverterreport.webp": {
+      "width": 618,
+      "height": 838
+    },
+    "/new-images/Solar and Energy solutions/310AH.webp": {
+      "width": 1319,
+      "height": 1193
+    },
+    "/new-images/Solar and Energy solutions/310AHreport.webp": {
+      "width": 595,
+      "height": 792
+    },
+    "/new-images/Solar and Energy solutions/48V.webp": {
+      "width": 1456,
+      "height": 1080
+    },
+    "/new-images/Solar and Energy solutions/48Vreport.webp": {
+      "width": 591,
+      "height": 795
+    },
+    "/new-images/digital-monitoring-solutions.webp": {
+      "width": 1536,
+      "height": 1024
+    },
+    "/new-images/electrical-engineering.webp": {
+      "width": 1448,
+      "height": 1086
+    },
+    "/new-images/industrial-automation.webp": {
+      "width": 1169,
+      "height": 1346
+    },
+    "/new-images/tunnels.webp": {
+      "width": 1000,
+      "height": 510
+    }
+  },
   "records": [
     {
       "source": "/admin/assets/uploads/blogs/1780296176_dddec5a38d66.webp",

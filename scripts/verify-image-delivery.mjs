@@ -39,7 +39,7 @@ await Promise.all(
           throw new Error(
             "Unexpected MIME " + response.headers.get("content-type"),
           );
-        if (bytes.length >= 500000) throw new Error("Image exceeds 500 KB");
+        if (bytes.length >= 100_000) throw new Error("Image exceeds 100 KB");
         if (
           crypto.createHash("sha256").update(bytes).digest("hex") !==
           expected.get(target).hash
@@ -59,7 +59,7 @@ const report = {
   requests: queue.length,
   legacyAliases: local.filter(([source, target]) => source !== target).length,
   allWebP: issues.length === 0,
-  allUnder500KB: issues.length === 0,
+  allUnder100KB: issues.length === 0,
   issues,
 };
 fs.writeFileSync(

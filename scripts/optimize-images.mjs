@@ -14,7 +14,7 @@ const manifestFile = path.resolve(root, "src/data/image-manifest.json");
 const manifest = fs.existsSync(manifestFile)
   ? JSON.parse(fs.readFileSync(manifestFile, "utf8"))
   : {};
-const limit = 499_000;
+const limit = 99_999;
 const imagePattern = /\.(png|jpe?g|webp|avif|gif|svg|ico|bmp|tiff?)$/i;
 const records = [];
 const walk = (dir) =>
@@ -212,13 +212,13 @@ for (const item of records) {
 }
 const finalFiles = walk(publicRoot).filter((file) => imagePattern.test(file));
 const failures = finalFiles.filter(
-  (file) => !/\.webp$/i.test(file) || fs.statSync(file).size >= 500000,
+  (file) => !/\.webp$/i.test(file) || fs.statSync(file).size >= 100_000,
 );
 if (failures.length)
   throw new Error("Final image audit failed: " + failures.join(", "));
 const report = {
   generatedAt: new Date().toISOString(),
-  limitBytes: 500000,
+  limitBytes: 100_000,
   targetBytes: limit,
   images: finalFiles.length,
   beforeBytes: records.reduce((sum, r) => sum + r.before, 0),

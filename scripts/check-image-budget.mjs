@@ -25,7 +25,7 @@ for (const file of files) {
     !/\.webp$/i.test(file) ||
     header.toString("ascii", 0, 4) !== "RIFF" ||
     header.toString("ascii", 8, 12) !== "WEBP" ||
-    fs.statSync(file).size >= 500000
+    fs.statSync(file).size >= 100_000
   )
     failures.push(file);
 }
@@ -35,5 +35,5 @@ if (failures.length)
       failures.join("\n"),
   );
 console.log(
-  `Image budget passed: ${files.length} WebP files, each below 500,000 bytes.`,
+  `Image budget passed: ${files.length} WebP files, each below 100,000 bytes.`,
 );

@@ -33,18 +33,27 @@ for (const page of Object.values(restored)) {
 }
 let total = 0,
   largest = 0,
-  transparent = 0;
+  transparent = 0,
+  resized = 0;
 for (const file of files) {
   const bytes = fs.statSync(file).size;
   assert.match(file, /\.webp$/i, file);
-  assert.ok(bytes < 500000, `${file}: ${bytes} bytes`);
+  assert.ok(bytes < 100_000, `${file}: ${bytes} bytes`);
   const metadata = await sharp(file, { animated: true }).metadata();
   assert.equal(metadata.format, "webp", file);
   const target = "/" + path.relative("public", file).replaceAll("\\", "/");
-  const record = records.get(target);
+  const record = report.supplementalDimensions?.[target] ?? records.get(target);
   assert.ok(record, "Missing dimension baseline: " + target);
-  assert.equal(metadata.width, record.width, file);
-  assert.equal(metadata.height, record.height, file);
+  const delivery = report.deliveryDimensions?.[target];
+  assert.equal(metadata.width, delivery?.width ?? record.width, file);
+  assert.equal(metadata.height, delivery?.height ?? record.height, file);
+  if (delivery) {
+    const scale = Math.max(delivery.width, delivery.height) / Math.max(record.width, record.height);
+    assert.ok(scale < 1);
+    assert.ok(Math.abs(delivery.width - record.width * scale) <= 1);
+    assert.ok(Math.abs(delivery.height - record.height * scale) <= 1);
+    resized++;
+  }
   if (metadata.hasAlpha) transparent++;
   total += bytes;
   largest = Math.max(largest, bytes);
@@ -91,14 +100,14 @@ assert.ok(
   "Inline image format should also be WebP",
 );
 for (const match of css.matchAll(/data:image\/webp;base64,([A-Za-z0-9+/=]+)/g))
-  assert.ok(Buffer.from(match[1], "base64").length < 500000);
+  assert.ok(Buffer.from(match[1], "base64").length < 100_000);
 console.log(
   JSON.stringify(
     {
       images: files.length,
       allWebP: true,
-      allUnder500KB: true,
-      dimensionsPreserved: true,
+      allUnder100KB: true,
+      resizedImages: resized,
       transparentImages: transparent,
       contentImagesChecked: contentImages,
       maxBytes: largest,

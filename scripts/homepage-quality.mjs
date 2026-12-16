@@ -36,7 +36,7 @@ for(const source of sources){
   if(!fs.existsSync(file)){issues.push({type:'image missing',source});continue;}
   const bytes=fs.statSync(file).size;
   assets.push({source,bytes});
-  if(bytes>=500000)issues.push({type:'image budget',source,bytes});
+  if(bytes>=100_000)issues.push({type:'image budget',source,bytes});
 }
 const backgrounds=[...fs.readFileSync('src/components/HomeRefinement.css','utf8').matchAll(/url\(['"]?([^'"\)]+)['"]?\)/g)].map(match=>match[1]);
 for(const source of backgrounds)if(!fs.existsSync(path.join('public',source)))issues.push({type:'background missing',source});
