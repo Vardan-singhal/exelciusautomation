@@ -8,6 +8,7 @@ const cookieName = "exelcius-admin";
 const lifetime = 60 * 60 * 8;
 const digest = (value: string) => createHash("sha256").update(value).digest("hex");
 const accountId = "admin";
+const authIndexes = new WeakMap<Db, Promise<unknown>>();
 type Session = { _id: string; username: string; credentials: string; expiresAt: Date };
 type LoginAttempts = { _id: string; count: number; expiresAt: Date };
 type StoredAccount = { _id: string; username: string; salt: string; passwordHash: string; revision: string };
@@ -32,12 +33,16 @@ async function adminAccount(db: Db): Promise<AdminAccount | null> {
   }
   const username = process.env.ADMIN_USERNAME ?? "";
   const password = process.env.ADMIN_PASSWORD ?? "";
-  if (!username.trim() || password.length < 12) return null;
+  if (!bootstrapConfigured()) return null;
   return { username, version: credentialVersion(username + "\0" + password), stored: null };
 }
 
+function bootstrapConfigured() {
+  return Boolean(process.env.ADMIN_USERNAME?.trim()) && (process.env.ADMIN_PASSWORD?.length ?? 0) >= 12;
+}
+
 export async function adminConfigured() {
-  return authAvailable() && Boolean(await adminAccount(await database()));
+  return authAvailable() && (bootstrapConfigured() || Boolean(await adminAccount(await database())));
 }
 
 function hashPassword(password: string, salt: string) {
@@ -63,11 +68,11 @@ export async function adminSession() {
   const token = (await cookies()).get(cookieName)?.value;
   if (!authAvailable() || !token || !/^[a-f0-9]{64}$/.test(token)) return null;
   const db = await database();
-  const session = await db.collection<Session>("admin_sessions").findOne({
-    _id: digest(token), expiresAt: { $gt: new Date() },
-  });
+  const [session, account] = await Promise.all([
+    db.collection<Session>("admin_sessions").findOne({ _id: digest(token), expiresAt: { $gt: new Date() } }),
+    adminAccount(db),
+  ]);
   if (!session) return null;
-  const account = await adminAccount(db);
   return account?.version === session.credentials && account.username === session.username ? session : null;
 }
 
@@ -83,7 +88,16 @@ async function recordAttempt(db: Db, scope?: string) {
   const windowMs = 15 * 60 * 1000;
   const windowStart = Math.floor(Date.now() / windowMs) * windowMs;
   const attempts = db.collection<LoginAttempts>("admin_login_attempts");
-  await attempts.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 });
+  let indexes = authIndexes.get(db);
+  if (!indexes) {
+    indexes = Promise.all([
+      attempts.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
+      db.collection("admin_sessions").createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
+    ]);
+    authIndexes.set(db, indexes);
+    indexes.catch(() => authIndexes.delete(db));
+  }
+  await indexes;
   const key = digest((scope ? scope + ":" : "") + clientAddress + ":" + windowStart);
   const entry = await attempts.findOneAndUpdate(
     { _id: key },
@@ -102,7 +116,6 @@ export async function signIn(username: string, password: string) {
   const account = await adminAccount(db);
   if (!account || !await verifyPassword(account, password) || account.username !== username) return false;
   const sessions = db.collection<Session>("admin_sessions");
-  await sessions.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 });
   const jar = await cookies();
   const previous = jar.get(cookieName)?.value;
   if (previous) await sessions.deleteOne({ _id: digest(previous) });

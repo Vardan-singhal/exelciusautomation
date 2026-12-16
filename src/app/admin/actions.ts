@@ -1,11 +1,11 @@
 "use server";
 
-import { MongoServerError, ObjectId } from "mongodb";
+import { MongoServerError, ObjectId, type Db } from "mongodb";
 import { lstat } from "node:fs/promises";
 import path from "node:path";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { changeAdminCredentials, requireAdmin, signIn, signOut } from "@/lib/admin/auth";
+import { changeAdminCredentials, requireAdmin, signOut } from "@/lib/admin/auth";
 import { baselineRecord, blogRouteFilter, blogSourceSlug, contentKey } from "@/lib/admin/content";
 import { blogSlugFromTitle, slugMaxLength } from "@/lib/admin/blog-slug";
 import { database } from "@/lib/admin/db";
@@ -16,17 +16,6 @@ import type { MediaRecord } from "@/lib/admin/media";
 import { cleanMarkup, readEditorField, richMetadataFields } from "@/lib/admin/rich-text";
 import { contact } from "@/data/site";
 import { findPage, getCanonical } from "@/lib/content";
-
-export async function login(form: FormData) {
-  let granted = false;
-  try {
-    const password = form.get("password");
-    granted = typeof password === "string" && await signIn(value(form, "username", 254), password);
-  } catch {
-    redirect("/admin/login?error=unavailable");
-  }
-  redirect(granted ? "/admin/dashboard" : "/admin/login?error=credentials");
-}
 
 export async function logout() {
   await signOut();
@@ -56,6 +45,7 @@ const routeOf = (kind: ContentKind) => kind === "page" ? "/admin/pages" : "/admi
 const urlFields = new Set(["banner_image", "product_image", "og_image", "canonical_url", "featured_image"]);
 
 const reservedSlugs = new Set(["admin", "api", "media", "index", "blog", "page", "404", "sitemap", "robots", "feed", "managed-sitemap.xml"]);
+const contentIndexes = new WeakMap<Db, Promise<string>>();
 
 async function publicPathExists(slug: string) {
   try {
@@ -83,7 +73,8 @@ export async function saveContent(form: FormData) {
     redirect(editorUrl + "?error=required");
   if ((!editing || kind === "blog" || slug) && (slug.length > slugMaxLength || !/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/.test(slug)))
     redirect(editorUrl + "?error=slug");
-  const records = (await database()).collection<ContentRecord>("content");
+  const db = await database();
+  const records = db.collection<ContentRecord>("content");
   const previous = editing ? await records.findOne(kind === "blog" ? blogRouteFilter(currentSlug) : { _id: contentKey(kind, currentSlug) }) : null;
   if (previous && previous.slug !== currentSlug) redirect(route + "?error=stale");
   const sourceSlug = previous?.kind === "blog" ? blogSourceSlug(previous) : editing ? currentSlug : slug;
@@ -135,7 +126,13 @@ export async function saveContent(form: FormData) {
   if (kind === "page" && slug && (!value(form, "page_name") || !value(form, "heading")))
     redirect(editorUrl + "?error=required");
   try {
-    await records.createIndex({ routeKey: 1 }, { unique: true, sparse: true });
+    let index = contentIndexes.get(db);
+    if (!index) {
+      index = records.createIndex({ routeKey: 1 }, { unique: true, sparse: true });
+      contentIndexes.set(db, index);
+      index.catch(() => contentIndexes.delete(db));
+    }
+    await index;
     // Keep the document ID and reserve all previous URLs with the same unique index.
     const routeKey = moving ? [...new Set([slug, currentSlug, ...priorRoutes])] : previous?.routeKey ?? (!original ? slug : undefined);
     const updatedAt = new Date(Math.max(Date.now(), (previous?.updatedAt?.getTime() ?? 0) + 1));

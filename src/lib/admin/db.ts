@@ -1,24 +1,32 @@
 import "server-only";
-import { MongoClient } from "mongodb";
+import { MongoClient, type Db } from "mongodb";
 import { connection } from "next/server";
 import { configureMongoDns } from "./mongodb-dns.mjs";
 
-let client: Promise<MongoClient> | undefined;
+const runtime = globalThis as typeof globalThis & { exelciusDatabases?: Map<string, Promise<Db>> };
+const connections = runtime.exelciusDatabases ??= new Map<string, Promise<Db>>();
 
 export function databaseConfigured() {
   return Boolean(process.env.MONGODB_URI?.trim());
 }
 
-export async function database() {
+export async function database(): Promise<Db> {
   const uri = process.env.MONGODB_URI?.trim();
   if (!uri) throw new Error("MongoDB is not configured");
-  if (!client) {
+  const name = process.env.MONGODB_DB || "exelcius_automation";
+  const key = JSON.stringify([uri, name]);
+  let pending = connections.get(key);
+  if (!pending) {
     configureMongoDns();
-    const pending = new MongoClient(uri, { serverSelectionTimeoutMS: 2500 }).connect();
-    client = pending;
-    pending.catch(() => { if (client === pending) client = undefined; });
+    const client = new MongoClient(uri, { serverSelectionTimeoutMS: 2500 });
+    pending = client.connect().then(() => client.db(name));
+    connections.set(key, pending);
+    pending.catch(() => {
+      connections.delete(key);
+      void client.close().catch(() => {});
+    });
   }
-  return (await client).db(process.env.MONGODB_DB || "exelcius_automation");
+  return pending;
 }
 
 export async function readPublicData<T>(load: () => Promise<T>, fallback: T): Promise<T> {

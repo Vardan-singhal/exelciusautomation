@@ -18,19 +18,9 @@ export function blogRouteFilter(slug: string) {
 type BlogViewCount = { _id: string; count: number };
 
 export const adminBlogViews = cache(async () => {
-  const db = await database();
-  const [recorded, posts] = await Promise.all([
-    db.collection<BlogViewCount>("blog_views").find().toArray(),
-    db.collection<ContentRecord>("content").find({ kind: "blog" }, { projection: { slug: 1 } }).toArray(),
-  ]);
+  const recorded = await (await database()).collection<BlogViewCount>("blog_views").find().toArray();
   const counts = new Map(blogs.map(blog => [blog.slug.toLowerCase(), Number(blog.views) || 0]));
   for (const entry of recorded) counts.set(entry._id, (counts.get(entry._id) || 0) + entry.count);
-  for (const post of posts) {
-    const source = blogSourceSlug(post);
-    if (source === post.slug) continue;
-    counts.set(post.slug, counts.get(source) || 0);
-    counts.delete(source);
-  }
   return counts;
 });
 
@@ -70,18 +60,42 @@ export function baselineRecord(kind: ContentKind, slug: string, currentSlug = sl
   } };
 }
 
-export async function listAdminContent(kind: ContentKind) {
-  const originals = kind === "page" ? pages : blogs;
-  const all = new Map(originals.map(entry => {
-    const baseline = baselineRecord(kind, entry.slug)!;
-    return [baseline._id, baseline];
+const listFields = ["title", "page_name", "heading", "page_group", "blog_date", "meta_title"] as const;
+const listProjection = {
+  kind: 1, slug: 1, status: 1, updatedAt: 1,
+  ...Object.fromEntries(listFields.map(field => ["fields." + field, 1])),
+};
+const baselineLists = new Map<ContentKind, ReadonlyMap<string, ContentRecord>>();
+
+function baselineList(kind: ContentKind) {
+  const existing = baselineLists.get(kind);
+  if (existing) return existing;
+  const slugs = kind === "page" ? ["", ...pages.map(page => page.slug)] : blogs.map(blog => blog.slug);
+  const records = new Map(slugs.map(slug => {
+    const baseline = baselineRecord(kind, slug)!;
+    const fields = Object.fromEntries(listFields.map(field => [field, baseline.fields[field]]));
+    return [baseline._id, { ...baseline, fields }];
   }));
-  if (kind === "page" && !all.has("page:")) all.set("page:", baselineRecord("page", "")!);
-  for (const record of await (await database()).collection<ContentRecord>("content").find({ kind }).toArray()) {
-    const baseline = kind === "blog" ? baselineRecord(kind, blogSourceSlug(record), record.slug) : all.get(record._id);
-    all.set(record._id, { ...record, fields: { ...baseline?.fields, ...record.fields } });
+  baselineLists.set(kind, records);
+  return records;
+}
+
+export async function listAdminContent(kind: ContentKind) {
+  const records = await (await database()).collection<ContentRecord>("content").find({ kind }, { projection: listProjection }).toArray();
+  const all = new Map(baselineList(kind));
+  for (const record of records) {
+    all.set(record._id, { ...record, fields: { ...all.get(record._id)?.fields, ...record.fields } });
   }
   return [...all.values()];
+}
+
+export async function getAdminContent(kind: ContentKind, slug: string) {
+  const filter = kind === "blog" ? blogRouteFilter(slug) : { _id: contentKey(kind, slug) };
+  const record = await (await database()).collection<ContentRecord>("content").findOne(filter);
+  if (!record) return baselineRecord(kind, slug);
+  if (record.slug !== slug) return;
+  const baseline = baselineRecord(kind, kind === "blog" ? blogSourceSlug(record) : slug, slug);
+  return { ...record, fields: { ...baseline?.fields, ...record.fields } };
 }
 
 export const publicContent = cache((kind: ContentKind, slug: string) =>

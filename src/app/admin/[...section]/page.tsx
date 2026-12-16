@@ -1,16 +1,19 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import { ArrowUpRight, BriefcaseBusiness, FileText, Gauge, Inbox, LayoutList, Plus, Settings, UserRound, Zap } from "lucide-react";
-import { adminConfigured, adminSession, requireAdmin } from "@/lib/admin/auth";
-import { adminBlogViews, listAdminContent, publicContact } from "@/lib/admin/content";
+import { requireAdmin } from "@/lib/admin/auth";
+import { adminBlogViews, blogSourceSlug, getAdminContent, listAdminContent, publicContact } from "@/lib/admin/content";
 import { database } from "@/lib/admin/db";
 import { applicationStatuses, inquiryStatuses, type ContentKind, type ContentRecord, type Submission } from "@/lib/admin/models";
 import { blogFields, contactFields, fixedPages, pageFields } from "@/lib/admin/editor";
 import { blogs, findPage, pages } from "@/lib/content";
 import { ObjectId, type Filter } from "mongodb";
-import { archiveContent, login, logout, manageSubmission, saveAdminCredentials, saveContact, saveContent } from "../actions";
+import { archiveContent, logout, manageSubmission, saveAdminCredentials, saveContact, saveContent } from "../actions";
 import { BlogTitleAndSlug, ImageField, SubmissionDetails } from "../EditorFields";
-import ContentEditor from "../ContentEditor";
+import ContentEditor from "../LazyContentEditor";
+import SubmitButton from "../SubmitButton";
+import AdminLoading from "../AdminLoading";
 import { richMetadataFields, textForEditor } from "@/lib/admin/rich-text";
 
 const navigation = [
@@ -52,24 +55,6 @@ function Notice({ query }: { query: Query }) {
   };
   return <>{code && <p className="admin-notice admin-error" role="alert">{messages[code] || "The change could not be saved."}</p>}
     {param(query, "saved") && <p className="admin-notice" role="status">Changes saved.</p>}</>;
-}
-
-function Login({ query, configured }: { query: Query; configured: boolean }) {
-  const error = param(query, "error");
-  return <div className="admin-login"><div className="admin-panel">
-    <div className="admin-login-icon"><Zap size={26} /></div>
-    <h1>Exelcius Admin</h1>
-    <p>Sign in to manage the website.</p>
-    {!configured && error !== "unavailable" && <p className="admin-notice admin-error">Configure MongoDB and the initial admin credentials in the server environment to sign in.</p>}
-    {error && <p className="admin-notice admin-error" role="alert">{error === "unavailable" ? "The admin database is unavailable." : "Sign-in failed. Check your credentials or try again later."}</p>}
-    {param(query, "credentials") === "updated" && <p className="admin-notice" role="status">Login details updated. Sign in with your updated credentials.</p>}
-    <form action={login} className="admin-stack">
-      <label>Username<input name="username" autoComplete="username" required maxLength={254} /></label>
-      <label>Password<input name="password" type="password" autoComplete="current-password" required maxLength={512} /></label>
-      <button disabled={!configured} className="admin-primary">Sign in</button>
-    </form>
-    <Link href="/">Back to website</Link>
-  </div></div>;
 }
 
 function AccountSettings({ username, query }: { username: string; query: Query }) {
@@ -121,8 +106,8 @@ async function Dashboard() {
   const db = await database();
   const [posts, sitePages, inquiries, applications, unread, pending, views] = await Promise.all([
     listAdminContent("blog"), listAdminContent("page"),
-    db.collection<Submission>("inquiries").find().sort({ createdAt: -1 }).limit(5).toArray(),
-    db.collection<Submission>("applications").find().sort({ createdAt: -1 }).limit(5).toArray(),
+    db.collection<Submission>("inquiries").find({}, { projection: { name: 1, createdAt: 1 } }).sort({ createdAt: -1 }).limit(5).toArray(),
+    db.collection<Submission>("applications").find({}, { projection: { name: 1, createdAt: 1 } }).sort({ createdAt: -1 }).limit(5).toArray(),
     db.collection("inquiries").countDocuments({ status: "unread" }),
     db.collection("applications").countDocuments({ status: "pending" }),
     adminBlogViews(),
@@ -130,7 +115,7 @@ async function Dashboard() {
   const cards = [
     ["Published blogs", posts.filter(post => post.status === "published").length, "/admin/blogs"],
     ["Published pages", sitePages.filter(page => page.status === "published").length, "/admin/pages"],
-    ["Blog views", posts.filter(post => post.status !== "archived").reduce((sum, post) => sum + (views.get(post.slug) || 0), 0), "/admin/blogs"],
+    ["Blog views", posts.filter(post => post.status !== "archived").reduce((sum, post) => sum + (views.get(blogSourceSlug(post)) || 0), 0), "/admin/blogs"],
     ["Unread inquiries", unread, "/admin/inquiries?status=unread"],
     ["Pending applications", pending, "/admin/career-applications?status=pending"],
   ] as const;
@@ -147,8 +132,7 @@ async function Dashboard() {
 }
 
 async function ContentList({ kind, query }: { kind: ContentKind; query: Query }) {
-  const entries = await listAdminContent(kind);
-  const views = kind === "blog" ? await adminBlogViews() : null;
+  const [entries, views] = await Promise.all([listAdminContent(kind), kind === "blog" ? adminBlogViews() : null]);
   const route = kind === "page" ? "/admin/pages" : "/admin/blogs";
   const search = param(query, "q").toLowerCase();
   const status = param(query, "status");
@@ -173,7 +157,7 @@ async function ContentList({ kind, query }: { kind: ContentKind; query: Query })
         <tbody>{filtered.slice(offset, offset + pageSize).map(entry => <tr key={entry._id}>
           <td><strong>{label(entry)}</strong><small>/{entry.slug}</small></td>
           <td>{kind === "page" ? entry.fields.page_group : entry.fields.blog_date}</td>
-          {views && <td>{(views.get(entry.slug) || 0).toLocaleString("en-IN")}</td>}
+          {views && <td>{(views.get(blogSourceSlug(entry)) || 0).toLocaleString("en-IN")}</td>}
           <td><span className="admin-badge" data-status={entry.status}>{entry.status}</span></td>
           <td className="admin-inline"><Link href={route + "/edit/" + encodeURIComponent(entry.slug || "_home")}>Edit</Link>
             {entry.status === "published" && <Link href={(kind === "blog" && findPage(entry.slug) ? "/blog?slug=" : "/") + entry.slug} target="_blank">View <ArrowUpRight size={12} /></Link>}</td>
@@ -185,21 +169,18 @@ async function ContentList({ kind, query }: { kind: ContentKind; query: Query })
   </>;
 }
 
-async function EditContent({ kind, slug, query }: { kind: ContentKind; slug?: string; query: Query }) {
-  const entries = await listAdminContent(kind);
-  const record = slug === undefined ? undefined : entries.find(item => item.slug === slug);
-  if (slug !== undefined && !record) notFound();
+async function EditContent({ kind, record, query }: { kind: ContentKind; record?: ContentRecord; query: Query }) {
+  const categories = kind === "blog" ? await (await database()).collection<{ _id: string; name: string }>("blog_categories")
+    .find({ status: "active" }, { projection: { name: 1 } }).sort({ name: 1 }).toArray() : [];
   const route = kind === "page" ? "/admin/pages" : "/admin/blogs";
   const fixed = kind === "page" && record && fixedPages.has(record.slug);
   const fields = kind === "page" ? pageFields : blogFields;
-  const categories = kind === "blog" ? await (await database()).collection<{ _id: string; name: string; status: string }>("blog_categories")
-    .find({ status: "active" }).sort({ name: 1 }).toArray() : [];
   const imageKeys = ["banner_image", "product_image", "featured_image", "og_image"];
   const seoKeys = ["meta_title", "meta_description", "meta_keywords", "canonical_url", "og_title", "og_description", "og_image", "robots", "schema_type", "custom_head_tags"];
   const render = (key: string, name: string) => {
     const initial = record?.fields[key] ?? "";
     if (key === "content") return <ContentEditor key={key} label={name} initial={initial} />;
-    if (richMetadataFields.has(key)) return <ContentEditor key={key} name={key} label={name}
+    if (richMetadataFields.has(key)) return <ContentEditor key={key} name={key} label={name} defer
       initial={textForEditor(initial, record?.fields[key + "_html"])}
       help="Search engines and social previews receive the plain text." />;
     if (key === "category_id" && categories.length) return <label key={key}>{name}<select name={key} defaultValue={initial}>
@@ -233,7 +214,7 @@ async function EditContent({ kind, slug, query }: { kind: ContentKind; slug?: st
       <section className="admin-panel"><h2>SEO and sharing</h2><div className="admin-form-grid">
         {Object.entries(fields).filter(([key]) => seoKeys.includes(key)).map(([key, name]) => render(key, name))}
       </div></section>
-      <div className="admin-actions"><button className="admin-primary">Save {kind}</button><Link href={route}>Cancel</Link></div>
+      <div className="admin-actions"><SubmitButton label={"Save " + kind} pendingLabel={kind === "blog" ? "Saving blog…" : "Saving page…"} /><Link href={route}>Cancel</Link></div>
     </form>
     {record && record.status !== "archived" && !fixed && <details className="admin-panel admin-archive"><summary>Archive {kind}</summary><p>The entry will stop appearing publicly and can be republished from the admin.</p>
       <form action={archiveContent}><input type="hidden" name="kind" value={kind} /><input type="hidden" name="slug" value={record.slug} /><button className="admin-danger">Confirm archive</button></form>
@@ -327,14 +308,6 @@ export default async function AdminPage({ params, searchParams }: {
     await requireAdmin();
     return <div className="admin-login"><form action={logout} className="admin-panel"><button className="admin-primary">Sign out</button></form></div>;
   }
-  if (path === "login") {
-    try {
-      if (!await adminSession()) return <Login query={query} configured={await adminConfigured()} />;
-    } catch {
-      return <Login query={{ error: "unavailable" }} configured={false} />;
-    }
-    redirect("/admin/dashboard");
-  }
   const session = await requireAdmin();
   let view;
   if (path === "dashboard") view = <Dashboard key={path} />;
@@ -345,7 +318,11 @@ export default async function AdminPage({ params, searchParams }: {
     const kind = section[0] === "pages" ? "page" : "blog";
     if (section.length === 1) view = <ContentList key={path} kind={kind} query={query} />;
     else if (section.length === 2 && section[1] === "new") view = <EditContent key={path} kind={kind} query={query} />;
-    else if (section.length === 3 && section[1] === "edit") view = <EditContent key={path} kind={kind} slug={section[2] === "_home" ? "" : section[2]} query={query} />;
+    else if (section.length === 3 && section[1] === "edit") {
+      const record = await getAdminContent(kind, section[2] === "_home" ? "" : section[2]);
+      if (!record) notFound();
+      view = <EditContent key={path} kind={kind} record={record} query={query} />;
+    }
     else notFound();
   } else notFound();
   return <>
@@ -354,7 +331,7 @@ export default async function AdminPage({ params, searchParams }: {
       <nav aria-label="Admin navigation" className="admin-sidebar">
         {navigation.map(([url, text, Icon]) => <Link key={url} href={"/admin/" + url} aria-current={path === url ? "page" : undefined}><Icon size={17} />{text}</Link>)}
       </nav>
-      <main id="main-content" className="admin-main">{view}</main>
+      <main id="main-content" className="admin-main"><Suspense key={path} fallback={<AdminLoading />}>{view}</Suspense></main>
     </div>
   </>;
 }
