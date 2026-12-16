@@ -9,12 +9,28 @@ import { database, databaseConfigured, readPublicData } from "./db";
 import type { ContentKind, ContentRecord } from "./models";
 
 export const contentKey = (kind: ContentKind, slug: string) => kind + ":" + slug.toLowerCase();
+export const blogSourceSlug = (record: ContentRecord) => record._id.slice("blog:".length);
+
+export function blogRouteFilter(slug: string) {
+  return { kind: "blog" as const, $or: [{ _id: contentKey("blog", slug) }, { routeKey: slug.toLowerCase() }] };
+}
+
 type BlogViewCount = { _id: string; count: number };
 
 export const adminBlogViews = cache(async () => {
-  const recorded = await (await database()).collection<BlogViewCount>("blog_views").find().toArray();
+  const db = await database();
+  const [recorded, posts] = await Promise.all([
+    db.collection<BlogViewCount>("blog_views").find().toArray(),
+    db.collection<ContentRecord>("content").find({ kind: "blog" }, { projection: { slug: 1 } }).toArray(),
+  ]);
   const counts = new Map(blogs.map(blog => [blog.slug.toLowerCase(), Number(blog.views) || 0]));
   for (const entry of recorded) counts.set(entry._id, (counts.get(entry._id) || 0) + entry.count);
+  for (const post of posts) {
+    const source = blogSourceSlug(post);
+    if (source === post.slug) continue;
+    counts.set(post.slug, counts.get(source) || 0);
+    counts.delete(source);
+  }
   return counts;
 });
 
@@ -29,17 +45,18 @@ export function countBlogView(slug: string) {
   });
 }
 
-export function baselineRecord(kind: ContentKind, slug: string): ContentRecord | undefined {
+export function baselineRecord(kind: ContentKind, slug: string, currentSlug = slug): ContentRecord | undefined {
   const key = contentKey(kind, slug);
   if (kind === "blog") {
     const b = findBlog(slug);
     if (!b) return;
     const meta = getMetadata(b.slug, Boolean(findPage(b.slug)));
+    const canonicalSlug = currentSlug.toLowerCase() === b.slug.toLowerCase() ? b.slug : currentSlug;
     return { _id: key, kind, slug: b.slug.toLowerCase(), status: "published", fields: {
       title: b.title, admin_name: b.admin_name, blog_date: b.blog_date, content: b.html,
       featured_image: b.image || "", category_id: b.category_id ?? "", meta_title: String(meta.title ?? ""),
       meta_description: meta.description ?? "", meta_keywords: b.meta_keywords ?? "",
-      canonical_url: getCanonical(b.slug, Boolean(findPage(b.slug))),
+      canonical_url: getCanonical(canonicalSlug, Boolean(findPage(canonicalSlug))),
     } };
   }
   const p = findPage(slug);
@@ -61,14 +78,15 @@ export async function listAdminContent(kind: ContentKind) {
   }));
   if (kind === "page" && !all.has("page:")) all.set("page:", baselineRecord("page", "")!);
   for (const record of await (await database()).collection<ContentRecord>("content").find({ kind }).toArray()) {
-    all.set(record._id, { ...record, fields: { ...all.get(record._id)?.fields, ...record.fields } });
+    const baseline = kind === "blog" ? baselineRecord(kind, blogSourceSlug(record), record.slug) : all.get(record._id);
+    all.set(record._id, { ...record, fields: { ...baseline?.fields, ...record.fields } });
   }
   return [...all.values()];
 }
 
 export const publicContent = cache((kind: ContentKind, slug: string) =>
   readPublicData(async () =>
-    (await (await database()).collection<ContentRecord>("content").findOne({ _id: contentKey(kind, slug) })) ?? undefined,
+    (await (await database()).collection<ContentRecord>("content").findOne(kind === "blog" ? blogRouteFilter(slug) : { _id: contentKey(kind, slug) })) ?? undefined,
   undefined),
 );
 
@@ -76,6 +94,8 @@ export const publicBlogs = cache(async () => {
   const entries = new Map(blogs.map(blog => [blog.slug.toLowerCase(), blog]));
   const changes = await readPublicData(() => database().then(db => db.collection<ContentRecord>("content").find({ kind: "blog" }).toArray()), []);
   for (const record of changes) {
+    const source = blogSourceSlug(record);
+    if (source !== record.slug) entries.delete(source);
     if (record.status !== "published") entries.delete(record.slug);
     else entries.set(record.slug, blogView(record.slug, record)!);
   }
@@ -102,13 +122,14 @@ export const publicNavigation = cache(async () =>
 );
 
 export function blogView(slug: string, record?: ContentRecord) {
-  const b = findBlog(slug);
+  const source = record ? blogSourceSlug(record) : slug;
+  const b = findBlog(source);
   if (!record) return b;
   if (record.status !== "published") return;
   const f = record.fields;
   return {
     ...b,
-    slug: b?.slug ?? record.slug, id: b?.id ?? "0",
+    slug: source === record.slug ? b?.slug ?? record.slug : record.slug, id: b?.id ?? "0",
     title: f.title ?? b?.title ?? record.slug, admin_name: f.admin_name ?? b?.admin_name ?? "",
     blog_date: f.blog_date ?? b?.blog_date ?? "",
     description: f.content ?? b?.description ?? "",
@@ -116,7 +137,7 @@ export function blogView(slug: string, record?: ContentRecord) {
     image: f.featured_image ?? b?.image ?? "",
     meta_title: f.meta_title ?? b?.meta_title ?? "",
     meta_description: f.meta_description ?? b?.meta_description ?? "",
-    canonical_url: f.canonical_url ?? b?.canonical_url ?? "",
+    canonical_url: f.canonical_url ?? (source === record.slug ? b?.canonical_url : "") ?? "",
     meta_keywords: f.meta_keywords ?? b?.meta_keywords ?? "",
   } as (typeof blogs)[number];
 }
@@ -141,15 +162,17 @@ export function managedCanonical(slug: string, blogQuery: boolean, record?: Cont
 }
 
 export function managedMetadata(slug: string, blogQuery: boolean, record?: ContentRecord): Metadata {
-  const original = getMetadata(slug, blogQuery);
+  const source = record?.kind === "blog" ? blogSourceSlug(record) : slug;
+  const moved = record?.kind === "blog" && source !== record.slug;
+  const original = moved ? getMetadata(source, Boolean(findPage(source))) : getMetadata(slug, blogQuery);
   if (!record) return original;
   const f = record.fields;
   const result: Metadata = { ...original };
-  if (f.meta_title !== undefined || (!findPage(slug) && !findBlog(slug))) result.title = f.meta_title || f.heading || f.title || original.title;
+  if (f.meta_title !== undefined || (!findPage(source) && !findBlog(source))) result.title = f.meta_title || f.heading || f.title || original.title;
   if (f.meta_description !== undefined) result.description = f.meta_description || null;
   if (f.meta_keywords !== undefined) result.keywords = f.meta_keywords || null;
   if (f.robots !== undefined) result.robots = f.robots || null;
-  if (f.canonical_url && original.openGraph) result.openGraph = { ...original.openGraph, url: managedCanonical(slug, blogQuery, record) };
+  if ((moved || f.canonical_url) && original.openGraph) result.openGraph = { ...original.openGraph, url: managedCanonical(slug, blogQuery, record) };
   if (f.og_title !== undefined || f.og_description !== undefined || f.og_image !== undefined) {
     const og = original.openGraph;
     result.openGraph = {

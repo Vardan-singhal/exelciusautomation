@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import {
   AboutPage,
   BlogPage,
@@ -16,7 +16,7 @@ import {
   getSchemas,
   jsonLd,
 } from "@/lib/content";
-import { blogView, managedCanonical, managedMetadata, managedSchema, pageView, publicBlogs, publicContent, publicPages } from "@/lib/admin/content";
+import { blogSourceSlug, blogView, managedCanonical, managedMetadata, managedSchema, pageView, publicBlogs, publicContent, publicPages } from "@/lib/admin/content";
 import Link from "next/link";
 import Home from "@/components/Home";
 type Props = {
@@ -39,6 +39,10 @@ async function resolveRoute({ params, searchParams }: Props) {
   const blog = !page && !pageRecord ? blogView(slug, blogRecord) : undefined;
   const record = pageRecord ?? blogRecord;
   if (record && record.status !== "published") notFound();
+  if (blogRecord && blogRecord.slug !== slug.toLowerCase()) {
+    const target = encodeURIComponent(blogRecord.slug);
+    permanentRedirect(findPage(blogRecord.slug) ? "/blog?slug=" + target : "/" + target);
+  }
   return { slug, query, blogQuery, page, blog, record };
 }
 export async function generateMetadata(props: Props) {
@@ -48,10 +52,11 @@ export async function generateMetadata(props: Props) {
 
 export default async function Page(props: Props) {
   const { slug, query, blogQuery, page, blog, record } = await resolveRoute(props);
+  const blogViewSlug = record?.kind === "blog" ? blogSourceSlug(record) : undefined;
   const fields = record?.fields;
   let content;
   if (!slug) content = <Home fields={fields} />;
-  else if (blogQuery && blog) content = <BlogPage slug={slug} blog={blog} />;
+  else if (blogQuery && blog) content = <BlogPage slug={slug} blog={blog} viewSlug={blogViewSlug} />;
   else if (slug === "about-us") content = <AboutPage page={page} fields={fields} />;
   else if (slug === "contact") content = <ContactPage page={page} fields={fields} />;
   else if (slug === "career") content = <CareerPage page={page} fields={fields} />;
@@ -81,7 +86,7 @@ export default async function Page(props: Props) {
     const solution = solutions.find((s) => s.href === "/" + slug);
     if (solution) content = <SolutionPage solution={solution} page={page} fields={fields} />;
     else if (page) content = <ProductPage slug={slug} page={page} fields={fields} />;
-    else if (blog) content = <BlogPage slug={slug} blog={blog} />;
+    else if (blog) content = <BlogPage slug={slug} blog={blog} viewSlug={blogViewSlug} />;
     else notFound();
   }
   const schemas = blogQuery ? [] : getSchemas(slug);

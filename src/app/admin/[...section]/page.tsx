@@ -9,7 +9,7 @@ import { blogFields, contactFields, fixedPages, pageFields } from "@/lib/admin/e
 import { blogs, findPage, pages } from "@/lib/content";
 import { ObjectId, type Filter } from "mongodb";
 import { archiveContent, login, logout, manageSubmission, saveAdminCredentials, saveContact, saveContent } from "../actions";
-import { ImageField, SubmissionDetails } from "../EditorFields";
+import { BlogTitleAndSlug, ImageField, SubmissionDetails } from "../EditorFields";
 import ContentEditor from "../ContentEditor";
 import { richMetadataFields, textForEditor } from "@/lib/admin/rich-text";
 
@@ -44,7 +44,7 @@ const label = (entry: ContentRecord) => entry.fields.page_name || entry.fields.t
 function Notice({ query }: { query: Query }) {
   const code = param(query, "error");
   const messages: Record<string, string> = {
-    slug: "Use a valid URL slug.", duplicate: "This URL already belongs to a page or blog.",
+    slug: "Enter a URL slug using letters, numbers, hyphens, or dots.", duplicate: "This URL is already in use or reserved.",
     protected: "This site page cannot be archived.", required: "Fill in all required fields.",
     url: "Enter a valid URL. Canonical URLs require HTTPS.", map: "Enter a Google Maps embed URL.",
     schema: "Use a valid schema.org type.", email: "Enter a valid email address.", status: "Choose a valid status.",
@@ -225,9 +225,10 @@ async function EditContent({ kind, slug, query }: { kind: ContentKind; slug?: st
       <input name="kind" value={kind} type="hidden" />
       {record && <><input name="original" value={record.slug} type="hidden" /><input name="revision" value={record.updatedAt?.toISOString() || ""} type="hidden" /></>}
       <section className="admin-panel"><h2>Content</h2><div className="admin-form-grid">
-        <label>URL slug<input name="slug" defaultValue={record?.slug} readOnly={Boolean(record)} required={!record} pattern="[a-zA-Z0-9]+(?:[.\-][a-zA-Z0-9]+)*" /></label>
+        {kind === "blog" ? <BlogTitleAndSlug key={record?.slug ?? "new-blog"} initialTitle={record?.fields.title ?? ""} initialSlug={record?.slug} /> :
+          <label>URL slug<input name="slug" defaultValue={record?.slug} readOnly={Boolean(record)} required={!record} pattern="[a-zA-Z0-9]+(?:[.\-][a-zA-Z0-9]+)*" /></label>}
         <label>Status<select name="status" defaultValue={record?.status || "draft"} disabled={Boolean(fixed)}>{["draft", "published", "archived"].map(status => <option key={status}>{status}</option>)}</select></label>
-        {Object.entries(fields).filter(([key]) => !seoKeys.includes(key)).map(([key, name]) => render(key, name))}
+        {Object.entries(fields).filter(([key]) => key !== "title" && !seoKeys.includes(key)).map(([key, name]) => render(key, name))}
       </div></section>
       <section className="admin-panel"><h2>SEO and sharing</h2><div className="admin-form-grid">
         {Object.entries(fields).filter(([key]) => seoKeys.includes(key)).map(([key, name]) => render(key, name))}

@@ -1,10 +1,13 @@
 "use server";
 
-import { ObjectId } from "mongodb";
+import { MongoServerError, ObjectId } from "mongodb";
+import { lstat } from "node:fs/promises";
+import path from "node:path";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { changeAdminCredentials, requireAdmin, signIn, signOut } from "@/lib/admin/auth";
-import { baselineRecord, contentKey } from "@/lib/admin/content";
+import { baselineRecord, blogRouteFilter, blogSourceSlug, contentKey } from "@/lib/admin/content";
+import { blogSlugFromTitle, slugMaxLength } from "@/lib/admin/blog-slug";
 import { database } from "@/lib/admin/db";
 import { blogFields, contactFields, fixedPages, pageFields } from "@/lib/admin/editor";
 import { safeUrl, validEmail, value } from "@/lib/admin/forms";
@@ -12,6 +15,7 @@ import { applicationStatuses, inquiryStatuses, type ContentKind, type ContentRec
 import type { MediaRecord } from "@/lib/admin/media";
 import { cleanMarkup, readEditorField, richMetadataFields } from "@/lib/admin/rich-text";
 import { contact } from "@/data/site";
+import { findPage, getCanonical } from "@/lib/content";
 
 export async function login(form: FormData) {
   let granted = false;
@@ -51,24 +55,49 @@ export async function saveAdminCredentials(form: FormData) {
 const routeOf = (kind: ContentKind) => kind === "page" ? "/admin/pages" : "/admin/blogs";
 const urlFields = new Set(["banner_image", "product_image", "og_image", "canonical_url", "featured_image"]);
 
+const reservedSlugs = new Set(["admin", "api", "media", "index", "blog", "page", "404", "sitemap", "robots", "feed", "managed-sitemap.xml"]);
+
+async function publicPathExists(slug: string) {
+  try {
+    await lstat(path.join(process.cwd(), "public", slug));
+    return true;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return false;
+    throw error;
+  }
+}
+
 export async function saveContent(form: FormData) {
   await requireAdmin();
   const kind: ContentKind = value(form, "kind") === "blog" ? "blog" : "page";
   const route = routeOf(kind);
   const editing = form.get("original") !== null;
-  const slug = value(form, editing ? "original" : "slug", 180).toLowerCase();
-  const editorUrl = editing ? route + "/edit/" + encodeURIComponent(slug || "_home") : route + "/new";
-  if ((!editing || slug) && !/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/.test(slug)) redirect(editorUrl + "?error=slug");
-  const records = (await database()).collection<ContentRecord & { routeKey?: string }>("content");
-  const id = contentKey(kind, slug);
-  const original = baselineRecord(kind, slug);
-  const previous = editing ? await records.findOne({ _id: id }) : null;
+  const currentSlug = value(form, "original", slugMaxLength).toLowerCase();
+  const submittedSlug = value(form, "slug", slugMaxLength + 1).toLowerCase();
+  const title = value(form, "title", 12_000);
+  const slug = editing && kind === "page" ? currentSlug :
+    submittedSlug || (!editing && kind === "blog" ? blogSlugFromTitle(title) : "");
+  const editorUrl = editing ? route + "/edit/" + encodeURIComponent(currentSlug || "_home") : route + "/new";
+  const moving = editing && slug !== currentSlug;
+  if (kind === "blog" && (!title || !/^\d{4}-\d{2}-\d{2}$/.test(value(form, "blog_date"))))
+    redirect(editorUrl + "?error=required");
+  if ((!editing || kind === "blog" || slug) && (slug.length > slugMaxLength || !/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/.test(slug)))
+    redirect(editorUrl + "?error=slug");
+  const records = (await database()).collection<ContentRecord>("content");
+  const previous = editing ? await records.findOne(kind === "blog" ? blogRouteFilter(currentSlug) : { _id: contentKey(kind, currentSlug) }) : null;
+  if (previous && previous.slug !== currentSlug) redirect(route + "?error=stale");
+  const sourceSlug = previous?.kind === "blog" ? blogSourceSlug(previous) : editing ? currentSlug : slug;
+  const original = editing ? baselineRecord(kind, sourceSlug, currentSlug) : undefined;
+  const id = previous?._id ?? contentKey(kind, sourceSlug);
   if (editing && !previous && !original) redirect(route);
   if (editing && value(form, "revision") !== (previous?.updatedAt?.toISOString() || ""))
     redirect(editorUrl + "?error=stale");
-  if (!editing && (fixedPages.has(slug) || ["admin", "api", "media", "index", "blog", "page", "404", "sitemap", "robots", "feed"].includes(slug) ||
+  const priorRoutes = previous?.routeKey ? [previous.routeKey].flat() : [];
+  if ((!editing || moving) && !priorRoutes.includes(slug) && (
+    fixedPages.has(slug) || reservedSlugs.has(slug) || slug.endsWith(".php") ||
     baselineRecord("page", slug) || baselineRecord("blog", slug) ||
-    await records.findOne({ slug }))) redirect(editorUrl + "?error=duplicate");
+    await records.findOne({ $or: [{ slug }, { routeKey: slug }] }) || await publicPathExists(slug)
+  )) redirect(editorUrl + "?error=duplicate");
 
   const requestedStatus = value(form, "status");
   const status: ContentStatus = kind === "page" && fixedPages.has(slug) ? "published" :
@@ -97,24 +126,28 @@ export async function saveContent(form: FormData) {
       const normalized = name !== "canonical_url" && /^(images|admin|profile|new-images)\//.test(input) ? "/" + input : input;
       const safe = safeUrl(normalized);
       if (!safe || (name === "canonical_url" && !safe.startsWith("https://"))) redirect(editorUrl + "?error=url");
+      if (moving && name === "canonical_url" && safe === getCanonical(currentSlug, Boolean(findPage(currentSlug)))) continue;
       input = safe;
     }
     if (name === "schema_type" && input && !/^[A-Za-z][A-Za-z0-9]{0,70}$/.test(input)) redirect(editorUrl + "?error=schema");
     fields[name] = input;
   }
-  if (kind === "blog" && (!value(form, "title") || !/^\d{4}-\d{2}-\d{2}$/.test(value(form, "blog_date"))))
-    redirect(editorUrl + "?error=required");
   if (kind === "page" && slug && (!value(form, "page_name") || !value(form, "heading")))
     redirect(editorUrl + "?error=required");
   try {
     await records.createIndex({ routeKey: 1 }, { unique: true, sparse: true });
-    const document = { _id: id, kind, slug, status, fields, updatedAt: new Date(), ...(!original && { routeKey: slug }) };
+    // Keep the document ID and reserve all previous URLs with the same unique index.
+    const routeKey = moving ? [...new Set([slug, currentSlug, ...priorRoutes])] : previous?.routeKey ?? (!original ? slug : undefined);
+    const updatedAt = new Date(Math.max(Date.now(), (previous?.updatedAt?.getTime() ?? 0) + 1));
+    const document = { _id: id, kind, slug, status, fields, updatedAt, ...(routeKey !== undefined && { routeKey }) };
     if (previous) {
-      const update = await records.replaceOne({ _id: id, updatedAt: previous.updatedAt }, document);
+      const update = await records.replaceOne({ _id: id, slug: currentSlug, updatedAt: previous.updatedAt ?? { $exists: false } }, document);
       if (!update.matchedCount) redirect(editorUrl + "?error=stale");
     } else await records.insertOne(document);
   } catch (error) {
-    if ((error as { code?: number }).code === 11000) redirect(editorUrl + "?error=" + (editing ? "stale" : "duplicate"));
+    if (error instanceof MongoServerError && error.code === 11000) {
+      redirect(editorUrl + "?error=" + (editing && error.keyPattern?._id ? "stale" : "duplicate"));
+    }
     throw error;
   }
   revalidatePath("/", "layout");
@@ -124,17 +157,25 @@ export async function saveContent(form: FormData) {
 export async function archiveContent(form: FormData) {
   await requireAdmin();
   const kind = value(form, "kind") === "blog" ? "blog" : "page";
-  const slug = value(form, "slug", 180).toLowerCase();
-  const id = contentKey(kind, slug);
+  const slug = value(form, "slug", slugMaxLength).toLowerCase();
   const route = routeOf(kind);
   if (kind === "page" && fixedPages.has(slug)) redirect(route + "?error=protected");
   const db = await database();
   const entries = db.collection<ContentRecord>("content");
-  if (!baselineRecord(kind, slug) && !await entries.findOne({ _id: id })) redirect(route);
-  await entries.updateOne({ _id: id }, {
-    $set: { status: "archived", updatedAt: new Date() },
-    $setOnInsert: { kind, slug, fields: {} },
-  }, { upsert: true });
+  const previous = await entries.findOne(kind === "blog" ? blogRouteFilter(slug) : { _id: contentKey(kind, slug) });
+  if (previous && previous.slug !== slug) redirect(route + "?error=stale");
+  if (!previous && !baselineRecord(kind, slug)) redirect(route);
+  const updatedAt = new Date(Math.max(Date.now(), (previous?.updatedAt?.getTime() ?? 0) + 1));
+  try {
+    const archived = await entries.updateOne({ _id: previous?._id ?? contentKey(kind, slug), slug, updatedAt: previous?.updatedAt ?? { $exists: false } }, {
+      $set: { status: "archived", updatedAt },
+      $setOnInsert: { kind, fields: {} },
+    }, { upsert: !previous });
+    if (!archived.matchedCount && !archived.upsertedCount) redirect(route + "?error=stale");
+  } catch (error) {
+    if (error instanceof MongoServerError && error.code === 11000) redirect(route + "?error=stale");
+    throw error;
+  }
   revalidatePath("/", "layout");
   redirect(route + "?saved=1");
 }

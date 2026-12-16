@@ -18,7 +18,7 @@ Use Node.js 22 or later and a persistent MongoDB deployment. Set the following s
 
 After the first credential change, the username and password hash in MongoDB take precedence over the initial environment credentials. Keep `ADMIN_SESSION_SECRET` configured and include the `admin_credentials` collection in database backups.
 
-The existing site content is available in the admin immediately. MongoDB stores editorial changes, new content, inquiries, applications, sessions, and uploaded files. Keep that database and its backups when redeploying the application. Existing URL slugs are read-only in the editor. Archiving hides a page or post from public listings while retaining it for later publication.
+The existing site content is available in the admin immediately. MongoDB stores editorial changes, new content, inquiries, applications, sessions, and uploaded files. Keep that database and its backups when redeploying the application. New blog posts get a URL slug from their title. Edit the slug in the blog editor at any time. Previous URLs redirect to the latest slug when the post is published. Archiving hides a page or post from public listings while retaining it for later publication.
 
 ## Import the legacy inbox
 

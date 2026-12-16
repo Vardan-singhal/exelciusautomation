@@ -14,8 +14,14 @@ export async function GET() {
   );
   if (records.length) {
     const bySlug = new Map<string, ContentRecord>();
+    const redirectedSlugs = new Set<string>();
     for (const record of records) {
       if (record.kind === "page" || (!bySlug.has(record.slug) && !findPage(record.slug))) bySlug.set(record.slug, record);
+      if (record.kind === "blog" && Array.isArray(record.routeKey)) {
+        for (const slug of record.routeKey) {
+          if (slug !== record.slug) redirectedSlugs.add(slug);
+        }
+      }
     }
     const existing = new Set<string>();
     xml = xml.replace(/<url(?:\s[^>]*)?>[\s\S]*?<\/url>/gi, entry => {
@@ -24,6 +30,8 @@ export async function GET() {
       try {
         const url = new URL(location);
         const slug = decodeURIComponent(url.pathname).replace(/^\/|\/$/g, "").toLowerCase();
+        const blogSlug = slug === "blog" || slug === "blog.php" ? url.searchParams.get("slug")?.toLowerCase() : undefined;
+        if (redirectedSlugs.has(blogSlug ?? slug) && (blogSlug || !findPage(slug))) return "";
         const record = bySlug.get(slug);
         if (record && (record.status !== "published" || record.fields.robots?.includes("noindex"))) return "";
         existing.add(slug);

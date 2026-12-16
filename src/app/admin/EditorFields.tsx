@@ -1,6 +1,21 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { blogSlugFromTitle, slugMaxLength } from "@/lib/admin/blog-slug";
+
+export function BlogTitleAndSlug({ initialTitle, initialSlug }: { initialTitle: string; initialSlug?: string }) {
+  const [title, setTitle] = useState(initialTitle);
+  const [manualSlug, setManualSlug] = useState(initialSlug);
+  const slug = manualSlug ?? blogSlugFromTitle(title);
+  return <>
+    <label>Post title<input name="title" required value={title} onChange={event => setTitle(event.currentTarget.value)} /></label>
+    <label>URL slug<input name="slug" value={slug} maxLength={slugMaxLength} required={initialSlug !== undefined}
+      pattern="[a-zA-Z0-9]+(?:[.\-][a-zA-Z0-9]+)*" aria-describedby="blog-slug-help"
+      onChange={event => setManualSlug(event.currentTarget.value)} />
+      <small id="blog-slug-help">{initialSlug === undefined ? "Generated from the title. You can edit it." : "Changing the slug redirects the old URL once the post is published."}</small>
+    </label>
+  </>;
+}
 
 export function SubmissionDetails({ children }: { children: ReactNode }) {
   const [opened, setOpened] = useState(false);

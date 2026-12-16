@@ -5,6 +5,7 @@ export type ContentRecord = {
   _id: string;
   kind: ContentKind;
   slug: string;
+  routeKey?: string | string[];
   status: ContentStatus;
   fields: Record<string, string>;
   updatedAt?: Date;

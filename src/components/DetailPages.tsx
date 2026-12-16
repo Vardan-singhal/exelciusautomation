@@ -82,7 +82,7 @@ export async function ProductPage({ slug, page, fields }: { slug: string } & Man
             Discuss Your Project
           </EnquiryButton>
           {relatedBlog && (
-            <Link className="text-link" href={"/blog?slug=" + slug.toLowerCase()}>
+            <Link className="text-link" href={(findPage(relatedBlog.slug) ? "/blog?slug=" : "/") + relatedBlog.slug.toLowerCase()}>
               Read the related insight
             </Link>
           )}
@@ -341,9 +341,9 @@ export async function BlogsPage({ page, fields }: ManagedDetailProps = {}) {
     </>
   );
 }
-export function BlogPage({ slug, blog }: { slug: string; blog?: NonNullable<ReturnType<typeof findBlog>> }) {
+export function BlogPage({ slug, blog, viewSlug }: { slug: string; blog?: NonNullable<ReturnType<typeof findBlog>>; viewSlug?: string }) {
   const b = blog ?? findBlog(slug)!;
-  countBlogView(b.slug);
+  countBlogView(viewSlug ?? b.slug);
   return (
     <>
       <PageHero label="ENGINEERING INSIGHTS" title={b.title} />
