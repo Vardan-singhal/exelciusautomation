@@ -53,27 +53,21 @@ async function check(route, alias = false) {
       return;
     }
     const requestUrl = new URL(route, base);
-    if (requestUrl.pathname === "/blog.php" && requestUrl.searchParams.has("slug")) {
-      await r.text();
+    if (/^\/blog(?:\.php)?$/i.test(requestUrl.pathname) && requestUrl.searchParams.has("slug")) {
+      const $ = cheerio.load(await r.text());
       results.push({ route, status: r.status });
-      if (r.status !== 404)
-        issues.push({ type: "legacy blog route status", route, status: r.status });
+      if (r.status !== 404 || !$(".error-page").text().includes("PAGE NOT FOUND"))
+        issues.push({ type: "legacy blog route 404", route, status: r.status });
       return;
     }
     const html = await r.text();
     const $ = cheerio.load(html);
     const pathname = new URL(route, base).pathname;
     let slug = pathname.replace(/^\//, "").replace(/\.php$/, "");
-    const queryBlog =
-      slug === "blog" && new URL(route, base).searchParams.has("slug");
-    if (slug === "blog" || slug === "page")
+    if (slug === "page")
       slug = new URL(route, base).searchParams.get("slug") || slug;
     const record = live.find(
-      (x) =>
-        x.url ===
-        (queryBlog
-          ? "https://www.exelciusautomation.com/blog.php?slug=" + slug
-          : "https://www.exelciusautomation.com" + (slug ? "/" + slug : "/")),
+      (x) => x.url === "https://www.exelciusautomation.com" + (slug ? "/" + slug : "/"),
     );
     const row = {
       route,
@@ -155,7 +149,6 @@ async function check(route, alias = false) {
       }
     });
     if (
-      !queryBlog &&
       !alias &&
       slug &&
       pages.find((p) => p.slug === slug)?.html
@@ -169,12 +162,6 @@ async function check(route, alias = false) {
         !body.includes(original)
       )
         issues.push({ type: "retained text mismatch", route });
-    }
-    if (queryBlog) {
-      const b = blogs.find((b) => b.slug === slug);
-      const original = cheerio.load(b.html).text().replace(/\s+/g, " ").trim();
-      if (!$("main").text().replace(/\s+/g, " ").includes(original))
-        issues.push({ type: "blog query text mismatch", route });
     }
   } catch (e) {
     issues.push({ type: "fetch failed", route, error: e.message });
@@ -192,6 +179,8 @@ const aliases = [
   ...pages.filter((p) => p.slug).map((p) => "/" + p.slug + ".php"),
   ...blogs.map((b) => "/blog.php?slug=" + b.slug),
   ...blogs.map((b) => "/blog?slug=" + b.slug),
+  "/blog?slug=",
+  "/blog?slug=missing-blog",
   "/page.php?slug=Programmable-Logic-Controllers",
   "/gallery?view=projects",
   "/gallery?project=jltl-demo",

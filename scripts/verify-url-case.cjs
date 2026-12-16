@@ -44,21 +44,32 @@ function redirect(from, to) {
 }
 redirect('/Industrial-Automation-Service-Providers', '/industrial-automation-service-providers');
 redirect('/ABOUT-US?utm_source=Google', '/about-us?utm_source=Google');
-redirect('/BLOG?slug=WHO-ARE-THE-BEST-INDUSTRIAL-AUTOMATION-SERVICE-PROVIDERS&ref=Email', '/blog?slug=who-are-the-best-industrial-automation-service-providers&ref=Email');
-assert.equal(proxy(new NextRequest(origin + '/BLOG.PHP?slug=SCADA')).headers.get('location'), null);
+for (const path of ['/BLOG?slug=SCADA', '/BLOG.PHP?slug=SCADA', '/blog?slug=']) {
+  const response = proxy(new NextRequest(origin + path));
+  assert.equal(response.headers.get('location'), null, path);
+  assert.equal(response.headers.get('x-middleware-next'), '1', path);
+}
 redirect('/PAGE.PHP?slug=SCADA', '/page.php?slug=scada');
 redirect('/%49ndustrial-Automation-Service-Providers', '/industrial-automation-service-providers');
 redirect('/SITEMAP.HTML', '/sitemap.html');
+const batteryPath = '/Lithium-Ion-battery-manufacturers-in-India';
+const batteryPathLower = batteryPath.toLowerCase();
+redirect(batteryPathLower, batteryPath);
+redirect(batteryPathLower + '?ref=Email', batteryPath + '?ref=Email');
+redirect('/%6c' + batteryPathLower.slice(2), batteryPath);
+
 let checked = 0;
 for (const page of content.pages.filter(page => page.slug)) {
   const lower = '/' + page.slug.toLowerCase();
   const upper = '/' + page.slug.toUpperCase();
-  redirect(upper, lower);
+  const expectedPath = lower === batteryPathLower ? batteryPath : lower;
+  redirect(upper, expectedPath);
   redirect(upper + '.PHP', lower + '.php');
   assert.equal(content.findPage(page.slug.toLowerCase()).slug, page.slug);
   assert.equal(content.findPage(page.slug.toUpperCase() + '.PHP').slug, page.slug);
   const canonical = new URL(content.getCanonical(page.slug));
-  assert.equal(canonical.pathname, canonical.pathname.toLowerCase());
+  assert.equal(canonical.pathname, expectedPath);
+  assert.equal(page.url, expectedPath);
   checked++;
 }
 for (const blog of content.blogs) {
@@ -89,6 +100,7 @@ async function checkProductionHost() {
   assert.equal(pageHref('http://exelciusautomation.com/'), siteUrl + '/');
   assert.equal(pageHref('https://exelciusautomation.com/SCADA/?ref=Email#Specs'), siteUrl + '/scada?ref=Email#Specs');
   assert.equal(pageHref(origin + '/SCADA'), origin + '/scada');
+  assert.equal(pageHref(siteUrl + batteryPathLower + '/?ref=Email#Specs'), siteUrl + batteryPath + '?ref=Email#Specs');
   console.log('Production www redirects and same-site page URLs verified.');
 }
 

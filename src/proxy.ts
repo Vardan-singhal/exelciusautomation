@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { canonicalPagePath } from "./lib/page-urls";
 
 export function proxy(request: NextRequest) {
   const target = request.nextUrl.clone();
@@ -14,15 +15,14 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  target.pathname = pathname.toLowerCase();
-  if (/^\/blog\.php\/?$/.test(target.pathname) && target.searchParams.has("slug")) {
-    return NextResponse.next();
-  }
-  if (pathname === "/blog.php") {
+  target.pathname = canonicalPagePath(pathname);
+  if (/^\/blog(?:\.php)?\/?$/.test(target.pathname)) {
+    // The page handles the 404 even when the slug value is empty.
+    if (target.searchParams.has("slug")) return NextResponse.next();
     target.pathname = "/blogs";
     return NextResponse.redirect(target, 302);
   }
-  if (/^\/(?:blog|page)(?:\.php)?\/?$/.test(target.pathname)) {
+  if (/^\/page(?:\.php)?\/?$/.test(target.pathname)) {
     const slug = target.searchParams.get("slug");
     if (slug) target.searchParams.set("slug", slug.toLowerCase());
   }

@@ -132,7 +132,7 @@ export const publicNavigation = cache(async () =>
     kind: "page", slug: { $ne: "" }, status: "published", "fields.show_in_nav": "true",
   }, { projection: { "fields.content": 0 } }).toArray()), []))
     .sort((a, b) => Number(a.fields.nav_order || 0) - Number(b.fields.nav_order || 0))
-    .map(item => ({ href: "/" + item.slug, label: item.fields.page_name || item.fields.heading || baselineRecord("page", item.slug)?.fields.page_name || item.slug })),
+    .map(item => ({ href: pageHref("/" + item.slug), label: item.fields.page_name || item.fields.heading || baselineRecord("page", item.slug)?.fields.page_name || item.slug })),
 );
 
 export function blogView(slug: string, record?: ContentRecord) {
@@ -209,7 +209,7 @@ export function managedMetadata(slug: string, blogQuery: boolean, record?: Conte
 export function managedSchema(slug: string, record?: ContentRecord) {
   const type = record?.fields.schema_type;
   if (!type) return null;
-  return { "@context": "https://schema.org", "@type": type, name: record.fields.heading || record.fields.title || findPage(slug)?.heading || slug, url: record.fields.canonical_url || siteUrl + "/" + slug };
+  return { "@context": "https://schema.org", "@type": type, name: record.fields.heading || record.fields.title || findPage(slug)?.heading || slug, url: pageHref(record.fields.canonical_url || siteUrl + "/" + slug) };
 }
 
 type PublicContact = typeof contact & { contact_intro_html?: string };

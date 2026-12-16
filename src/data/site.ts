@@ -281,7 +281,7 @@ export const projects = [
   },
   {
     id: "trafiksol",
-    name: "TrafikSol traffic & tunnel panels",
+    name: "Traffic and Tunnel Panels",
     client: "TrafikSol, India",
     category: "Highway infrastructure",
     status: "Panels supplied",

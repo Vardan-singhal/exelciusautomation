@@ -19,7 +19,7 @@ const digitalProducts = ["Condition Monitoring", "Device Verification", "Smarter
 
 function SolutionLinks({ items }: { items: (typeof categories)[number]["items"] }) {
   return <ul>{items.map(item => (
-    <li key={item.slug}><Link href={"/" + item.slug.toLowerCase()}>{item.label}</Link></li>
+    <li key={item.slug}><Link href={pageHref("/" + item.slug)}>{item.label}</Link></li>
   ))}</ul>;
 }
 
@@ -63,7 +63,7 @@ export default function SolutionPage({ solution, page, fields }: { solution: (ty
               <h2 id="solar-product-links-heading">{solarNavigation.title}</h2>
               <div className="solution-product-grid">
                 {solarNavigation.items.map(item => (
-                  <Link className="solution-product" key={item.slug} href={"/" + item.slug.toLowerCase()}>{item.label}</Link>
+                  <Link className="solution-product" key={item.slug} href={pageHref("/" + item.slug)}>{item.label}</Link>
                 ))}
               </div>
             </nav>

@@ -7,7 +7,8 @@ import { adminBlogViews, blogSourceSlug, getAdminContent, listAdminContent, publ
 import { database } from "@/lib/admin/db";
 import { applicationStatuses, inquiryStatuses, type ContentKind, type ContentRecord, type Submission } from "@/lib/admin/models";
 import { blogFields, contactFields, fixedPages, pageFields } from "@/lib/admin/editor";
-import { blogs, findPage, pages } from "@/lib/content";
+import { blogs, pages } from "@/lib/content";
+import { pageHref } from "@/lib/page-urls";
 import { ObjectId, type Filter } from "mongodb";
 import { archiveContent, logout, manageSubmission, saveAdminCredentials, saveContact, saveContent } from "../actions";
 import { BlogTitleAndSlug, ImageField, SubmissionDetails } from "../EditorFields";
@@ -160,7 +161,7 @@ async function ContentList({ kind, query }: { kind: ContentKind; query: Query })
           {views && <td>{(views.get(blogSourceSlug(entry)) || 0).toLocaleString("en-IN")}</td>}
           <td><span className="admin-badge" data-status={entry.status}>{entry.status}</span></td>
           <td className="admin-inline"><Link href={route + "/edit/" + encodeURIComponent(entry.slug || "_home")}>Edit</Link>
-            {entry.status === "published" && <Link href={(kind === "blog" && findPage(entry.slug) ? "/blog?slug=" : "/") + entry.slug} target="_blank">View <ArrowUpRight size={12} /></Link>}</td>
+            {entry.status === "published" && <Link href={pageHref("/" + entry.slug)} target="_blank">View <ArrowUpRight size={12} /></Link>}</td>
         </tr>)}</tbody>
       </table></div>
       {!filtered.length && <p>No matching records.</p>}

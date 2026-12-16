@@ -82,7 +82,7 @@ export async function ProductPage({ slug, page, fields }: { slug: string } & Man
             Discuss Your Project
           </EnquiryButton>
           {relatedBlog && (
-            <Link className="text-link" href={(findPage(relatedBlog.slug) ? "/blog?slug=" : "/") + relatedBlog.slug.toLowerCase()}>
+            <Link className="text-link" href={"/" + relatedBlog.slug.toLowerCase()}>
               Read the related insight
             </Link>
           )}
