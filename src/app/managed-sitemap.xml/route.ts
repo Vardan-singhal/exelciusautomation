@@ -24,6 +24,7 @@ export async function GET() {
       }
     }
     const existing = new Set<string>();
+    let lastEntry = "";
     xml = xml.replace(/<url(?:\s[^>]*)?>[\s\S]*?<\/url>/gi, entry => {
       const location = /<loc>\s*([^<]+)\s*<\/loc>/i.exec(entry)?.[1];
       if (!location) return entry;
@@ -35,13 +36,17 @@ export async function GET() {
         const record = bySlug.get(slug);
         if (record && (record.status !== "published" || record.fields.robots?.includes("noindex"))) return "";
         existing.add(slug);
+        if (url.href === siteUrl + "/tunnel-automation") {
+          lastEntry = entry + "\n";
+          return "";
+        }
       } catch { /* Preserve source entries that cannot be parsed. */ }
       return entry;
     });
     const extra = [...bySlug.values()].filter(record => record.status === "published" && record.slug && !existing.has(record.slug))
       .filter(record => !record.fields.robots?.includes("noindex"))
       .map(record => "  <url><loc>" + xmlEscape(siteUrl + "/" + record.slug) + "</loc></url>\n").join("");
-    xml = xml.replace(/<\/urlset>/i, extra + "</urlset>");
+    xml = xml.replace(/<\/urlset>/i, extra + lastEntry + "</urlset>");
   }
   return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8" } });
 }

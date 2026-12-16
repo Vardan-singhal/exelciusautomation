@@ -2,10 +2,6 @@
 		<!--	created with www.mysitemapgenerator.com	-->
 		<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
-  <loc>https://www.exelciusautomation.com/tunnel-automation</loc>
-  <priority>1.0</priority>
-</url>
-<url>
 	<loc>https://www.exelciusautomation.com/</loc>
 	<lastmod>2026-06-23T14:20:45+01:00</lastmod>
 	<priority>1.0</priority>
@@ -349,5 +345,9 @@
 	<loc>https://www.exelciusautomation.com/Solar-charge-controller</loc>
 	<lastmod>2026-06-23T14:21:22+01:00</lastmod>
 	<priority>1.0</priority>
+</url>
+<url>
+  <loc>https://www.exelciusautomation.com/tunnel-automation</loc>
+  <priority>1.0</priority>
 </url>
 </urlset>
