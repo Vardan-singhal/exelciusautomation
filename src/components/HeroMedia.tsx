@@ -9,6 +9,8 @@ export default function HeroMedia() {
       <video
         id="home-hero-video"
         className="hero-background-video"
+        width={1920}
+        height={1080}
         autoPlay
         muted
         loop

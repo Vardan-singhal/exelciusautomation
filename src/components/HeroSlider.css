@@ -26,3 +26,18 @@
     --hero-bottom-inset: calc(62px + env(safe-area-inset-bottom));
   }
 }
+
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  .home-experience .hero.hero-video {
+    height: auto;
+  }
+
+  .home-experience .hero-background-video {
+    position: static;
+    height: auto;
+    max-height: calc(100svh - var(--home-header-offset, var(--home-header-height)) - var(--hero-bottom-inset));
+    max-height: calc(100dvh - var(--home-header-offset, var(--home-header-height)) - var(--hero-bottom-inset));
+    object-fit: contain;
+    object-position: center;
+  }
+}
