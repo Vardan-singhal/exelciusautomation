@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import { siteUrl } from "@/lib/page-urls";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  icons: { icon: { url: "/logo/favicon.png", type: "image/png" } },
+  icons: { icon: { url: "/logo/favicon.webp", type: "image/webp" } },
 };
 const roboto = localFont({
   src: "../assets/roboto-latin.woff2",
