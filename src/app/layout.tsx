@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { imageSrc } from "@/lib/image-urls.mjs";
 import { siteUrl } from "@/lib/page-urls";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  icons: { icon: { url: imageSrc("/images/favicon.ico"), type: "image/webp" } },
+  icons: { icon: { url: "/logo/favicon.png", type: "image/png" } },
 };
 const roboto = localFont({
   src: "../assets/roboto-latin.woff2",

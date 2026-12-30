@@ -73,7 +73,7 @@ export default function Header({ extraLinks = [] }: { extraLinks?: { href: strin
       <div className="header-inner">
         <Link href="/" className="brand" aria-label="Exelcius Automation home">
           <Image
-            src="/images/logo/logo.webp"
+            src="/logo/white-logo-tm.webp"
             alt="Exelcius Automation Logo"
             width={106}
             height={76}

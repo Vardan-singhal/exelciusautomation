@@ -129,7 +129,7 @@ export async function Footer() {
           <div className="footer-company">
             <Link href="/" aria-label="Exelcius Automation home">
               <Image
-                src="/images/logo/logo.webp"
+                src="/logo/white-logo-tm.webp"
                 alt="logo"
                 width={100}
                 height={76}
